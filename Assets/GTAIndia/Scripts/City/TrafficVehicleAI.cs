@@ -38,7 +38,7 @@ namespace GTAIndia.City
                 return;
             }
 
-            if (trafficSignal != null && trafficSignal.State == TrafficSignal.SignalState.Red && offset.magnitude < 12f) return;
+            if (trafficSignal != null && trafficSignal.State == TrafficSignal.SignalState.Red && Vector3.Distance(body.position, trafficSignal.transform.position) < 12f) return;
 
             Vector3 direction = offset.normalized;
             Vector3 nextPosition = body.position + direction * cruiseSpeed * Time.fixedDeltaTime;
