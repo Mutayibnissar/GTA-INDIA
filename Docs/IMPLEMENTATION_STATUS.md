@@ -31,6 +31,7 @@ This checklist records code committed to `main`. **Implemented** means source co
 - Schematic Srinagar district map with player and landmark markers — committed.
 - Map visibility/expanded view controls — committed.
 - Keep player HUD and save components active while entering a vehicle — committed; Play Mode verification pending.
+- Expanded local save/load to persist position, rotation, cash, inventory, mission progress, wanted level, checkpoint, time and weather; saving/loading is blocked while driving — committed; Play Mode test pending.
 
 ## HUD and driving usability milestone
 
@@ -43,6 +44,7 @@ This checklist records code committed to `main`. **Implemented** means source co
 | 35 | Keep player HUD active while entering/exiting vehicles | Committed; Unity Play Mode test pending |
 | 36 | Hide delivery destination marker when the delivery mission is not active | Committed |
 | 37 | Add collectable delivery parcel and inventory requirement at destination | Committed; Play Mode test pending |
+| 38 | Persist rotation, wanted level, checkpoint, time and weather in local saves | Committed; Play Mode test pending |
 
 ## 30 implementation steps
 
