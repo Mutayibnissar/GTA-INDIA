@@ -168,10 +168,10 @@ public static class SrinagarGreyboxBuilder
             return wheel;
         }
 
-        WheelCollider fl = CreateWheel("WheelCollider_FrontLeft", new Vector3(-0.9f, -0.45f, 1.25f));
-        WheelCollider fr = CreateWheel("WheelCollider_FrontRight", new Vector3(0.9f, -0.45f, 1.25f));
-        WheelCollider rl = CreateWheel("WheelCollider_RearLeft", new Vector3(-0.9f, -0.45f, -1.25f));
-        WheelCollider rr = CreateWheel("WheelCollider_RearRight", new Vector3(0.9f, -0.45f, -1.25f));
+        WheelCollider fl = CreateWheel("WheelCollider_FrontLeft", new Vector3(-0.9f, -0.065f, 1.25f));
+        WheelCollider fr = CreateWheel("WheelCollider_FrontRight", new Vector3(0.9f, -0.065f, 1.25f));
+        WheelCollider rl = CreateWheel("WheelCollider_RearLeft", new Vector3(-0.9f, -0.065f, -1.25f));
+        WheelCollider rr = CreateWheel("WheelCollider_RearRight", new Vector3(0.9f, -0.065f, -1.25f));
         var vehicleController = car.AddComponent<VehicleController>();
         var vehicleData = new SerializedObject(vehicleController);
         vehicleData.FindProperty("frontLeft").objectReferenceValue = fl;
