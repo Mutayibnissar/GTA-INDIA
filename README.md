@@ -9,7 +9,7 @@ An original India-inspired open-world action-adventure game. The first prototype
 - **Engine:** Unity 6, 3D URP
 - **Initial platform:** Windows PC
 - **First world prototype:** fictionalized Srinagar district
-- **Core loop:** explore on foot, enter and drive vehicles, interact with residents, complete objectives, shop and explore a small interior.
+- **Core loop:** explore on foot, enter and drive vehicles, interact with residents, complete objectives, shop and explore enterable interiors.
 - **Visual target:** realistic third-person 3D, developed in greybox-to-art stages.
 
 This repository contains an early gameplay-code foundation and an Editor-generated test environment. It is **not yet a finished game or a complete Unity project**.
@@ -107,7 +107,7 @@ Docs/
 - Directional-light day/night cycle and toggleable particle rain.
 - Player HUD with cash, health, wanted level, time, weather, driving speed and inventory status.
 - Pause menu with resume, save, load and checkpoint respawn actions.
-- Schematic Srinagar district map with player, market and delivery markers.
+- Expanded schematic Srinagar district map with player, market, Old City, garden, riverfront, workshop, restricted-area and mission markers.
 - Editor scene validator for required scene objects and key references.
 - Pause overlay with resume, save, load and checkpoint respawn actions.
 
