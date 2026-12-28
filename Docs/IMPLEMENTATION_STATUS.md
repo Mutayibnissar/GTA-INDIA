@@ -48,7 +48,7 @@ This checklist records code committed to `main`. **Implemented** means source co
 ## Five-system expansion milestone
 
 - Pedestrian behaviour now includes waypoint dwell time, simple obstacle steering, personal-space separation and a flee response when the player or player-driven vehicle approaches.
-- Player vehicle impacts reduce a condition value; engine output scales down as condition falls. Severe impacts can damage the player while driving. The HUD displays vehicle condition.
+- Player vehicle impacts reduce a condition value; engine output scales down as condition falls. Severe impacts can damage the player while driving or on foot; pedestrians flee briefly after being struck. The HUD displays vehicle condition.
 - Police response now follows the player vehicle when occupied, steers around simple obstacles, flashes emergency lights during pursuit and clears wanted status when it reaches arrest range. A restricted-depot trigger can raise wanted level for an in-game pursuit test.
 - The market now has five interactive purchase counters and the district includes additional paired entry/exit doors for an Old City craft house and a southern garden cafe. A vehicle workshop provides a paid full repair service.
 - The generated district footprint has expanded to 360 × 300 metres, with Old City and southern roads, commercial/residential landmarks, added pedestrian loops, two traffic routes and a second timed signal. The schematic map bounds and landmarks have been updated.
