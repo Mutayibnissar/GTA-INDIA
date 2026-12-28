@@ -90,6 +90,9 @@ Docs/
 - Waypoint pedestrian agents and kinematic traffic agents with a timed red-light stop.
 - NPC dialogue, interaction prompts, a shop counter, wallet and inventory.
 - A parcel pickup and delivery mission: accept the task, collect the parcel, deliver it to the courtyard and receive a cash reward.
+- Live mission-stage text: the objective changes from collecting the parcel to delivering it after pickup.
+- Pickup/inventory reconciliation prevents collecting a second copy after loading a save that already contains the parcel.
+- Mission-state restore recovers at most one active mission from saved data.
 - One paired entry/exit interaction for a placeholder shop interior.
 - Checkpoint, player-health and local save/load prototypes (position, rotation, cash, inventory, missions, wanted level, checkpoint, time and weather).
 - Wanted-level data and a simple police pursuit prototype.
