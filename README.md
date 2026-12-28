@@ -48,6 +48,7 @@ Assets/GTAIndia/
     World/MissionObjectiveTrigger.cs
     World/TimeOfDayController.cs
     World/WeatherController.cs
+    UI/GameHUD.cs
 Docs/
   DEVELOPMENT_PLAN.md
   SRINAGAR_GREYBOX_SETUP.md
@@ -77,6 +78,8 @@ Docs/
 | Look / cursor toggle | Mouse / Escape |
 | Save / load | F5 / F9 |
 | Toggle rain | F7 |
+| Toggle district map | M |
+| Expand / close map | N |
 
 ## Implemented prototype systems
 
@@ -90,6 +93,8 @@ Docs/
 - Checkpoint, player-health and local save/load prototypes.
 - Wanted-level data and a simple police pursuit prototype.
 - Directional-light day/night cycle and toggleable particle rain.
+- Player HUD with cash, health, wanted level, time, weather, driving speed and inventory status.
+- Schematic Srinagar district map with player, market and delivery markers.
 - Editor scene validator for required scene objects and key references.
 
 ## Important limitations
