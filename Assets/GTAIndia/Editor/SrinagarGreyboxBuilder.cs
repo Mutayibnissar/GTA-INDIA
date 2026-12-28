@@ -9,6 +9,9 @@ using GTAIndia.CameraSystem;
 using GTAIndia.Core;
 using GTAIndia.Vehicles;
 using GTAIndia.City;
+using GTAIndia.Interaction;
+using GTAIndia.Gameplay;
+using GTAIndia.World;
 
 /// <summary>
 /// Creates a lightweight, original Srinagar-inspired greybox for gameplay prototyping.
@@ -115,6 +118,22 @@ public static class SrinagarGreyboxBuilder
         var motorData = new SerializedObject(motor);
         motorData.FindProperty("cameraTarget").objectReferenceValue = cameraTarget.transform;
         motorData.ApplyModifiedPropertiesWithoutUndo();
+
+        // Player-facing gameplay systems.
+        player.tag = "Player";
+        player.AddComponent<PlayerInteractor>();
+        var wallet = player.AddComponent<Wallet>();
+        var inventory = player.AddComponent<Inventory>();
+        var missionManager = player.AddComponent<MissionManager>();
+        player.AddComponent<WantedSystem>();
+        var saveSystem = player.AddComponent<SaveSystem>();
+        saveSystem.Configure(player.transform);
+        missionManager.RegisterMission("market_delivery", "A Small Favour",
+            "A shopkeeper near the market needs a parcel taken to the courtyard.",
+            "Reach the residential courtyard marker.", 350);
+
+        var dialogueObject = new GameObject("DialogueUI");
+        dialogueObject.AddComponent<DialogueUI>();
 
         // Main third-person camera.
         var cameraObject = new GameObject("Main Camera");
@@ -321,6 +340,78 @@ public static class SrinagarGreyboxBuilder
             var trafficAI = trafficCar.AddComponent<TrafficVehicleAI>();
             trafficAI.Configure(trafficRoute, start, 6.5f + i * 1.2f);
         }
+
+        // Dialogue, mission-giver and market shop anchors.
+        var missionNpc = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        missionNpc.name = "Market_Mission_Giver";
+        missionNpc.transform.SetParent(world.transform);
+        missionNpc.transform.position = new Vector3(-45f, 1.05f, -16f);
+        missionNpc.transform.localScale = new Vector3(0.55f, 0.95f, 0.55f);
+        missionNpc.GetComponent<Renderer>().sharedMaterial = marking;
+        missionNpc.AddComponent<NPCDialogue>().Configure("Yusuf the Shopkeeper",
+            "Salaam! I have a parcel that needs to reach the residential courtyard. Can you help?",
+            "market_delivery");
+
+        var shop = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        shop.name = "Market_Tea_Stall";
+        shop.transform.SetParent(world.transform);
+        shop.transform.position = new Vector3(-52f, 1.1f, -13f);
+        shop.transform.localScale = new Vector3(2.2f, 2.2f, 1.8f);
+        shop.GetComponent<Renderer>().sharedMaterial = buildingA;
+        shop.AddComponent<ShopCounter>().Configure("Chai & Kahwa Stall", "KashmiriTea", "Kashmiri kahwa", 40);
+
+        // A simple enterable shop interior with paired entry/exit interaction points.
+        var interior = new GameObject("Shop_Interior_Anchor");
+        interior.transform.SetParent(world.transform);
+        interior.transform.position = new Vector3(-75f, 0.9f, -45f);
+        Cube("Shop_Interior_Floor", new Vector3(-75f, -0.15f, -45f), new Vector3(18f, 0.3f, 14f), concrete, world.transform);
+        Cube("Shop_Interior_BackWall", new Vector3(-75f, 2.5f, -52f), new Vector3(18f, 5f, 0.5f), buildingA, world.transform);
+
+        var exteriorDoor = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        exteriorDoor.name = "Shop_Entry_Door";
+        exteriorDoor.transform.SetParent(world.transform);
+        exteriorDoor.transform.position = new Vector3(-55f, 1f, -13f);
+        exteriorDoor.transform.localScale = new Vector3(1.5f, 2f, 0.5f);
+        exteriorDoor.GetComponent<Renderer>().sharedMaterial = roof;
+        exteriorDoor.AddComponent<BuildingDoor>().Configure(interior.transform, "Enter shop interior");
+
+        var interiorExit = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        interiorExit.name = "Shop_Interior_Exit";
+        interiorExit.transform.SetParent(world.transform);
+        interiorExit.transform.position = new Vector3(-75f, 1f, -39f);
+        interiorExit.transform.localScale = new Vector3(1.5f, 2f, 0.5f);
+        interiorExit.GetComponent<Renderer>().sharedMaterial = roof;
+        interiorExit.AddComponent<BuildingDoor>().Configure(new GameObject("Shop_Exterior_Return_Anchor").transform, "Exit to market");
+        var exteriorReturn = world.transform.Find("Shop_Exterior_Return_Anchor");
+        exteriorReturn.position = new Vector3(-55f, 0.9f, -11f);
+
+        // Mission destination trigger at the residential courtyard.
+        var objective = new GameObject("Market_Delivery_Destination");
+        objective.transform.SetParent(world.transform);
+        objective.transform.position = new Vector3(58f, 1f, -62f);
+        var objectiveCollider = objective.AddComponent<BoxCollider>();
+        objectiveCollider.size = new Vector3(8f, 3f, 8f);
+        objectiveCollider.isTrigger = true;
+        objective.AddComponent<MissionObjectiveTrigger>().Configure("market_delivery", "Parcel delivered to the courtyard.");
+
+        // Decorative timed signal and a basic police response prototype.
+        var signalObject = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        signalObject.name = "Boulevard_Traffic_Signal";
+        signalObject.transform.SetParent(world.transform);
+        signalObject.transform.position = new Vector3(12f, 3f, 27f);
+        signalObject.transform.localScale = new Vector3(0.35f, 5f, 0.35f);
+        signalObject.GetComponent<Renderer>().sharedMaterial = marking;
+        signalObject.AddComponent<TrafficSignal>();
+
+        var policeCar = new GameObject("Police_Response_Prototype");
+        policeCar.transform.SetParent(world.transform);
+        policeCar.transform.position = new Vector3(100f, 0.65f, 27f);
+        var policeBody = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        policeBody.transform.SetParent(policeCar.transform);
+        policeBody.transform.localPosition = new Vector3(0f, 0.2f, 0f);
+        policeBody.transform.localScale = new Vector3(1.9f, 0.6f, 3.6f);
+        policeBody.GetComponent<Renderer>().sharedMaterial = marking;
+        policeCar.AddComponent<PoliceResponseAI>().Configure(player.transform);
 
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene, ScenePath);
