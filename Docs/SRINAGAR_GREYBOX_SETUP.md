@@ -42,7 +42,7 @@ This editor-generated scene is a compact, fictionalized Srinagar-inspired test d
 6. Walk to the **Chai & Kahwa Stall**, press **F**, then **Y** to buy Kashmiri kahwa for ₹40. The purchase is recorded in the inventory.
 7. Press **F** at the shop's exterior door to enter the placeholder interior; use the interior exit marker and press **F** to return.
 8. Walk through the market checkpoint marker to update the respawn point.
-9. Press **F5** to save and **F9** to load player position/rotation, cash, inventory, mission progress, wanted level, checkpoint, time and weather. Save/load while on foot; exit the vehicle first.
+9. Press **F5** to save and **F9** to load player position/rotation, cash, health, inventory, mission progress, wanted level, checkpoint, time and weather. Save/load while on foot; exit the vehicle first.
 10. For a persistence check, accept the delivery, collect the parcel, save, then reload. The parcel pickup should remain hidden because the saved inventory already contains it. The delivery objective should remain active. Complete the delivery and verify the reward is paid once.
 11. Toggle rain with **F7**. The directional sun follows a simple time-of-day cycle.
 12. Press **P** to pause/resume. While paused, test save/load and checkpoint respawn; those actions are disabled while driving.
