@@ -40,7 +40,7 @@ This editor-generated scene is a compact, fictionalized Srinagar-inspired test d
 5. Walk to the **Chai & Kahwa Stall**, press **F**, then **Y** to buy Kashmiri kahwa for ₹40. The purchase is recorded in the inventory.
 6. Press **F** at the shop's exterior door to enter the placeholder interior; use the interior exit marker and press **F** to return.
 7. Walk through the market checkpoint marker to update the respawn point.
-8. Press **F5** to save and **F9** to load the saved player position, cash, inventory and mission states.
+8. Press **F5** to save and **F9** to load player position/rotation, cash, inventory, mission progress, wanted level, checkpoint, time and weather. Save/load while on foot; exit the vehicle first.
 9. Toggle rain with **F7**. The directional sun follows a simple time-of-day cycle.
 10. Check the HUD for cash, health, wanted level, time, weather and vehicle speed. Press **M** to hide/show the schematic district map and **N** to expand/collapse it.
 
@@ -51,7 +51,7 @@ This editor-generated scene is a compact, fictionalized Srinagar-inspired test d
 - Pedestrians use simple waypoint movement. Traffic uses kinematic waypoint movement and a basic timed red-light stop; there is no lane planning, obstacle avoidance, collision-aware driving or advanced traffic simulation.
 - NPC dialogue and the shop use a basic keyboard-driven prototype UI. The mission objective is a simple trigger volume; there is no full mission scripting/editor yet.
 - The enterable shop is a small placeholder room, not a fully furnished or streamed interior.
-- Wallet, inventory, mission state and player position are saved locally with PlayerPrefs JSON. This is prototype persistence, not a production save-slot/cloud-save system.
+- Player position/rotation, cash, inventory, mission state, wanted level, checkpoint, time and weather are saved locally with PlayerPrefs JSON. Save/load is blocked while seated in a vehicle. This is prototype persistence, not a production save-slot/cloud-save system.
 - Health and wanted-level systems expose gameplay methods but no complete combat/crime system currently calls them. The police response agent is a simple pursuit prototype, not full police AI.
 - Rain is a basic particle effect. There are no wet-surface shaders, puddles, weather transitions or ambient audio assets yet.
 - The HUD and district map use Unity's immediate-mode `OnGUI` system as a functional placeholder; replace them with a production UI Toolkit or Canvas interface during polish.
