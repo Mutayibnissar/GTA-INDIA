@@ -32,12 +32,15 @@ namespace GTAIndia.Core
                 return;
             }
             Instance = this;
-            if (playerRoot != null)
-            {
-                playerCharacterController = playerRoot.GetComponent<CharacterController>();
-                playerInteractor = playerRoot.GetComponent<PlayerInteractor>();
-                playerRenderers = playerRoot.GetComponentsInChildren<Renderer>(true);
-            }
+            CachePlayerComponents();
+        }
+
+        private void CachePlayerComponents()
+        {
+            if (playerRoot == null) return;
+            if (playerCharacterController == null) playerCharacterController = playerRoot.GetComponent<CharacterController>();
+            if (playerInteractor == null) playerInteractor = playerRoot.GetComponent<PlayerInteractor>();
+            if (playerRenderers == null) playerRenderers = playerRoot.GetComponentsInChildren<Renderer>(true);
         }
 
         public void TryToggleVehicle(VehicleInteractable vehicle)
@@ -53,6 +56,7 @@ namespace GTAIndia.Core
             }
 
             if (vehicle == null || playerRoot == null || playerMotor == null) return;
+            CachePlayerComponents();
             if (Vector3.Distance(playerRoot.position, vehicle.transform.position) > 3.5f) return;
             if (vehicle.DriverSeat == null || vehicle.Controller == null) return;
 
