@@ -2,6 +2,7 @@ using UnityEngine;
 using GTAIndia.CameraSystem;
 using GTAIndia.Player;
 using GTAIndia.Vehicles;
+using GTAIndia.Interaction;
 
 namespace GTAIndia.Core
 {
@@ -15,7 +16,13 @@ namespace GTAIndia.Core
         [SerializeField] private Camera mainCamera;
 
         private VehicleInteractable currentVehicle;
+        private CharacterController playerCharacterController;
+        private PlayerInteractor playerInteractor;
+        private Renderer[] playerRenderers;
         private int lastToggleFrame = -1;
+
+        public bool IsInVehicle => currentVehicle != null;
+        public VehicleController CurrentVehicleController => currentVehicle != null ? currentVehicle.Controller : null;
 
         private void Awake()
         {
@@ -25,6 +32,12 @@ namespace GTAIndia.Core
                 return;
             }
             Instance = this;
+            if (playerRoot != null)
+            {
+                playerCharacterController = playerRoot.GetComponent<CharacterController>();
+                playerInteractor = playerRoot.GetComponent<PlayerInteractor>();
+                playerRenderers = playerRoot.GetComponentsInChildren<Renderer>(true);
+            }
         }
 
         public void TryToggleVehicle(VehicleInteractable vehicle)
@@ -45,7 +58,9 @@ namespace GTAIndia.Core
 
             currentVehicle = vehicle;
             playerMotor.SetControlEnabled(false);
-            playerRoot.gameObject.SetActive(false);
+            if (playerCharacterController != null) playerCharacterController.enabled = false;
+            if (playerInteractor != null) playerInteractor.enabled = false;
+            if (playerRenderers != null) foreach (Renderer renderer in playerRenderers) renderer.enabled = false;
 
             playerRoot.SetPositionAndRotation(vehicle.DriverSeat.position, vehicle.DriverSeat.rotation);
             if (mainCamera != null) mainCamera.transform.SetParent(null);
@@ -64,8 +79,10 @@ namespace GTAIndia.Core
                 ? vehicle.ExitPoint.position
                 : vehicle.transform.position + vehicle.transform.right * 2f;
 
-            playerRoot.gameObject.SetActive(true);
             playerRoot.SetPositionAndRotation(exitPosition, vehicle.transform.rotation);
+            if (playerRenderers != null) foreach (Renderer renderer in playerRenderers) renderer.enabled = true;
+            if (playerCharacterController != null) playerCharacterController.enabled = true;
+            if (playerInteractor != null) playerInteractor.enabled = true;
             playerMotor.SetControlEnabled(true);
 
             if (thirdPersonCamera != null)
