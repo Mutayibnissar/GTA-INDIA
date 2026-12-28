@@ -16,6 +16,7 @@ namespace GTAIndia.Gameplay
         }
 
         public void ClearWantedLevel() { wantedLevel = 0; quietTimer = 0f; }
+        public void SetWantedLevel(int level) { wantedLevel = Mathf.Clamp(level, 0, 5); quietTimer = 0f; }
 
         private void Update()
         {
