@@ -25,6 +25,7 @@ namespace GTAIndia.City
         private float pauseTimer;
         private bool waiting;
         private float reactionTimer;
+        private Vector3 reactionDirection;
 
         private void Start()
         {
@@ -38,6 +39,12 @@ namespace GTAIndia.City
         private void Update()
         {
             if (waypoints == null || waypoints.Length == 0) return;
+            if (reactionTimer > 0f && reactionDirection.sqrMagnitude > 0.01f)
+            {
+                reactionTimer -= Time.deltaTime;
+                MoveInDirection(reactionDirection, walkSpeed * fleeSpeedMultiplier);
+                return;
+            }
             Vector3 threatPosition;
             bool threatened = FindNearbyThreat(out threatPosition);
 
@@ -48,7 +55,8 @@ namespace GTAIndia.City
                 Vector3 flee = transform.position - threatPosition;
                 flee.y = 0f;
                 if (flee.sqrMagnitude < 0.01f) flee = -transform.forward;
-                MoveInDirection(flee.normalized, walkSpeed * fleeSpeedMultiplier);
+                reactionDirection = flee.normalized;
+                MoveInDirection(reactionDirection, walkSpeed * fleeSpeedMultiplier);
                 return;
             }
 
@@ -142,6 +150,16 @@ namespace GTAIndia.City
             if (candidate == null || ownColliders == null) return false;
             foreach (Collider own in ownColliders) if (own == candidate) return true;
             return false;
+        }
+
+        public void ReactToVehicleImpact(Vector3 impactOrigin)
+        {
+            Vector3 away = transform.position - impactOrigin;
+            away.y = 0f;
+            if (away.sqrMagnitude < 0.01f) away = -transform.forward;
+            reactionDirection = away.normalized;
+            reactionTimer = 1.8f;
+            waiting = false;
         }
 
         private void Advance() { targetIndex = (targetIndex + 1) % waypoints.Length; }
