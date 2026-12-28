@@ -7,6 +7,7 @@ namespace GTAIndia.Gameplay
         [SerializeField] private float maxHealth = 100f;
         private float health;
         public float Health => health;
+        public float MaxHealth => maxHealth;
 
         private void Awake() { health = maxHealth; }
 
@@ -24,6 +25,7 @@ namespace GTAIndia.Gameplay
         }
 
         public void Heal(float amount) { if (amount > 0f) health = Mathf.Min(maxHealth, health + amount); }
+        public void SetHealth(float value) { health = Mathf.Clamp(value, 0f, maxHealth); }
 
         private void OnGUI()
         {
