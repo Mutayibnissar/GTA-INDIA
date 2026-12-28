@@ -124,7 +124,7 @@ namespace GTAIndia.UI
 
         private static Rect ToMapRect(Rect map, float worldX, float worldZ, float worldWidth, float worldDepth)
         {
-            const float minX = -130f, maxX = 130f, minZ = -100f, maxZ = 110f;
+            const float minX = -180f, maxX = 180f, minZ = -150f, maxZ = 120f;
             float px = map.x + (worldX - minX) / (maxX - minX) * map.width;
             float py = map.y + (maxZ - worldZ - worldDepth) / (maxZ - minZ) * map.height;
             return new Rect(px, py, worldWidth / (maxX - minX) * map.width, worldDepth / (maxZ - minZ) * map.height);
@@ -132,7 +132,7 @@ namespace GTAIndia.UI
 
         private static void DrawMarker(Rect map, Vector3 worldPosition, string label, Color color)
         {
-            const float minX = -130f, maxX = 130f, minZ = -100f, maxZ = 110f;
+            const float minX = -180f, maxX = 180f, minZ = -150f, maxZ = 120f;
             float px = map.x + (worldPosition.x - minX) / (maxX - minX) * map.width;
             float py = map.y + (maxZ - worldPosition.z) / (maxZ - minZ) * map.height;
             GUI.color = color;
