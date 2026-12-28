@@ -52,7 +52,7 @@ This checklist records code committed to `main`. **Implemented** means source co
 - Police response now follows the player vehicle when occupied, steers around simple obstacles, flashes emergency lights during pursuit and clears wanted status when it reaches arrest range. A restricted-depot trigger can raise wanted level for an in-game pursuit test.
 - The market now has five interactive purchase counters and the district includes additional paired entry/exit doors for an Old City craft house and a southern garden cafe. A vehicle workshop provides a paid full repair service.
 - The generated district footprint has expanded to 360 × 300 metres, with Old City and southern roads, commercial/residential landmarks, added pedestrian loops, two traffic routes and a second timed signal. The schematic map bounds and landmarks have been updated.
-- The scene validator now checks minimum counts for pedestrian, traffic, shop, door and signal content, plus the vehicle damage component.
+- The scene validator now checks minimum counts for pedestrian, traffic, shop, door and signal content, plus vehicle damage, repair workshop and wanted-trigger components.
 - These are implemented source and generator changes. Unity compilation, scene generation, physics tuning and Play Mode acceptance tests are still required; this environment cannot run Unity Editor.
 
 ## Pause-menu milestone
@@ -99,6 +99,7 @@ This checklist records code committed to `main`. **Implemented** means source co
 | 61 | Add restricted-area trigger to activate wanted/police response | Committed; Play Mode test pending |
 | 62 | Add paid vehicle repair workshop and condition restoration | Committed; interaction test pending |
 | 63 | Add workshop and restricted-depot map markers | Committed; map test pending |
+| 64 | Validate the five shops, repair service and wanted trigger | Committed; Editor validation pending |
 
 ## Required local verification
 
