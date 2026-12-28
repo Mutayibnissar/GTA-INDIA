@@ -42,6 +42,7 @@ This checklist records code committed to `main`. **Implemented** means source co
 | 34 | Add on-foot/driving state and vehicle speed readout | Committed |
 | 35 | Keep player HUD active while entering/exiting vehicles | Committed; Unity Play Mode test pending |
 | 36 | Hide delivery destination marker when the delivery mission is not active | Committed |
+| 37 | Add collectable delivery parcel and inventory requirement at destination | Committed; Play Mode test pending |
 
 ## 30 implementation steps
 
