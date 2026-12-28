@@ -25,6 +25,13 @@ This checklist records code committed to `main`. **Implemented** means source co
 19. Checkpoint, health, save/load — prototype systems committed and partly wired.
 20. Wanted/police, time-of-day, rain and editor validation — prototype code committed and scene wiring added.
 
+## Additional HUD and driving usability work
+
+- Cash, health, wanted, time, weather and vehicle speed HUD — committed.
+- Schematic Srinagar district map with player and landmark markers — committed.
+- Map visibility/expanded view controls — committed.
+- Keep player HUD and save components active while entering a vehicle — committed; Play Mode verification pending.
+
 ## 30 implementation steps
 
 | # | Step | Status |
@@ -71,4 +78,4 @@ This checklist records code committed to `main`. **Implemented** means source co
 
 ## Not complete / future production work
 
-Photoreal assets, animation, audio, NavMesh and crowd avoidance, realistic traffic and collisions, complete police/crime/combat loop, branching missions, robust save slots, full interiors, minimap, controller support, Android optimisation, and a distributable build are not included in this prototype batch.
+Photoreal assets, animation, audio, NavMesh and crowd avoidance, realistic traffic and collisions, complete police/crime/combat loop, branching missions, robust save slots, full interiors, a production-grade minimap, controller support, Android optimisation, and a distributable build are not included in this prototype batch. The current HUD/map are functional greybox placeholders.
