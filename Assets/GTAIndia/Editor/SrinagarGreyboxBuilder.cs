@@ -1,0 +1,131 @@
+#if UNITY_EDITOR
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using System.IO;
+
+/// <summary>
+/// Creates a lightweight, original Srinagar-inspired greybox for gameplay prototyping.
+/// All geometry is procedural placeholder geometry, not a surveyed or exact city map.
+/// </summary>
+public static class SrinagarGreyboxBuilder
+{
+    private const string Root = "Assets/GTAIndia";
+    private const string SceneFolder = Root + "/Scenes";
+    private const string ScenePath = SceneFolder + "/Srinagar_Greybox.unity";
+
+    [MenuItem("Tools/GTA India/Generate Srinagar Greybox")]
+    public static void Generate()
+    {
+        EnsureFolder(Root, "Scenes");
+        Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
+        var world = new GameObject("SRINAGAR_GREYBOX");
+        var ground = MakeMaterial("Ground", new Color(0.34f, 0.39f, 0.31f));
+        var asphalt = MakeMaterial("Road_Asphalt", new Color(0.16f, 0.17f, 0.18f));
+        var concrete = MakeMaterial("Promenade_Stone", new Color(0.58f, 0.55f, 0.48f));
+        var water = MakeMaterial("Dal_Lake_Water", new Color(0.12f, 0.32f, 0.37f));
+        var buildingA = MakeMaterial("Building_Warm_Plaster", new Color(0.67f, 0.56f, 0.43f));
+        var buildingB = MakeMaterial("Building_Cool_Plaster", new Color(0.49f, 0.57f, 0.58f));
+        var roof = MakeMaterial("Roof_Dark", new Color(0.20f, 0.23f, 0.24f));
+        var marking = MakeMaterial("Road_Marking", new Color(0.82f, 0.79f, 0.67f));
+
+        // Compact blockout: lake to the north, promenade, Boulevard-style road,
+        // and a simple street/building grid inland.
+        Cube("Terrain_Base", new Vector3(0f, -0.7f, 0f), new Vector3(260f, 1f, 220f), ground, world.transform);
+        Cube("DAL_LAKE", new Vector3(0f, -0.05f, 77f), new Vector3(260f, 0.25f, 66f), water, world.transform);
+        Cube("WATERFRONT_PROMENADE", new Vector3(0f, 0.12f, 39f), new Vector3(260f, 0.5f, 7f), concrete, world.transform);
+        Cube("BOULEVARD_ROAD", new Vector3(0f, 0.05f, 27f), new Vector3(260f, 0.35f, 13f), asphalt, world.transform);
+        Cube("INLAND_MAIN_ROAD", new Vector3(0f, 0.05f, -8f), new Vector3(260f, 0.35f, 10f), asphalt, world.transform);
+        Cube("CONNECTOR_ROAD_WEST", new Vector3(-82f, 0.05f, 9f), new Vector3(9f, 0.35f, 39f), asphalt, world.transform);
+        Cube("CONNECTOR_ROAD_CENTRE", new Vector3(8f, 0.05f, 9f), new Vector3(9f, 0.35f, 39f), asphalt, world.transform);
+        Cube("CONNECTOR_ROAD_EAST", new Vector3(92f, 0.05f, 9f), new Vector3(9f, 0.35f, 39f), asphalt, world.transform);
+
+        for (int x = -120; x <= 120; x += 20)
+            Cube("Boulevard_Dashed_Marking", new Vector3(x, 0.245f, 27f), new Vector3(7f, 0.04f, 0.18f), marking, world.transform);
+
+        // Promenade edge markers and simple jetty/pier placeholders.
+        for (int x = -124; x <= 124; x += 16)
+            Cube("Promenade_Lamp_Post", new Vector3(x, 2.2f, 35.5f), new Vector3(0.22f, 4.4f, 0.22f), roof, world.transform);
+        for (int x = -80; x <= 80; x += 40)
+            Cube("Lake_Jetty", new Vector3(x, 0.05f, 53f), new Vector3(4f, 0.35f, 22f), concrete, world.transform);
+
+        // Inland blocks with varied heights and simple pitched-roof silhouettes.
+        int index = 0;
+        for (int z = -25; z >= -85; z -= 20)
+        {
+            for (int x = -112; x <= 112; x += 24)
+            {
+                if (Mathf.Abs(x) < 20 && z > -55) continue; // keep a central route open
+                float width = 11f + (index % 3) * 2f;
+                float depth = 10f + (index % 2) * 3f;
+                float height = 7f + (index % 5) * 1.8f;
+                var mat = (index % 2 == 0) ? buildingA : buildingB;
+                Vector3 pos = new Vector3(x, height * 0.5f, z);
+                Cube("Kashmiri_Street_Building_" + index, pos, new Vector3(width, height, depth), mat, world.transform);
+                Cube("Roof_Block_" + index, new Vector3(x, height + 0.55f, z), new Vector3(width + 0.8f, 1.1f, depth + 0.8f), roof, world.transform);
+                index++;
+            }
+        }
+
+        // A few open courtyards / market pads as readable gameplay landmarks.
+        Cube("MARKET_SQUARE_BLOCKOUT", new Vector3(-48f, 0.03f, -18f), new Vector3(25f, 0.2f, 15f), concrete, world.transform);
+        Cube("RESIDENTIAL_COURTYARD_BLOCKOUT", new Vector3(58f, 0.03f, -62f), new Vector3(22f, 0.2f, 18f), concrete, world.transform);
+
+        // Spawn marker and a directional light for immediate scene readability.
+        var spawn = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        spawn.name = "PLAYER_SPAWN_PLACEHOLDER";
+        spawn.transform.SetParent(world.transform);
+        spawn.transform.position = new Vector3(0f, 1.2f, 12f);
+        spawn.transform.localScale = new Vector3(0.7f, 1.2f, 0.7f);
+        spawn.GetComponent<Renderer>().sharedMaterial = marking;
+
+        var light = new GameObject("Greybox_Sun");
+        light.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+        var directional = light.AddComponent<Light>();
+        directional.type = LightType.Directional;
+        directional.intensity = 1.15f;
+
+        var cameraObject = new GameObject("Greybox_Overview_Camera");
+        cameraObject.tag = "MainCamera";
+        cameraObject.transform.position = new Vector3(0f, 105f, -125f);
+        cameraObject.transform.rotation = Quaternion.Euler(32f, 0f, 0f);
+        cameraObject.AddComponent<Camera>();
+
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene, ScenePath);
+        Selection.activeGameObject = world;
+        Debug.Log("Srinagar greybox generated at " + ScenePath + ". Replace placeholder geometry with licensed, optimized assets as the project matures.");
+    }
+
+    private static void EnsureFolder(string parent, string child)
+    {
+        if (!AssetDatabase.IsValidFolder(parent))
+            AssetDatabase.CreateFolder("Assets", "GTAIndia");
+        string path = parent + "/" + child;
+        if (!AssetDatabase.IsValidFolder(path))
+            AssetDatabase.CreateFolder(parent, child);
+    }
+
+    private static Material MakeMaterial(string name, Color color)
+    {
+        Shader shader = Shader.Find("Universal Render Pipeline/Lit");
+        if (shader == null) shader = Shader.Find("Standard");
+        var material = new Material(shader) { name = name };
+        material.color = color;
+        return material;
+    }
+
+    private static GameObject Cube(string name, Vector3 position, Vector3 scale, Material material, Transform parent)
+    {
+        var obj = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        obj.name = name;
+        obj.transform.SetParent(parent);
+        obj.transform.position = position;
+        obj.transform.localScale = scale;
+        obj.GetComponent<Renderer>().sharedMaterial = material;
+        return obj;
+    }
+}
+#endif
