@@ -55,6 +55,12 @@ This checklist records code committed to `main`. **Implemented** means source co
 - The scene validator now checks minimum counts for pedestrian, traffic, shop, door and signal content, plus vehicle damage, repair workshop and wanted-trigger components.
 - These are implemented source and generator changes. Unity compilation, scene generation, physics tuning and Play Mode acceptance tests are still required; this environment cannot run Unity Editor.
 
+## Mission journal milestone
+
+- Added a J-key mission journal showing every registered mission, its available/in-progress/completed state, current objective, description and reward.
+- The journal reads the existing MissionManager state, so it reflects mission acceptance, objective updates, completion and save restoration without duplicating mission data.
+- The generated player receives the journal component and the scene validator requires it. Unity UI layout and Play Mode testing remain pending.
+
 ## Two-mission district milestone
 
 - Added a second side mission, **A Phone Returned**, offered by Amin the Old City craft merchant.
@@ -112,6 +118,8 @@ This checklist records code committed to `main`. **Implemented** means source co
 | 65 | Add second side mission with independent pickup and destination | Committed; Play Mode test pending |
 | 66 | Generalise mission pickup/objective interactions for reusable missions | Committed; Play Mode test pending |
 | 67 | Add active side-mission map markers and validate mission content | Committed; Editor validation pending |
+| 68 | Add mission journal with mission states, objectives and rewards | Committed; Play Mode test pending |
+| 69 | Wire mission journal into generated player and scene validator | Committed; Editor validation pending |
 
 ## Required local verification
 
