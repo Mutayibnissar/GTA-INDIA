@@ -1,6 +1,7 @@
 using UnityEngine;
 using GTAIndia.Gameplay;
 using GTAIndia.World;
+using GTAIndia.Core;
 
 namespace GTAIndia.UI
 {
@@ -45,7 +46,7 @@ namespace GTAIndia.UI
         private void DrawStatus()
         {
             float width = Mathf.Min(340f, Screen.width - 32f);
-            GUI.Box(new Rect(16f, 16f, width, 112f), "GTA-INDIA  |  SRINAGAR");
+            GUI.Box(new Rect(16f, 16f, width, 132f), "GTA-INDIA  |  SRINAGAR");
             int cash = wallet != null ? wallet.Cash : 0;
             int hp = health != null ? Mathf.CeilToInt(health.Health) : 100;
             int stars = wanted != null ? wanted.WantedLevel : 0;
@@ -54,6 +55,9 @@ namespace GTAIndia.UI
             GUI.Label(new Rect(30f, 42f, width - 28f, 22f), "CASH  ₹" + cash + "     HEALTH  " + hp + "%");
             GUI.Label(new Rect(30f, 64f, width - 28f, 22f), "TIME  " + time + "     WEATHER  " + climate);
             GUI.Label(new Rect(30f, 86f, width - 28f, 22f), "WANTED  " + (stars > 0 ? new string('★', stars) : "None") + "     MAP  M");
+            bool driving = GameSession.Instance != null && GameSession.Instance.IsInVehicle;
+            float speed = driving && GameSession.Instance.CurrentVehicleController != null ? GameSession.Instance.CurrentVehicleController.SpeedKph : 0f;
+            GUI.Label(new Rect(30f, 108f, width - 28f, 22f), driving ? "DRIVING  " + Mathf.RoundToInt(speed) + " km/h" : "ON FOOT");
             if (missions != null && missions.ActiveMission != null)
             {
                 GUI.Box(new Rect(16f, 138f, width, 84f), "CURRENT OBJECTIVE");
