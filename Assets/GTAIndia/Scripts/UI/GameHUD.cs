@@ -1,0 +1,117 @@
+using UnityEngine;
+using GTAIndia.Gameplay;
+using GTAIndia.World;
+
+namespace GTAIndia.UI
+{
+    /// <summary>
+    /// Lightweight prototype HUD and schematic district map. Coordinates are for the generated greybox only.
+    /// </summary>
+    public class GameHUD : MonoBehaviour
+    {
+        [SerializeField] private bool showMap = true;
+        [SerializeField] private bool expandedMap;
+        private Wallet wallet;
+        private MissionManager missions;
+        private PlayerHealth health;
+        private WantedSystem wanted;
+        private Inventory inventory;
+        private TimeOfDayController timeOfDay;
+        private WeatherController weather;
+
+        private void Awake()
+        {
+            wallet = GetComponent<Wallet>();
+            missions = GetComponent<MissionManager>();
+            health = GetComponent<PlayerHealth>();
+            wanted = GetComponent<WantedSystem>();
+            inventory = GetComponent<Inventory>();
+            timeOfDay = FindFirstObjectByType<TimeOfDayController>();
+            weather = FindFirstObjectByType<WeatherController>();
+        }
+
+        private void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.M)) showMap = !showMap;
+            if (Input.GetKeyDown(KeyCode.N) && showMap) expandedMap = !expandedMap;
+        }
+
+        private void OnGUI()
+        {
+            DrawStatus();
+            if (showMap) DrawMap();
+        }
+
+        private void DrawStatus()
+        {
+            float width = Mathf.Min(340f, Screen.width - 32f);
+            GUI.Box(new Rect(16f, 16f, width, 112f), "GTA-INDIA  |  SRINAGAR");
+            int cash = wallet != null ? wallet.Cash : 0;
+            int hp = health != null ? Mathf.CeilToInt(health.Health) : 100;
+            int stars = wanted != null ? wanted.WantedLevel : 0;
+            string time = timeOfDay != null ? timeOfDay.ClockText : "Day";
+            string climate = weather != null && weather.IsRaining ? "Rain" : "Clear";
+            GUI.Label(new Rect(30f, 42f, width - 28f, 22f), "CASH  ₹" + cash + "     HEALTH  " + hp + "%");
+            GUI.Label(new Rect(30f, 64f, width - 28f, 22f), "TIME  " + time + "     WEATHER  " + climate);
+            GUI.Label(new Rect(30f, 86f, width - 28f, 22f), "WANTED  " + (stars > 0 ? new string('★', stars) : "None") + "     MAP  M");
+            if (missions != null && missions.ActiveMission != null)
+            {
+                GUI.Box(new Rect(16f, 138f, width, 84f), "CURRENT OBJECTIVE");
+                GUI.Label(new Rect(30f, 163f, width - 28f, 22f), missions.ActiveMission.title);
+                GUI.Label(new Rect(30f, 185f, width - 28f, 30f), missions.ActiveMission.objective);
+            }
+            if (inventory != null && inventory.Entries.Count > 0)
+            {
+                string item = inventory.Entries[0].itemId + " x" + inventory.Entries[0].quantity;
+                GUI.Label(new Rect(18f, Screen.height - 34f, 300f, 24f), "INVENTORY  " + item);
+            }
+        }
+
+        private void DrawMap()
+        {
+            float size = expandedMap ? Mathf.Min(Screen.height - 40f, Screen.width - 40f) : 190f;
+            float x = expandedMap ? (Screen.width - size) * 0.5f : Screen.width - size - 18f;
+            float y = expandedMap ? (Screen.height - size) * 0.5f : 18f;
+            Rect panel = new Rect(x, y, size, size);
+            GUI.Box(panel, expandedMap ? "SRINAGAR DISTRICT MAP  |  N" : "DISTRICT MAP  |  N");
+            Rect map = new Rect(panel.x + 10f, panel.y + 24f, panel.width - 20f, panel.height - 36f);
+            GUI.Box(map, "");
+
+            // Schematic water, promenade and road bands (not a navigationally accurate map).
+            GUI.color = new Color(0.25f, 0.55f, 0.65f, 0.8f);
+            GUI.Box(ToMapRect(map, -130f, 44f, 260f, 66f), "");
+            GUI.color = new Color(0.72f, 0.68f, 0.56f, 0.9f);
+            GUI.Box(ToMapRect(map, -130f, 35f, 260f, 7f), "");
+            GUI.color = new Color(0.25f, 0.25f, 0.27f, 0.95f);
+            GUI.Box(ToMapRect(map, -130f, 22f, 260f, 13f), "");
+            GUI.Box(ToMapRect(map, -130f, -13f, 260f, 10f), "");
+
+            DrawMarker(map, new Vector3(-48f, 0f, -18f), "M", Color.yellow);
+            DrawMarker(map, new Vector3(58f, 0f, -62f), "D", Color.green);
+            DrawMarker(map, transform.position, "P", Color.white);
+            GUI.color = Color.white;
+            if (expandedMap)
+                GUI.Label(new Rect(panel.x + 14f, panel.yMax - 22f, panel.width - 20f, 18f), "P You   M Market   D Delivery   |   N close");
+            else
+                GUI.Label(new Rect(panel.x + 12f, panel.yMax - 20f, panel.width - 16f, 18f), "N expand");
+            GUI.color = Color.white;
+        }
+
+        private static Rect ToMapRect(Rect map, float worldX, float worldZ, float worldWidth, float worldDepth)
+        {
+            const float minX = -130f, maxX = 130f, minZ = -100f, maxZ = 110f;
+            float px = map.x + (worldX - minX) / (maxX - minX) * map.width;
+            float py = map.y + (maxZ - worldZ - worldDepth) / (maxZ - minZ) * map.height;
+            return new Rect(px, py, worldWidth / (maxX - minX) * map.width, worldDepth / (maxZ - minZ) * map.height);
+        }
+
+        private static void DrawMarker(Rect map, Vector3 worldPosition, string label, Color color)
+        {
+            const float minX = -130f, maxX = 130f, minZ = -100f, maxZ = 110f;
+            float px = map.x + (worldPosition.x - minX) / (maxX - minX) * map.width;
+            float py = map.y + (maxZ - worldPosition.z) / (maxZ - minZ) * map.height;
+            GUI.color = color;
+            GUI.Box(new Rect(px - 5f, py - 5f, 10f, 10f), label);
+        }
+    }
+}
