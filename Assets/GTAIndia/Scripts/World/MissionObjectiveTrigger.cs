@@ -10,15 +10,17 @@ namespace GTAIndia.World
         [SerializeField] private string missionId;
         [SerializeField] private string completionMessage = "Objective reached.";
         [SerializeField] private string requiredItemId;
+        [SerializeField] private string missingItemMessage = "You need to collect the required item first.";
         [SerializeField] private bool consumeRequiredItem = true;
         private bool completed;
 
-        public void Configure(string id, string message, string requiredItem = "", bool consumeItem = true)
+        public void Configure(string id, string message, string requiredItem = "", bool consumeItem = true, string missingMessage = "You need to collect the required item first.")
         {
             missionId = id;
             completionMessage = message;
             requiredItemId = requiredItem;
             consumeRequiredItem = consumeItem;
+            missingItemMessage = missingMessage;
             Collider trigger = GetComponent<Collider>();
             trigger.isTrigger = true;
         }
@@ -34,7 +36,7 @@ namespace GTAIndia.World
             {
                 if (inventory == null || inventory.Count(requiredItemId) < 1)
                 {
-                    DialogueUI.Instance?.Show("Delivery", "You need to collect the parcel from the market before delivering it.");
+                    DialogueUI.Instance?.Show("Objective", missingItemMessage);
                     return;
                 }
                 if (consumeRequiredItem) inventory.Remove(requiredItemId);
@@ -42,6 +44,7 @@ namespace GTAIndia.World
 
             completed = true;
             manager.CompleteMission(missionId);
+            DialogueUI.Instance?.Show("Objective complete", completionMessage);
             Debug.Log("[GTA-INDIA] " + completionMessage);
         }
     }
