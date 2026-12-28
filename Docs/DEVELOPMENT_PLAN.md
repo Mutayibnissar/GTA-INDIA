@@ -11,7 +11,7 @@ The repository now contains an editor-generated Srinagar-inspired greybox and a 
 - Waypoint pedestrian and traffic prototypes; a timed traffic signal can stop nearby traffic.
 - Player interaction prompts, NPC dialogue and a basic dialogue choice UI.
 - Wallet, inventory, market shop and a small paired-door interior.
-- Starter mission, objective trigger and cash reward.
+- Starter parcel pickup and delivery mission, inventory requirement, objective trigger and cash reward.
 - Checkpoint, health, local save/load, wanted-level and police pursuit prototypes.
 - Directional-light time-of-day cycle and toggleable rain particles.
 - Editor scene validator and setup documentation.
