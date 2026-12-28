@@ -25,6 +25,7 @@ namespace GTAIndia.Vehicles
 
         private Rigidbody body;
         private bool playerInControl;
+        public float SpeedKph => body != null ? body.linearVelocity.magnitude * 3.6f : 0f;
 
         private void Awake()
         {
