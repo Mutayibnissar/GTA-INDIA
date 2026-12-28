@@ -102,9 +102,13 @@ namespace GTAIndia.City
                 lightTimer = 0f;
                 lightPhase = 1 - lightPhase;
             }
-            bool active = wanted != null && wanted.WantedLevel > 0 && lightPhase == 0;
-            foreach (Light emergencyLight in emergencyLights)
-                if (emergencyLight != null) emergencyLight.enabled = active;
+            bool pursuing = wanted != null && wanted.WantedLevel > 0;
+            for (int i = 0; i < emergencyLights.Length; i++)
+            {
+                if (emergencyLights[i] == null) continue;
+                emergencyLights[i].enabled = pursuing &&
+                    (emergencyLights.Length == 1 || i % 2 == lightPhase);
+            }
         }
     }
 }
