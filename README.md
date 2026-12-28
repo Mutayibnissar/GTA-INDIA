@@ -44,7 +44,7 @@ Docs/
 1. Install Unity 6 with the **3D (URP)** project template.
 2. Create a new project and copy this repository's `Assets/GTAIndia` folder into its `Assets` directory.
 3. In **Edit → Project Settings → Player → Other Settings**, set **Active Input Handling** to **Both** (or **Input Manager (Old)**). The starter gameplay scripts use Unity's legacy `Input` API.
-4. Wait for Unity to compile. To generate the environment, choose **Tools → GTA India → Generate Srinagar Greybox**.
+4. Wait for Unity to compile. To generate the environment, choose **Tools → GTA India → Generate Srinagar Greybox**. Then run **Tools → GTA India → Validate Current Scene**.
 5. Open `Assets/GTAIndia/Scenes/Srinagar_Greybox.unity` and press Play.
 6. Read `Docs/SRINAGAR_GREYBOX_SETUP.md` for prototype controls and limitations.
 
@@ -64,7 +64,7 @@ Docs/
 
 1. **Foundation:** player movement, third-person camera, vehicle entry/exit and basic driving — starter scripts committed; Unity validation still pending.
 2. **Srinagar greybox:** procedural lakefront, promenade, Boulevard-style road, connector streets, building blocks, market pad and courtyard.
-3. **City-life prototype:** waypoint pedestrians on the promenade/market loop and two kinematic Boulevard traffic cars are included. Smarter pathfinding, obstacle avoidance, traffic signals, ambient audio and day/night cycle remain future work.
+3. **City-life prototype:** waypoint pedestrians on the promenade/market loop and two kinematic Boulevard traffic cars are included. The player vehicle has visible WheelCollider-driven wheel meshes. An editor validation command checks the generated scene's key references and system counts. Smarter pathfinding, obstacle avoidance, traffic signals, ambient audio and day/night cycle remain future work.
 4. **Gameplay:** interaction framework, mission flow, wanted/police response and save/load.
 5. **Polish:** licensed environment/vehicle assets, optimisation, accessibility and controller support.
 6. **Android adaptation:** profile and redesign controls/performance after the PC prototype is stable.
