@@ -20,14 +20,25 @@ namespace GTAIndia.World
             displayName = label;
         }
 
+        private Inventory playerInventory;
+
+        private void Start()
+        {
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            playerInventory = player != null ? player.GetComponent<Inventory>() : null;
+            ReconcileWithInventory();
+        }
+
         private void Update()
         {
-            // The scene is regenerated/reloaded independently of PlayerPrefs.
-            // Reconcile the pickup with saved inventory to prevent duplicate parcels.
-            if (collected) return;
-            GameObject player = GameObject.FindGameObjectWithTag("Player");
-            Inventory inventory = player != null ? player.GetComponent<Inventory>() : null;
-            if (inventory != null && inventory.Count(itemId) > 0)
+            // Save loading can replace inventory after scene startup.
+            ReconcileWithInventory();
+        }
+
+        private void ReconcileWithInventory()
+        {
+            if (collected || playerInventory == null) return;
+            if (playerInventory.Count(itemId) > 0)
             {
                 collected = true;
                 gameObject.SetActive(false);
