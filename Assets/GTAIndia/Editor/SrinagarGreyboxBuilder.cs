@@ -388,6 +388,14 @@ public static class SrinagarGreyboxBuilder
             "Salaam! I have a parcel that needs to reach the residential courtyard. Can you help?",
             "market_delivery");
 
+        var parcelCrate = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        parcelCrate.name = "Market_Delivery_Parcel";
+        parcelCrate.transform.SetParent(world.transform);
+        parcelCrate.transform.position = new Vector3(-39f, 0.55f, -17f);
+        parcelCrate.transform.localScale = new Vector3(0.8f, 0.8f, 0.8f);
+        parcelCrate.GetComponent<Renderer>().sharedMaterial = roof;
+        parcelCrate.AddComponent<ParcelPickup>().Configure("market_delivery", "MarketParcel", "sealed parcel");
+
         var shop = GameObject.CreatePrimitive(PrimitiveType.Cube);
         shop.name = "Market_Tea_Stall";
         shop.transform.SetParent(world.transform);
@@ -429,7 +437,7 @@ public static class SrinagarGreyboxBuilder
         var objectiveCollider = objective.AddComponent<BoxCollider>();
         objectiveCollider.size = new Vector3(8f, 3f, 8f);
         objectiveCollider.isTrigger = true;
-        objective.AddComponent<MissionObjectiveTrigger>().Configure("market_delivery", "Parcel delivered to the courtyard.");
+        objective.AddComponent<MissionObjectiveTrigger>().Configure("market_delivery", "Parcel delivered to the courtyard.", "MarketParcel", true);
 
         // Decorative timed signal and a basic police response prototype.
         var signalObject = GameObject.CreatePrimitive(PrimitiveType.Cube);
