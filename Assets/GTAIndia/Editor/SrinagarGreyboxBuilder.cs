@@ -563,7 +563,7 @@ public static class SrinagarGreyboxBuilder
             new Vector3(150f, 0f, -135f), buildingA, concrete, roof, world.transform);
 
         Cube("VEHICLE_WORKSHOP_PAD", new Vector3(160f, 0.03f, -92f), new Vector3(18f, 0.2f, 14f), concrete, world.transform);
-        var workshop = Cube("Jhelum_Vehicle_Workshop", new Vector3(160f, 1.15f, -92f),
+        var workshop = Cube("Jhelum_Vehicle_Workshop", new Vector3(153f, 1.15f, -92f),
             new Vector3(3.2f, 2.3f, 2.8f), roof, world.transform);
         workshop.AddComponent<VehicleRepairShop>().Configure("Jhelum Vehicle Workshop", 250, 7f);
 
