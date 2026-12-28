@@ -4,6 +4,9 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using GTAIndia.City;
+using GTAIndia.Gameplay;
+using GTAIndia.Interaction;
+using GTAIndia.World;
 using GTAIndia.Core;
 using GTAIndia.Player;
 using GTAIndia.Vehicles;
@@ -25,6 +28,18 @@ public static class GTAIndiaSceneValidator
         if (wheelCount < 4) issues.Add("Expected at least four WheelColliders; found " + wheelCount + ".");
         if (pedestrianCount == 0) issues.Add("No PedestrianWalker agents found.");
         if (trafficCount == 0) issues.Add("No TrafficVehicleAI agents found.");
+        if (Object.FindFirstObjectByType<PlayerInteractor>() == null) issues.Add("No PlayerInteractor found.");
+        if (Object.FindFirstObjectByType<DialogueUI>() == null) issues.Add("No DialogueUI found.");
+        if (Object.FindFirstObjectByType<MissionManager>() == null) issues.Add("No MissionManager found.");
+        if (Object.FindFirstObjectByType<Wallet>() == null) issues.Add("No Wallet found.");
+        if (Object.FindFirstObjectByType<Inventory>() == null) issues.Add("No Inventory found.");
+        if (Object.FindFirstObjectByType<SaveSystem>() == null) issues.Add("No SaveSystem found.");
+        if (Object.FindFirstObjectByType<TrafficSignal>() == null) issues.Add("No TrafficSignal found.");
+        if (Object.FindFirstObjectByType<NPCDialogue>() == null) issues.Add("No NPCDialogue found.");
+        if (Object.FindFirstObjectByType<ShopCounter>() == null) issues.Add("No ShopCounter found.");
+        if (Object.FindFirstObjectByType<BuildingDoor>() == null) issues.Add("No BuildingDoor found.");
+        if (Object.FindFirstObjectByType<MissionObjectiveTrigger>() == null) issues.Add("No MissionObjectiveTrigger found.");
+        if (Object.FindFirstObjectByType<PoliceResponseAI>() == null) issues.Add("No PoliceResponseAI found.");
 
         var session = Object.FindFirstObjectByType<GameSession>();
         if (session != null)
