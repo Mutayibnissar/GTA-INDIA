@@ -18,7 +18,7 @@ namespace GTAIndia.World
             ambientColor.SetKeys(
                 new[] { new GradientColorKey(new Color(0.08f, 0.1f, 0.18f), 0f), new GradientColorKey(new Color(0.75f, 0.82f, 0.95f), 0.5f), new GradientColorKey(new Color(0.08f, 0.1f, 0.18f), 1f) },
                 new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 1f) });
-            sunIntensity = AnimationCurve.EaseInOut(0f, 0.05f, 1f, 0.05f);
+            sunIntensity = new AnimationCurve(\n                new Keyframe(0f, 0.05f),\n                new Keyframe(0.25f, 0.8f),\n                new Keyframe(0.5f, 1.2f),\n                new Keyframe(0.75f, 0.8f),\n                new Keyframe(1f, 0.05f));
         }
 
         private void Update()
