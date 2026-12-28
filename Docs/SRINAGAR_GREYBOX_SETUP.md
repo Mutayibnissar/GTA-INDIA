@@ -1,6 +1,6 @@
 # Srinagar Greybox — setup
 
-This is the first blockout milestone for GTA-INDIA. It generates a compact, fictionalized Srinagar-inspired gameplay test area with a Dal Lake water plane, waterfront promenade, Boulevard-style road, connector streets, inland building blocks, a market pad, and a residential courtyard.
+This milestone generates a compact, fictionalized Srinagar-inspired gameplay test area: a Dal Lake water plane, waterfront promenade, Boulevard-style road, connector streets, inland building blocks, a market pad, and a residential courtyard. It also adds a basic player, third-person camera, test vehicle, waypoint pedestrians, and simple waypoint traffic.
 
 ## Generate the scene
 
@@ -9,13 +9,24 @@ This is the first blockout milestone for GTA-INDIA. It generates a compact, fict
 3. Wait for Unity to compile scripts.
 4. In Unity, choose **Tools → GTA India → Generate Srinagar Greybox**.
 5. Open `Assets/GTAIndia/Scenes/Srinagar_Greybox.unity`.
+6. Press Play to test walking, camera look, vehicle entry/exit, and the simple city agents.
 
-## Important
+## Prototype controls
 
-- The generator also creates a basic third-person player, follow camera, GameSession, and a test vehicle with four WheelColliders. This is intended as a first integrated play-test setup, not a finished game.\n\nThis is a procedural greybox, not an accurate survey/map of Srinagar and not a finished environment.
-- All buildings, roads, shoreline and landmarks are placeholder primitives intended for scale, route and gameplay tests.
-- The scene generator creates placeholder materials at runtime in the editor; replace them with project-managed materials and optimized assets before production.
-- The generated scene includes placeholder player and vehicle objects wired to the current scripts. Check the Inspector references and tune the WheelCollider suspension/handling in Unity before driving.
+- **WASD:** walk / steer and throttle
+- **Left Shift:** sprint
+- **Space:** jump on foot / handbrake in vehicle
+- **E:** enter or exit the test vehicle when close
+- **Mouse:** camera look
+- **Escape:** unlock or relock the cursor
+
+## Current limitations
+
+- This is a procedural greybox, not an accurate survey/map of Srinagar or a finished environment.
+- All buildings, roads, shoreline, people and vehicles are placeholder geometry intended for scale and gameplay tests.
+- Pedestrians and traffic follow simple waypoint loops. They do not yet avoid obstacles, obey signals, react to the player, or use NavMesh/pathfinding.
+- Traffic cars are kinematic prototypes, not full vehicle-physics traffic.
+- The generated test vehicle uses WheelColliders; tune suspension, friction, torque and steering in Unity before driving.
+- The generator creates placeholder materials in the editor. Replace them with project-managed materials and optimized assets before production.
 - Unity Editor compilation and runtime testing have not been performed in this environment.
 - If OpenStreetMap data is added later, preserve required attribution and comply with ODbL terms. Use only assets whose licences permit the intended distribution.
-\n## Prototype controls\n\n- **WASD:** walk / steer and throttle\n- **Left Shift:** sprint\n- **Space:** jump on foot / handbrake in vehicle\n- **E:** enter or exit the test vehicle when close\n- **Mouse:** camera look\n- **Escape:** unlock or relock the cursor\n
