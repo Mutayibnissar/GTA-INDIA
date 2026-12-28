@@ -116,7 +116,7 @@ namespace GTAIndia.UI
             DrawMarker(map, transform.position, "P", Color.white);
             GUI.color = Color.white;
             if (expandedMap)
-                GUI.Label(new Rect(panel.x + 14f, panel.yMax - 22f, panel.width - 20f, 18f), "P You   M Market   C Collect   D Delivery   |   N close");
+                GUI.Label(new Rect(panel.x + 14f, panel.yMax - 22f, panel.width - 20f, 18f), "P You   M Market   B Bazaar   G Garden   R Riverfront   C Collect   D Delivery   |   N close");
             else
                 GUI.Label(new Rect(panel.x + 12f, panel.yMax - 20f, panel.width - 16f, 18f), "N expand");
             GUI.color = Color.white;
