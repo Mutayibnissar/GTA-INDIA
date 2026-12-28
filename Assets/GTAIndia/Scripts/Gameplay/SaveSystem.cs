@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using GTAIndia.World;
+using GTAIndia.Core;
 
 namespace GTAIndia.Gameplay
 {
@@ -28,8 +29,11 @@ namespace GTAIndia.Gameplay
 
         public void Configure(Transform playerTransform) { player = playerTransform; }
 
+        private bool IsDriving => GameSession.Instance != null && GameSession.Instance.IsInVehicle;
+
         public void Save()
         {
+            if (IsDriving) { Debug.LogWarning("[GTA-INDIA] Exit the vehicle before saving."); return; }
             if (player == null) return;
             Wallet wallet = GetComponent<Wallet>();
             Inventory inventory = GetComponent<Inventory>();
@@ -69,6 +73,7 @@ namespace GTAIndia.Gameplay
 
         public bool Load()
         {
+            if (IsDriving) { Debug.LogWarning("[GTA-INDIA] Exit the vehicle before loading."); return false; }
             if (!PlayerPrefs.HasKey(SaveKey) || player == null) return false;
             GameSaveData data = JsonUtility.FromJson<GameSaveData>(PlayerPrefs.GetString(SaveKey));
             if (data == null) return false;
@@ -108,7 +113,7 @@ namespace GTAIndia.Gameplay
         private void Update()
         {
             if (Input.GetKeyDown(KeyCode.F5)) Save();
-            if (Input.GetKeyDown(KeyCode.F9) && !Load()) Debug.Log("[GTA-INDIA] No save found.");
+            if (Input.GetKeyDown(KeyCode.F9) && !Load() && !IsDriving) Debug.Log("[GTA-INDIA] No save found.");
         }
     }
 }
