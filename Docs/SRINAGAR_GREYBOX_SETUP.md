@@ -53,7 +53,7 @@ This editor-generated scene is a 360 × 300 m fictionalized Srinagar-inspired te
 
 ## Current limitations
 
-- The 360 × 300 m district is a procedural blockout, not an accurate survey/map of Srinagar or a finished environment.
+- A second mission, **A Phone Returned**, is offered by Amin the Old City craft merchant. Collect the lost phone near the Old City craft house and return it to its owner at the South Garden Cafe for ₹500. The map shows the pickup and return markers only while this mission is active. Complete the first mission before accepting this one.\n\nThe 360 × 300 m district is a procedural blockout, not an accurate survey/map of Srinagar or a finished environment.
 - Buildings, roads, shoreline, characters and vehicles use primitive placeholder geometry.
 - Pedestrians use waypoint movement with dwell pauses, obstacle steering, personal-space separation and a simple flee reaction. Traffic uses two kinematic route loops, visible timed lights, signal-aware deceleration and a forward check for another traffic agent. This remains a prototype: there is no lane planning, path replanning, robust collision response, pedestrian crossing logic or advanced traffic simulation.
 - The player test vehicle now has speed-sensitive steering, reverse, braking, handbrake, traction scaling, downforce and anti-roll forces. Its WheelCollider friction and suspension still require hands-on tuning against the actual Unity physics scene.
