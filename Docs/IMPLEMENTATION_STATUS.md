@@ -33,6 +33,13 @@ This checklist records code committed to `main`. **Implemented** means source co
 - The delivery destination still requires the parcel and consumes it on successful delivery.
 - These changes are committed; Unity Play Mode verification remains pending.
 
+## Pause-menu milestone
+
+- Added a keyboard pause overlay on P with resume, save, load and checkpoint respawn buttons.
+- Gameplay time pauses while the overlay is open; the menu remains interactive and restores the prior time scale/cursor state on resume.
+- Save/load and checkpoint respawn actions are disabled while driving.
+- Editor generation now attaches the pause component to the player. Unity Play Mode verification remains pending.
+
 ## HUD and driving usability milestone
 
 | # | Feature | Status |
@@ -47,6 +54,8 @@ This checklist records code committed to `main`. **Implemented** means source co
 | 38 | Persist rotation, wanted level, checkpoint, time and weather in local saves | Committed; Play Mode test pending |
 | 39 | Update the mission HUD objective after parcel pickup | Committed; Play Mode test pending |
 | 40 | Reconcile parcel pickup with saved inventory and sanitise restored active missions | Committed; Play Mode test pending |
+| 41 | Add pause overlay and pause-safe menu input | Committed; Play Mode test pending |
+| 42 | Add save/load and checkpoint actions to pause menu | Committed; Play Mode test pending |
 
 ## Required local verification
 
