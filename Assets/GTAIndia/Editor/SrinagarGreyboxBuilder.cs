@@ -73,6 +73,9 @@ public static class SrinagarGreyboxBuilder
             for (int x = -160; x <= 160; x += 24)
             {
                 if (Mathf.Abs(x) < 20 && z > -55) continue; // keep a central route open
+                if (z == -65 || z == -105) continue; // preserve the Old City and southern cross streets
+                if (Mathf.Abs(x + 95f) < 16f || Mathf.Abs(x - 35f) < 16f) continue; // keep connector roads clear
+                if (x < -100f && z < -75f && z > -110f) continue; // reserve the Old City bazaar court
                 float width = 11f + (index % 3) * 2f;
                 float depth = 10f + (index % 2) * 3f;
                 float height = 7f + (index % 5) * 1.8f;
@@ -87,8 +90,8 @@ public static class SrinagarGreyboxBuilder
         // A few open courtyards / market pads as readable gameplay landmarks.
         Cube("MARKET_SQUARE_BLOCKOUT", new Vector3(-48f, 0.03f, -18f), new Vector3(25f, 0.2f, 15f), concrete, world.transform);
         Cube("RESIDENTIAL_COURTYARD_BLOCKOUT", new Vector3(58f, 0.03f, -62f), new Vector3(22f, 0.2f, 18f), concrete, world.transform);
-        Cube("OLD_CITY_BAZAAR_BLOCKOUT", new Vector3(-105f, 0.03f, -70f), new Vector3(34f, 0.2f, 22f), concrete, world.transform);
-        Cube("SOUTH_RESIDENTIAL_GARDEN", new Vector3(110f, 0.03f, -122f), new Vector3(38f, 0.2f, 22f), concrete, world.transform);
+        Cube("OLD_CITY_BAZAAR_BLOCKOUT", new Vector3(-125f, 0.03f, -94f), new Vector3(40f, 0.2f, 24f), concrete, world.transform);
+        Cube("SOUTH_RESIDENTIAL_GARDEN", new Vector3(110f, 0.03f, -137f), new Vector3(44f, 0.2f, 20f), concrete, world.transform);
         Cube("RIVERFRONT_COMMERCIAL_PAD", new Vector3(145f, 0.03f, -34f), new Vector3(24f, 0.2f, 18f), concrete, world.transform);
 
         // Spawn marker and a directional light for immediate scene readability.
@@ -409,8 +412,8 @@ public static class SrinagarGreyboxBuilder
         Transform[] oldCityPedestrianRoute = new Transform[4];
         Vector3[] oldCityPedestrianPoints =
         {
-            new Vector3(-132f, 1.03f, -78f), new Vector3(-78f, 1.03f, -78f),
-            new Vector3(-78f, 1.03f, -61f), new Vector3(-132f, 1.03f, -61f)
+            new Vector3(-145f, 1.03f, -104f), new Vector3(-105f, 1.03f, -104f),
+            new Vector3(-105f, 1.03f, -84f), new Vector3(-145f, 1.03f, -84f)
         };
         for (int i = 0; i < oldCityPedestrianPoints.Length; i++)
         {
@@ -433,8 +436,8 @@ public static class SrinagarGreyboxBuilder
         Transform[] gardenPedestrianRoute = new Transform[4];
         Vector3[] gardenPedestrianPoints =
         {
-            new Vector3(88f, 1.03f, -135f), new Vector3(132f, 1.03f, -135f),
-            new Vector3(132f, 1.03f, -110f), new Vector3(88f, 1.03f, -110f)
+            new Vector3(88f, 1.03f, -146f), new Vector3(132f, 1.03f, -146f),
+            new Vector3(132f, 1.03f, -128f), new Vector3(88f, 1.03f, -128f)
         };
         for (int i = 0; i < gardenPedestrianPoints.Length; i++)
         {
