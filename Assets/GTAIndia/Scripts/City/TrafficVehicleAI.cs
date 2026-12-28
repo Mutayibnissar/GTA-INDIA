@@ -15,6 +15,7 @@ namespace GTAIndia.City
 
         private Rigidbody body;
         private int targetIndex;
+        private TrafficSignal trafficSignal;
 
         private void Awake()
         {
@@ -37,12 +38,16 @@ namespace GTAIndia.City
                 return;
             }
 
+            if (trafficSignal != null && trafficSignal.State == TrafficSignal.SignalState.Red && offset.magnitude < 12f) return;
+
             Vector3 direction = offset.normalized;
             Vector3 nextPosition = body.position + direction * cruiseSpeed * Time.fixedDeltaTime;
             body.MovePosition(nextPosition);
             Quaternion facing = Quaternion.LookRotation(direction, Vector3.up);
             body.MoveRotation(Quaternion.Slerp(body.rotation, facing, turnSpeed * Time.fixedDeltaTime));
         }
+
+        public void SetTrafficSignal(TrafficSignal signal) { trafficSignal = signal; }
 
         public void Configure(Transform[] route, int initialIndex, float speed)
         {
