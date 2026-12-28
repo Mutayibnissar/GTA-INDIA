@@ -15,6 +15,7 @@ namespace GTAIndia.Core
         [SerializeField] private Camera mainCamera;
 
         private VehicleInteractable currentVehicle;
+        private int lastToggleFrame = -1;
 
         private void Awake()
         {
@@ -28,6 +29,10 @@ namespace GTAIndia.Core
 
         public void TryToggleVehicle(VehicleInteractable vehicle)
         {
+            // Several nearby vehicles may receive the same key press in one frame.
+            if (lastToggleFrame == Time.frameCount) return;
+            lastToggleFrame = Time.frameCount;
+
             if (currentVehicle != null)
             {
                 ExitVehicle();
