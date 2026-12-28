@@ -532,7 +532,7 @@ public static class SrinagarGreyboxBuilder
         var lostPhone = GameObject.CreatePrimitive(PrimitiveType.Cube);
         lostPhone.name = "OldCity_Lost_Phone";
         lostPhone.transform.SetParent(world.transform);
-        lostPhone.transform.position = new Vector3(-136f, 0.45f, -94f);
+        lostPhone.transform.position = new Vector3(-136f, 0.25f, -94f);
         lostPhone.transform.localScale = new Vector3(0.32f, 0.12f, 0.55f);
         lostPhone.GetComponent<Renderer>().sharedMaterial = marking;
         lostPhone.AddComponent<ParcelPickup>().Configure("lost_phone_return", "LostPhone",
