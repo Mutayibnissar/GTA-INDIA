@@ -39,7 +39,13 @@ namespace GTAIndia.Vehicles
             health = Mathf.Max(0f, health - damage);
             if (controller != null) controller.SetDamageMultiplier(Mathf.Lerp(0.2f, 1f, Condition));
 
-            if (GameSession.Instance != null && GameSession.Instance.IsInVehicle &&
+            PlayerHealth hitPlayer = collision.collider != null
+                ? collision.collider.GetComponentInParent<PlayerHealth>() : null;
+            if (hitPlayer != null && impactSpeed >= impactThreshold)
+            {
+                hitPlayer.TakeDamage(Mathf.Clamp((impactSpeed - impactThreshold) * 1.6f, 1f, 35f));
+            }
+            else if (GameSession.Instance != null && GameSession.Instance.IsInVehicle &&
                 GameSession.Instance.CurrentVehicleController == controller &&
                 impactSpeed >= playerImpactThreshold)
             {
