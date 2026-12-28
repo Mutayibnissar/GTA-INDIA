@@ -22,7 +22,7 @@ namespace GTAIndia.World
             if (controller != null) controller.enabled = false;
             actor.transform.SetPositionAndRotation(destination.position, destination.rotation);
             if (controller != null) controller.enabled = true;
-            DialogueUI.Instance?.Show("Location", prompt == "Enter building" ? "You entered the building." : "You stepped outside.");
+            DialogueUI.Instance?.Show("Location", prompt.ToLower().StartsWith("enter") ? "You entered the building." : "You stepped outside.");
         }
     }
 }
