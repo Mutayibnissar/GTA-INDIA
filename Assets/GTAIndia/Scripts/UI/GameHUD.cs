@@ -115,7 +115,7 @@ namespace GTAIndia.UI
             if (deliveryActive && !hasParcel)
                 DrawMarker(map, new Vector3(-39f, 0f, -17f), "C", Color.cyan);
             if (deliveryActive && hasParcel)
-                DrawMarker(map, new Vector3(58f, 0f, -62f), "D", Color.green);
+                DrawMarker(map, new Vector3(70f, 0f, -90f), "D", Color.green);
             DrawMarker(map, transform.position, "P", Color.white);
             GUI.color = Color.white;
             if (expandedMap)
