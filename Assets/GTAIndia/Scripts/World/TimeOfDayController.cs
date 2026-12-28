@@ -10,6 +10,16 @@ namespace GTAIndia.World
         [SerializeField] private Gradient ambientColor;
         [SerializeField] private AnimationCurve sunIntensity;
 
+        public float NormalizedTime => timeOfDay;
+        public string ClockText
+        {
+            get
+            {
+                int minutes = Mathf.FloorToInt(Mathf.Repeat(timeOfDay, 1f) * 24f * 60f);
+                return (minutes / 60).ToString("00") + ":" + (minutes % 60).ToString("00");
+            }
+        }
+
         public void Configure(Light directionalLight) { sun = directionalLight; }
 
         private void Reset()
