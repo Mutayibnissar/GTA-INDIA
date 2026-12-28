@@ -28,6 +28,8 @@ This editor-generated scene is a compact, fictionalized Srinagar-inspired test d
 | Save | F5 |
 | Load | F9 |
 | Toggle rain | F7 |
+| Toggle district map | M |
+| Expand / close map | N |
 
 ## Test the gameplay loop
 
@@ -39,6 +41,7 @@ This editor-generated scene is a compact, fictionalized Srinagar-inspired test d
 6. Walk through the market checkpoint marker to update the respawn point.
 7. Press **F5** to save and **F9** to load the saved player position, cash, inventory and mission states.
 8. Toggle rain with **F7**. The directional sun follows a simple time-of-day cycle.
+9. Check the HUD for cash, health, wanted level, time, weather and vehicle speed. Press **M** to hide/show the schematic district map and **N** to expand/collapse it.
 
 ## Current limitations
 
@@ -50,6 +53,8 @@ This editor-generated scene is a compact, fictionalized Srinagar-inspired test d
 - Wallet, inventory, mission state and player position are saved locally with PlayerPrefs JSON. This is prototype persistence, not a production save-slot/cloud-save system.
 - Health and wanted-level systems expose gameplay methods but no complete combat/crime system currently calls them. The police response agent is a simple pursuit prototype, not full police AI.
 - Rain is a basic particle effect. There are no wet-surface shaders, puddles, weather transitions or ambient audio assets yet.
+- The HUD and district map use Unity's immediate-mode `OnGUI` system as a functional placeholder; replace them with a production UI Toolkit or Canvas interface during polish.
+- The schematic map uses the greybox coordinate bounds and is not a real-world navigation map.
 - The time-of-day system is a simple directional-light/ambient-colour cycle and needs visual tuning in the target URP project.
 - Tune vehicle suspension, friction, steering and torque in Unity before treating the vehicle as production-ready.
 - Unity Editor compilation and runtime testing have not been performed in this environment. The validator checks scene object counts and references, but it is not a substitute for Play Mode testing.
