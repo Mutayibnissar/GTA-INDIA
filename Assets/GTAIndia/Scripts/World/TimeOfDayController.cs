@@ -20,6 +20,8 @@ namespace GTAIndia.World
             }
         }
 
+        public void SetNormalizedTime(float value) { timeOfDay = Mathf.Repeat(value, 1f); }
+
         public void Configure(Light directionalLight) { sun = directionalLight; }
 
         private void Reset()
