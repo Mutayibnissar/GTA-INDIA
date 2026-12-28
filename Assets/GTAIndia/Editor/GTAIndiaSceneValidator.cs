@@ -49,6 +49,7 @@ public static class GTAIndiaSceneValidator
         if (Object.FindFirstObjectByType<WeatherController>() == null) issues.Add("No WeatherController found.");
         if (Object.FindFirstObjectByType<GameHUD>() == null) issues.Add("No GameHUD found.");
         if (Object.FindFirstObjectByType<PauseMenu>() == null) issues.Add("No PauseMenu found.");
+        if (Object.FindFirstObjectByType<VehicleController>() == null) issues.Add("No VehicleController found.");
 
         var session = Object.FindFirstObjectByType<GameSession>();
         if (session != null)
