@@ -1,38 +1,41 @@
 # GTA-INDIA — Development Plan
 
-## Milestone 0: Foundation
-- Unity 6 URP project created locally.
+## Current prototype: Srinagar district
+
+The repository now contains an editor-generated Srinagar-inspired greybox and a connected set of early gameplay systems. This is a code prototype, not a finished or Unity-verified game. See `SRINAGAR_GREYBOX_SETUP.md` for setup and `IMPLEMENTATION_STATUS.md` for the 30-step implementation record.
+
+### Implemented in code
 - Third-person player movement and camera.
-- Enter/exit one test vehicle.
-- Basic WheelCollider driving.
-- Input and physics tuning tested in a sample scene.
+- Test vehicle driving, entry/exit and wheel visuals.
+- Dal Lake waterfront, promenade, Boulevard-style road, connectors, market and courtyard blockout.
+- Waypoint pedestrian and traffic prototypes; a timed traffic signal can stop nearby traffic.
+- Player interaction prompts, NPC dialogue and a basic dialogue choice UI.
+- Wallet, inventory, market shop and a small paired-door interior.
+- Starter mission, objective trigger and cash reward.
+- Checkpoint, health, local save/load, wanted-level and police pursuit prototypes.
+- Directional-light time-of-day cycle and toggleable rain particles.
+- Editor scene validator and setup documentation.
 
-## Milestone 1: Srinagar greybox
-Build a compact fictionalised prototype district inspired by Srinagar rather than attempting a full city immediately.
+## Next milestone: validate and stabilise
+1. Open the repository's Assets folder in a Unity 6 URP project.
+2. Resolve every Console compile error and warning that affects runtime behaviour.
+3. Generate the scene and run the editor validator.
+4. Playtest movement, camera, vehicle entry/exit, interactions, mission completion, shop purchase, interior teleport, checkpoint and save/load.
+5. Tune vehicle suspension, friction, camera collision, pedestrian routes, traffic signal placement and UI layout.
+6. Test rain and day/night on the target PC hardware.
 
-Suggested first playable area:
-- A section of Dal Lake waterfront and a promenade.
-- A small Boulevard Road-inspired driving loop.
-- A market lane, residential lane and public square.
-- Landmark silhouettes and navigable pedestrian paths.
-- Basic collision, lighting and navigation boundaries.
+## Production milestones after validation
+- Replace primitives with original or properly licensed Srinagar architecture, roads, vegetation, people, vehicles and props.
+- Add robust pedestrian navigation, lane-based traffic, obstacle avoidance, collision response and police dispatch.
+- Expand mission authoring, dialogue branching, activities, economy, shops, garages and interiors.
+- Add combat and a complete crime/wanted gameplay loop only after core movement and AI are stable.
+- Add audio, animation, weather transitions, wet surfaces, accessibility, controller support and performance profiling.
+- Build and profile a Windows PC release candidate before beginning Android-specific controls and optimisation.
 
-Use original layouts and properly licensed assets. If real map data is incorporated, preserve required attribution and comply with its licence.
-
-## Milestone 2: Living city
-- Pedestrian waypoint navigation and simple schedules.
-- Vehicle traffic lanes and junction rules.
-- Ambient city audio and weather/time-of-day.
-- Basic interaction prompts and NPC dialogue.
-
-## Milestone 3: Gameplay loop
-- Mission definitions and objective tracking.
-- Checkpoints and save/load.
-- Police response/wanted-state prototype.
-- Shops, garages and safe locations.
-
-## Quality gates
-- Test each system in a small isolated scene before integrating it.
-- Profile CPU, GPU, memory and physics before increasing world size.
-- Keep PC controls first; design input abstraction before Android porting.
-- Record asset source, licence and attribution in an asset register.
+## Quality and legal gates
+- Test each system in a small isolated scene before scaling the world.
+- Profile CPU, GPU, memory, physics and draw calls before increasing crowd/world density.
+- Maintain an asset register with source, licence and attribution for every third-party asset.
+- Use original layouts and properly licensed assets. If OpenStreetMap data is used, preserve required attribution and comply with its ODbL terms.
+- Do not use Rockstar proprietary code, maps, characters, logos, audio or assets. GTA-INDIA is an independent original project.
+- Do not mark the prototype as playable or validated until it has compiled and passed Play Mode testing in Unity 6.
