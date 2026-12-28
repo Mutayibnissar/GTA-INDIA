@@ -91,7 +91,8 @@ namespace GTAIndia.UI
             GUI.Box(ToMapRect(map, -130f, -13f, 260f, 10f), "");
 
             DrawMarker(map, new Vector3(-48f, 0f, -18f), "M", Color.yellow);
-            DrawMarker(map, new Vector3(58f, 0f, -62f), "D", Color.green);
+            if (missions != null && missions.ActiveMission != null && missions.ActiveMission.id == "market_delivery")
+                DrawMarker(map, new Vector3(58f, 0f, -62f), "D", Color.green);
             DrawMarker(map, transform.position, "P", Color.white);
             GUI.color = Color.white;
             if (expandedMap)
