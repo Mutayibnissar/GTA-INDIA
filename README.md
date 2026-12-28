@@ -43,6 +43,7 @@ Assets/GTAIndia/
     Interaction/WorldInteractable.cs
     Player/PlayerMotor.cs
     Vehicles/VehicleController.cs
+    Vehicles/VehicleDamage.cs
     Vehicles/VehicleInteractable.cs
     World/BuildingDoor.cs
     World/MissionObjectiveTrigger.cs
@@ -88,16 +89,19 @@ Docs/
 
 - Third-person player movement and orbit camera.
 - WheelCollider test vehicle with speed-sensitive steering, reverse, service braking, handbrake, traction scaling, downforce and anti-roll stability.
-- Procedural Srinagar-inspired lakefront, promenade, road loop, market/courtyard blockout.
-- Waypoint pedestrians with basic obstacle/personal-space avoidance, plus kinematic traffic with signal stopping, vehicle spacing and visible light countdown.
-- NPC dialogue, interaction prompts, a shop counter, wallet and inventory.
+- Expanded 360 × 300 m fictionalized Srinagar district blockout with Dal Lake waterfront, Boulevard corridor, Old City bazaar, southern residential garden and riverfront commercial area.
+- Ambient pedestrian routes across the promenade, market, Old City and garden, including pauses, personal-space separation and simple threat reactions.
+- Four kinematic traffic agents across Boulevard and Old City routes, two timed signals, deceleration and basic vehicle spacing.
+- NPC dialogue, interaction prompts, five purchase counters across the market/commercial district, wallet and inventory.
+- Three enterable placeholder interiors with paired entry/exit interactions.
 - A parcel pickup and delivery mission: accept the task, collect the parcel, deliver it to the courtyard and receive a cash reward.
 - Live mission-stage text: the objective changes from collecting the parcel to delivering it after pickup.
 - Pickup/inventory reconciliation prevents collecting a second copy after loading a save that already contains the parcel.
 - Mission-state restore recovers at most one active mission from saved data.
 - One paired entry/exit interaction for a placeholder shop interior.
 - Checkpoint, player-health and local save/load prototypes (position, rotation, cash, inventory, missions, wanted level, checkpoint, time, weather and current health).
-- Wanted-level data and a simple police pursuit prototype.
+- Vehicle-aware police pursuit prototype with obstacle steering, flashing emergency lights and a close-range arrest/wanted-clear interaction.
+- Impact-based vehicle condition, reduced engine output after crashes, player impact damage while driving and a vehicle-condition HUD readout.
 - Directional-light day/night cycle and toggleable particle rain.
 - Player HUD with cash, health, wanted level, time, weather, driving speed and inventory status.
 - Pause menu with resume, save, load and checkpoint respawn actions.
@@ -107,9 +111,9 @@ Docs/
 
 ## Important limitations
 
-- The generated city is a fictionalized blockout, not an accurate map or full representation of Srinagar. All geometry and characters are placeholders.
-- The mission, shop, interior, police, health, traffic and weather systems are early prototypes. No full combat/crime loop, advanced AI, NavMesh, vehicle traffic physics, collision avoidance, streaming, production UI, cloud saves, or Android optimisation is implemented.
-- The health and wanted-level systems expose methods for future gameplay systems; no full damage/crime events currently drive them.
+- The generated 360 × 300 m district is a fictionalized blockout, not an accurate map or full representation of Srinagar. All geometry and characters are placeholders.
+- The mission, shop, interior, police, health, traffic, vehicle damage and weather systems are early prototypes. There is no full combat/crime loop, NavMesh navigation, advanced pedestrian decision-making, deformable vehicle damage, robust traffic collision response, streaming, production UI, cloud saves, or Android optimisation.
+- Health and wanted-level systems remain prototype systems; wanted levels are not yet driven by a complete crime/event system.
 - Use only original or appropriately licensed assets. If OpenStreetMap data is incorporated, provide required attribution and comply with ODbL terms.
 - This is an original project, not affiliated with Rockstar Games. Do not use Rockstar proprietary code, maps, characters, logos, audio or assets.
 - The code and generated scene have **not been compiled or runtime-tested in Unity in this environment**. The scene validator is an editor-side structural check, not a substitute for compiling and testing in Unity 6.
