@@ -1,6 +1,7 @@
 using UnityEngine;
 using GTAIndia.Core;
 using GTAIndia.Gameplay;
+using GTAIndia.City;
 
 namespace GTAIndia.Vehicles
 {
@@ -38,6 +39,10 @@ namespace GTAIndia.Vehicles
             float damage = (impactSpeed - impactThreshold) * damagePerSpeedUnit;
             health = Mathf.Max(0f, health - damage);
             if (controller != null) controller.SetDamageMultiplier(Mathf.Lerp(0.2f, 1f, Condition));
+
+            PedestrianWalker pedestrian = collision.collider != null
+                ? collision.collider.GetComponentInParent<PedestrianWalker>() : null;
+            if (pedestrian != null) pedestrian.ReactToVehicleImpact(transform.position);
 
             PlayerHealth hitPlayer = collision.collider != null
                 ? collision.collider.GetComponentInParent<PlayerHealth>() : null;
