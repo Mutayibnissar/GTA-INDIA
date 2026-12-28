@@ -37,6 +37,8 @@ Assets/GTAIndia/
     Gameplay/SaveSystem.cs
     Gameplay/ShopCounter.cs
     Gameplay/Wallet.cs
+    Gameplay/VehicleRepairShop.cs
+    Gameplay/WantedLevelTrigger.cs
     Gameplay/WantedSystem.cs
     Interaction/DialogueUI.cs
     Interaction/PlayerInteractor.cs
@@ -100,8 +102,8 @@ Docs/
 - Mission-state restore recovers at most one active mission from saved data.
 - One paired entry/exit interaction for a placeholder shop interior.
 - Checkpoint, player-health and local save/load prototypes (position, rotation, cash, inventory, missions, wanted level, checkpoint, time, weather and current health).
-- Vehicle-aware police pursuit prototype with obstacle steering, flashing emergency lights and a close-range arrest/wanted-clear interaction.
-- Impact-based vehicle condition, reduced engine output after crashes, player impact damage while driving and a vehicle-condition HUD readout.
+- Vehicle-aware police pursuit prototype with obstacle steering, flashing emergency lights and a close-range arrest/wanted-clear interaction, triggered by a one-shot restricted-depot zone.
+- Impact-based vehicle condition, reduced engine output after crashes, player impact damage while driving, a vehicle-condition HUD readout and a paid repair workshop.
 - Directional-light day/night cycle and toggleable particle rain.
 - Player HUD with cash, health, wanted level, time, weather, driving speed and inventory status.
 - Pause menu with resume, save, load and checkpoint respawn actions.
