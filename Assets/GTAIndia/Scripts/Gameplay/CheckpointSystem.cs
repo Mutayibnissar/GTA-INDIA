@@ -7,7 +7,10 @@ namespace GTAIndia.Gameplay
         [SerializeField] private Transform player;
         private Vector3 checkpointPosition;
         private Quaternion checkpointRotation;
+        private bool hasCheckpoint;
         public Vector3 CheckpointPosition => checkpointPosition;
+        public Quaternion CheckpointRotation => checkpointRotation;
+        public bool HasCheckpoint => hasCheckpoint;
 
         public void Configure(Transform target)
         {
@@ -19,6 +22,7 @@ namespace GTAIndia.Gameplay
         {
             checkpointPosition = position;
             checkpointRotation = rotation;
+            hasCheckpoint = true;
             Debug.Log("[GTA-INDIA] Checkpoint updated.");
         }
 
