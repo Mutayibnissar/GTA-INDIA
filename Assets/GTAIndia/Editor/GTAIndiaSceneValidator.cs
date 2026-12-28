@@ -40,6 +40,11 @@ public static class GTAIndiaSceneValidator
         if (Object.FindFirstObjectByType<BuildingDoor>() == null) issues.Add("No BuildingDoor found.");
         if (Object.FindFirstObjectByType<MissionObjectiveTrigger>() == null) issues.Add("No MissionObjectiveTrigger found.");
         if (Object.FindFirstObjectByType<PoliceResponseAI>() == null) issues.Add("No PoliceResponseAI found.");
+        if (Object.FindFirstObjectByType<PlayerHealth>() == null) issues.Add("No PlayerHealth found.");
+        if (Object.FindFirstObjectByType<CheckpointSystem>() == null) issues.Add("No CheckpointSystem found.");
+        if (Object.FindFirstObjectByType<CheckpointTrigger>() == null) issues.Add("No CheckpointTrigger found.");
+        if (Object.FindFirstObjectByType<TimeOfDayController>() == null) issues.Add("No TimeOfDayController found.");
+        if (Object.FindFirstObjectByType<WeatherController>() == null) issues.Add("No WeatherController found.");
 
         var session = Object.FindFirstObjectByType<GameSession>();
         if (session != null)
