@@ -39,8 +39,7 @@ namespace GTAIndia.City
         {
             if (waypoints == null || waypoints.Length == 0) return;
             Vector3 threatPosition;
-            float threatRadius;
-            bool threatened = FindNearbyThreat(out threatPosition, out threatRadius);
+            bool threatened = FindNearbyThreat(out threatPosition);
 
             if (threatened)
             {
@@ -82,10 +81,9 @@ namespace GTAIndia.City
             if (direction.sqrMagnitude > 0.01f) MoveInDirection(direction, walkSpeed);
         }
 
-        private bool FindNearbyThreat(out Vector3 threatPosition, out float threatRadius)
+        private bool FindNearbyThreat(out Vector3 threatPosition)
         {
             threatPosition = Vector3.zero;
-            threatRadius = 0f;
             if (player == null) return false;
 
             Transform threat = player;
