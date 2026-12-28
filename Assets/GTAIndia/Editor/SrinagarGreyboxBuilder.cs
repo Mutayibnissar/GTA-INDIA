@@ -402,7 +402,9 @@ public static class SrinagarGreyboxBuilder
         signalObject.transform.position = new Vector3(12f, 3f, 27f);
         signalObject.transform.localScale = new Vector3(0.35f, 5f, 0.35f);
         signalObject.GetComponent<Renderer>().sharedMaterial = marking;
-        signalObject.AddComponent<TrafficSignal>();
+        var signal = signalObject.AddComponent<TrafficSignal>();
+        foreach (TrafficVehicleAI trafficAgent in Object.FindObjectsByType<TrafficVehicleAI>(FindObjectsSortMode.None))
+            trafficAgent.SetTrafficSignal(signal);
 
         var policeCar = new GameObject("Police_Response_Prototype");
         policeCar.transform.SetParent(world.transform);
