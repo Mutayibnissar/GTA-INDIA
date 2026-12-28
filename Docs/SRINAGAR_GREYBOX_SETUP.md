@@ -35,13 +35,14 @@ This editor-generated scene is a compact, fictionalized Srinagar-inspired test d
 
 1. Walk to **Yusuf the Shopkeeper** in the market and press **F**.
 2. Read the mission offer and press **Y** to accept **A Small Favour**.
-3. Reach the marked residential courtyard to complete the delivery objective and receive ₹350.
-4. Walk to the **Chai & Kahwa Stall**, press **F**, then **Y** to buy Kashmiri kahwa for ₹40. The purchase is recorded in the inventory.
-5. Press **F** at the shop's exterior door to enter the placeholder interior; use the interior exit marker and press **F** to return.
-6. Walk through the market checkpoint marker to update the respawn point.
-7. Press **F5** to save and **F9** to load the saved player position, cash, inventory and mission states.
-8. Toggle rain with **F7**. The directional sun follows a simple time-of-day cycle.
-9. Check the HUD for cash, health, wanted level, time, weather and vehicle speed. Press **M** to hide/show the schematic district map and **N** to expand/collapse it.
+3. Collect the sealed parcel beside the shopkeeper by pressing **F**. The parcel appears in your inventory.
+4. Reach the marked residential courtyard with the parcel to complete the delivery objective and receive ₹350.
+5. Walk to the **Chai & Kahwa Stall**, press **F**, then **Y** to buy Kashmiri kahwa for ₹40. The purchase is recorded in the inventory.
+6. Press **F** at the shop's exterior door to enter the placeholder interior; use the interior exit marker and press **F** to return.
+7. Walk through the market checkpoint marker to update the respawn point.
+8. Press **F5** to save and **F9** to load the saved player position, cash, inventory and mission states.
+9. Toggle rain with **F7**. The directional sun follows a simple time-of-day cycle.
+10. Check the HUD for cash, health, wanted level, time, weather and vehicle speed. Press **M** to hide/show the schematic district map and **N** to expand/collapse it.
 
 ## Current limitations
 
