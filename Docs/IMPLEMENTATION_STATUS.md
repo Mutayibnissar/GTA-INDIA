@@ -32,6 +32,7 @@ This checklist records code committed to `main`. **Implemented** means source co
 - Mission state restoration now selects at most one active mission and clears accidental extra active flags in malformed/older save data.
 - The delivery destination still requires the parcel and consumes it on successful delivery.
 - Save data now includes current player health, and loading restores it within the configured health range.
+- The save key has been advanced to v3 because the serialized payload gained a health field; earlier v2 prototype saves are intentionally not read by the new build.
 - The generated scene validator now requires the pause menu component.
 - These changes are committed; Unity Play Mode verification remains pending.
 
