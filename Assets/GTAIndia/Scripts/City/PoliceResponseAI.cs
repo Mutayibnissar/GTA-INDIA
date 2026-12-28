@@ -9,22 +9,17 @@ namespace GTAIndia.City
     public class PoliceResponseAI : MonoBehaviour
     {
         [SerializeField] private Transform player;
-        [SerializeField] private float patrolSpeed = 4f;
         [SerializeField] private float pursuitSpeed = 9.5f;
         [SerializeField] private float turnSpeed = 3.2f;
         [SerializeField] private float acceleration = 4f;
         [SerializeField] private float arrestDistance = 3.4f;
         [SerializeField] private float obstacleCheckDistance = 4.5f;
-        [SerializeField] private float lostTargetGrace = 7f;
         [SerializeField] private float arrestCooldown = 8f;
 
         private WantedSystem wanted;
         private Light[] emergencyLights;
         private float currentSpeed;
-        private float lostTimer;
         private float arrestTimer;
-        private Vector3 lastKnownPosition;
-        private bool hasLastKnownPosition;
         private float lightTimer;
         private int lightPhase;
 
@@ -44,17 +39,12 @@ namespace GTAIndia.City
             if (wanted.WantedLevel <= 0)
             {
                 currentSpeed = Mathf.MoveTowards(currentSpeed, 0f, acceleration * Time.deltaTime);
-                lostTimer = 0f;
-                hasLastKnownPosition = false;
                 return;
             }
 
             Transform target = GetTargetTransform();
             Vector3 targetPosition = target != null ? target.position : player.position;
             targetPosition.y = transform.position.y;
-            lastKnownPosition = targetPosition;
-            hasLastKnownPosition = true;
-            lostTimer = 0f;
 
             Vector3 toTarget = targetPosition - transform.position;
             toTarget.y = 0f;
