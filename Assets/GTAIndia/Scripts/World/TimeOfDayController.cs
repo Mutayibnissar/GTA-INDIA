@@ -10,6 +10,8 @@ namespace GTAIndia.World
         [SerializeField] private Gradient ambientColor;
         [SerializeField] private AnimationCurve sunIntensity;
 
+        public void Configure(Light directionalLight) { sun = directionalLight; }
+
         private void Reset()
         {
             ambientColor = new Gradient();
