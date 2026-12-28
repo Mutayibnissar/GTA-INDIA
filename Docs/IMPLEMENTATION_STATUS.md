@@ -45,6 +45,16 @@ This checklist records code committed to `main`. **Implemented** means source co
 - The traffic signal now changes its visible material colour and displays its state/countdown above the pole when visible to the camera.
 - These are lightweight prototype behaviours; they still need in-Unity tuning and do not replace NavMesh, full traffic rules or collision-aware simulation.
 
+## Five-system expansion milestone
+
+- Pedestrian behaviour now includes waypoint dwell time, simple obstacle steering, personal-space separation and a flee response when the player or player-driven vehicle approaches.
+- Player vehicle impacts reduce a condition value; engine output scales down as condition falls. Severe impacts can damage the player while driving. The HUD displays vehicle condition.
+- Police response now follows the player vehicle when occupied, steers around simple obstacles, flashes emergency lights during pursuit and clears wanted status when it reaches arrest range.
+- The market now has five interactive purchase counters and the district includes additional paired enter/exit doors for an Old City craft house and a southern garden cafe.
+- The generated district footprint has expanded to 360 × 300 metres, with Old City and southern roads, commercial/residential landmarks, added pedestrian loops, two traffic routes and a second timed signal. The schematic map bounds and landmarks have been updated.
+- The scene validator now checks minimum counts for pedestrian, traffic, shop, door and signal content, plus the vehicle damage component.
+- These are implemented source and generator changes. Unity compilation, scene generation, physics tuning and Play Mode acceptance tests are still required; this environment cannot run Unity Editor.
+
 ## Pause-menu milestone
 
 - Added a keyboard pause overlay on P with resume, save, load and checkpoint respawn buttons.
@@ -76,6 +86,16 @@ This checklist records code committed to `main`. **Implemented** means source co
 | 48 | Add traffic signal compliance and vehicle spacing | Committed; Play Mode test pending |
 | 49 | Display traffic signal state and countdown | Committed; Play Mode test pending |
 | 50 | Tune generated wheel friction and vehicle Rigidbody solver settings | Committed; vehicle tuning pending |
+| 51 | Add pedestrian waypoint dwell and ambient behaviour | Committed; Play Mode test pending |
+| 52 | Add pedestrian reaction to nearby player/vehicle | Committed; Play Mode test pending |
+| 53 | Add impact-based vehicle condition and engine degradation | Committed; collision tuning pending |
+| 54 | Apply player impact damage during severe vehicle collisions | Committed; Play Mode test pending |
+| 55 | Display vehicle condition in driving HUD | Committed; Play Mode test pending |
+| 56 | Add vehicle-aware police pursuit and arrest range | Committed; AI tuning pending |
+| 57 | Add flashing police emergency lights | Committed; lighting test pending |
+| 58 | Add market/commercial purchase counters and enterable interiors | Committed; interaction test pending |
+| 59 | Expand district roads, landmarks, pedestrian and traffic routes | Committed; scene-generation test pending |
+| 60 | Expand schematic map and strengthen scene validation | Committed; Editor validation pending |
 
 ## Required local verification
 
