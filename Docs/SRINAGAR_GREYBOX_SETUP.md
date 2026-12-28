@@ -9,7 +9,7 @@ This milestone generates a compact, fictionalized Srinagar-inspired gameplay tes
 3. Wait for Unity to compile scripts.
 4. In Unity, choose **Tools → GTA India → Generate Srinagar Greybox**.
 5. Open `Assets/GTAIndia/Scenes/Srinagar_Greybox.unity`.
-6. Press Play to test walking, camera look, vehicle entry/exit, and the simple city agents.
+6. Choose **Tools → GTA India → Validate Current Scene** to run the editor-side reference/count checks.\n7. Press Play to test walking, camera look, vehicle entry/exit, and the simple city agents.
 
 ## Prototype controls
 
@@ -25,7 +25,7 @@ This milestone generates a compact, fictionalized Srinagar-inspired gameplay tes
 - This is a procedural greybox, not an accurate survey/map of Srinagar or a finished environment.
 - All buildings, roads, shoreline, people and vehicles are placeholder geometry intended for scale and gameplay tests.
 - Pedestrians and traffic follow simple waypoint loops. They do not yet avoid obstacles, obey signals, react to the player, or use NavMesh/pathfinding.
-- Traffic cars are kinematic prototypes, not full vehicle-physics traffic.
+- Traffic cars are kinematic prototypes, not full vehicle-physics traffic. The player vehicle now has visible placeholder wheel meshes driven by the WheelCollider poses.
 - The generated test vehicle uses WheelColliders; tune suspension, friction, torque and steering in Unity before driving.
 - The generator creates placeholder materials in the editor. Replace them with project-managed materials and optimized assets before production.
 - Unity Editor compilation and runtime testing have not been performed in this environment.
