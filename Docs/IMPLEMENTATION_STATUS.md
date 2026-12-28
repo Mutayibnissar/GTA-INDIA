@@ -32,6 +32,17 @@ This checklist records code committed to `main`. **Implemented** means source co
 - Map visibility/expanded view controls — committed.
 - Keep player HUD and save components active while entering a vehicle — committed; Play Mode verification pending.
 
+## HUD and driving usability milestone
+
+| # | Feature | Status |
+|---:|---|---|
+| 31 | Add cash, health, wanted, clock and weather HUD | Committed |
+| 32 | Add schematic Srinagar district map with player/landmark markers | Committed |
+| 33 | Add map show/hide and expanded-map controls | Committed |
+| 34 | Add on-foot/driving state and vehicle speed readout | Committed |
+| 35 | Keep player HUD active while entering/exiting vehicles | Committed; Unity Play Mode test pending |
+| 36 | Hide delivery destination marker when the delivery mission is not active | Committed |
+
 ## 30 implementation steps
 
 | # | Step | Status |
