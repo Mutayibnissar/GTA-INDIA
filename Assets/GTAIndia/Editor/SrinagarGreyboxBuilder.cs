@@ -92,11 +92,7 @@ public static class SrinagarGreyboxBuilder
         directional.type = LightType.Directional;
         directional.intensity = 1.15f;
 
-        var cameraObject = new GameObject("Greybox_Overview_Camera");
-        cameraObject.tag = "MainCamera";
-        cameraObject.transform.position = new Vector3(0f, 105f, -125f);
-        cameraObject.transform.rotation = Quaternion.Euler(32f, 0f, 0f);
-        cameraObject.AddComponent<Camera>();
+        // The generated scene uses one playable third-person Main Camera below.
 
         // Playable third-person character.
         var player = new GameObject("Player");
@@ -173,12 +169,35 @@ public static class SrinagarGreyboxBuilder
         WheelCollider fr = CreateWheel("WheelCollider_FrontRight", new Vector3(0.9f, -0.065f, 1.25f));
         WheelCollider rl = CreateWheel("WheelCollider_RearLeft", new Vector3(-0.9f, -0.065f, -1.25f));
         WheelCollider rr = CreateWheel("WheelCollider_RearRight", new Vector3(0.9f, -0.065f, -1.25f));
+
+        Transform CreateWheelVisual(string wheelName, Vector3 localPosition)
+        {
+            var visual = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            visual.name = wheelName;
+            visual.transform.SetParent(car.transform);
+            visual.transform.localPosition = localPosition;
+            visual.transform.localRotation = Quaternion.Euler(0f, 0f, 90f);
+            visual.transform.localScale = new Vector3(0.72f, 0.14f, 0.72f);
+            visual.GetComponent<Renderer>().sharedMaterial = roof;
+            Object.DestroyImmediate(visual.GetComponent<Collider>());
+            return visual.transform;
+        }
+
+        Transform flVisual = CreateWheelVisual("WheelVisual_FrontLeft", new Vector3(-0.9f, -0.065f, 1.25f));
+        Transform frVisual = CreateWheelVisual("WheelVisual_FrontRight", new Vector3(0.9f, -0.065f, 1.25f));
+        Transform rlVisual = CreateWheelVisual("WheelVisual_RearLeft", new Vector3(-0.9f, -0.065f, -1.25f));
+        Transform rrVisual = CreateWheelVisual("WheelVisual_RearRight", new Vector3(0.9f, -0.065f, -1.25f));
+
         var vehicleController = car.AddComponent<VehicleController>();
         var vehicleData = new SerializedObject(vehicleController);
         vehicleData.FindProperty("frontLeft").objectReferenceValue = fl;
         vehicleData.FindProperty("frontRight").objectReferenceValue = fr;
         vehicleData.FindProperty("rearLeft").objectReferenceValue = rl;
         vehicleData.FindProperty("rearRight").objectReferenceValue = rr;
+        vehicleData.FindProperty("frontLeftMesh").objectReferenceValue = flVisual;
+        vehicleData.FindProperty("frontRightMesh").objectReferenceValue = frVisual;
+        vehicleData.FindProperty("rearLeftMesh").objectReferenceValue = rlVisual;
+        vehicleData.FindProperty("rearRightMesh").objectReferenceValue = rrVisual;
         vehicleData.ApplyModifiedPropertiesWithoutUndo();
 
         var driverSeat = new GameObject("DriverSeat");
