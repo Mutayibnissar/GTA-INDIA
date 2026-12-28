@@ -258,7 +258,7 @@ public static class SrinagarGreyboxBuilder
         driverSeat.transform.localPosition = new Vector3(0f, 0.75f, 0.1f);
         var exitPoint = new GameObject("ExitPoint");
         exitPoint.transform.SetParent(car.transform);
-        exitPoint.transform.localPosition = new Vector3(1.8f, 0.1f, 0f);
+        exitPoint.transform.localPosition = new Vector3(1.8f, -0.425f, 0f);
         var interactable = car.AddComponent<VehicleInteractable>();
         var interactableData = new SerializedObject(interactable);
         interactableData.FindProperty("driverSeat").objectReferenceValue = driverSeat.transform;
@@ -397,7 +397,7 @@ public static class SrinagarGreyboxBuilder
         // A simple enterable shop interior with paired entry/exit interaction points.
         var interior = new GameObject("Shop_Interior_Anchor");
         interior.transform.SetParent(world.transform);
-        interior.transform.position = new Vector3(-75f, 0.9f, -45f);
+        interior.transform.position = new Vector3(-75f, 0f, -45f);
         Cube("Shop_Interior_Floor", new Vector3(-75f, -0.15f, -45f), new Vector3(18f, 0.3f, 14f), concrete, world.transform);
         Cube("Shop_Interior_BackWall", new Vector3(-75f, 2.5f, -52f), new Vector3(18f, 5f, 0.5f), buildingA, world.transform);
 
@@ -417,7 +417,7 @@ public static class SrinagarGreyboxBuilder
         interiorExit.GetComponent<Renderer>().sharedMaterial = roof;
         var exteriorReturn = new GameObject("Shop_Exterior_Return_Anchor");
         exteriorReturn.transform.SetParent(world.transform);
-        exteriorReturn.transform.position = new Vector3(-55f, 0.9f, -11f);
+        exteriorReturn.transform.position = new Vector3(-55f, 0.13f, -11f);
         interiorExit.AddComponent<BuildingDoor>().Configure(exteriorReturn.transform, "Exit to market");
 
         // Mission destination trigger at the residential courtyard.
@@ -442,7 +442,7 @@ public static class SrinagarGreyboxBuilder
 
         var policeCar = new GameObject("Police_Response_Prototype");
         policeCar.transform.SetParent(world.transform);
-        policeCar.transform.position = new Vector3(100f, 0.65f, 27f);
+        policeCar.transform.position = new Vector3(100f, 0.325f, 27f);
         var policeBody = GameObject.CreatePrimitive(PrimitiveType.Cube);
         policeBody.transform.SetParent(policeCar.transform);
         policeBody.transform.localPosition = new Vector3(0f, 0.2f, 0f);
