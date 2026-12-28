@@ -175,6 +175,7 @@ public static class SrinagarGreyboxBuilder
         var saveSystem = player.AddComponent<SaveSystem>();
         saveSystem.Configure(player.transform);
         player.AddComponent<GameHUD>();
+        player.AddComponent<GTAIndia.UI.MissionJournal>();
         player.AddComponent<PauseMenu>();
         missionManager.RegisterMission("market_delivery", "A Small Favour",
             "A shopkeeper near the market needs a parcel taken to the courtyard.",
