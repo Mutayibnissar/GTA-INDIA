@@ -8,6 +8,7 @@ using GTAIndia.Player;
 using GTAIndia.CameraSystem;
 using GTAIndia.Core;
 using GTAIndia.Vehicles;
+using GTAIndia.City;
 
 /// <summary>
 /// Creates a lightweight, original Srinagar-inspired greybox for gameplay prototyping.
@@ -201,6 +202,106 @@ public static class SrinagarGreyboxBuilder
         sessionData.FindProperty("thirdPersonCamera").objectReferenceValue = cameraRig;
         sessionData.FindProperty("mainCamera").objectReferenceValue = camera;
         sessionData.ApplyModifiedPropertiesWithoutUndo();
+
+        // Pedestrian promenade loop: a simple waypoint route for early crowd-life tests.
+        Transform[] promenadeRoute = new Transform[4];
+        Vector3[] promenadePoints =
+        {
+            new Vector3(-105f, 1.27f, 40.5f),
+            new Vector3(105f, 1.27f, 40.5f),
+            new Vector3(105f, 1.27f, 42f),
+            new Vector3(-105f, 1.27f, 42f)
+        };
+        for (int i = 0; i < promenadePoints.Length; i++)
+        {
+            var point = new GameObject("PedestrianRoute_Waypoint_" + i);
+            point.transform.SetParent(world.transform);
+            point.transform.position = promenadePoints[i];
+            promenadeRoute[i] = point.transform;
+        }
+
+        for (int i = 0; i < 6; i++)
+        {
+            var npc = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            npc.name = "Promenade_Pedestrian_" + (i + 1);
+            npc.transform.SetParent(world.transform);
+            npc.transform.position = Vector3.Lerp(promenadePoints[0], promenadePoints[1], (i + 0.5f) / 6f);
+            npc.transform.localScale = new Vector3(0.48f, 0.9f, 0.48f);
+            npc.GetComponent<Renderer>().sharedMaterial = (i % 2 == 0) ? buildingA : buildingB;
+            var walker = npc.AddComponent<PedestrianWalker>();
+            walker.Configure(promenadeRoute, i % promenadeRoute.Length);
+        }
+
+        // A smaller market-lane walking loop.
+        Transform[] marketRoute = new Transform[4];
+        Vector3[] marketPoints =
+        {
+            new Vector3(-60f, 1.03f, -18f),
+            new Vector3(-36f, 1.03f, -18f),
+            new Vector3(-36f, 1.03f, -5f),
+            new Vector3(-60f, 1.03f, -5f)
+        };
+        for (int i = 0; i < marketPoints.Length; i++)
+        {
+            var point = new GameObject("MarketRoute_Waypoint_" + i);
+            point.transform.SetParent(world.transform);
+            point.transform.position = marketPoints[i];
+            marketRoute[i] = point.transform;
+        }
+
+        for (int i = 0; i < 3; i++)
+        {
+            var npc = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            npc.name = "Market_Pedestrian_" + (i + 1);
+            npc.transform.SetParent(world.transform);
+            npc.transform.position = marketPoints[i];
+            npc.transform.localScale = new Vector3(0.48f, 0.9f, 0.48f);
+            npc.GetComponent<Renderer>().sharedMaterial = (i % 2 == 0) ? buildingB : buildingA;
+            var walker = npc.AddComponent<PedestrianWalker>();
+            walker.Configure(marketRoute, i);
+        }
+
+        // Two simple kinematic traffic cars follow a loop along the Boulevard blockout.
+        Transform[] trafficRoute = new Transform[4];
+        Vector3[] trafficPoints =
+        {
+            new Vector3(-115f, 0.7f, 23.5f),
+            new Vector3(115f, 0.7f, 23.5f),
+            new Vector3(115f, 0.7f, 30.5f),
+            new Vector3(-115f, 0.7f, 30.5f)
+        };
+        for (int i = 0; i < trafficPoints.Length; i++)
+        {
+            var point = new GameObject("BoulevardTraffic_Waypoint_" + i);
+            point.transform.SetParent(world.transform);
+            point.transform.position = trafficPoints[i];
+            trafficRoute[i] = point.transform;
+        }
+
+        for (int i = 0; i < 2; i++)
+        {
+            int start = i * 2;
+            var trafficCar = new GameObject("Boulevard_Traffic_Car_" + (i + 1));
+            trafficCar.transform.SetParent(world.transform);
+            trafficCar.transform.position = trafficPoints[start];
+            var trafficBody = trafficCar.AddComponent<Rigidbody>();
+            trafficBody.mass = 1000f;
+            trafficBody.isKinematic = true;
+            var trafficChassis = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            trafficChassis.name = "Traffic_Car_Body";
+            trafficChassis.transform.SetParent(trafficCar.transform);
+            trafficChassis.transform.localPosition = new Vector3(0f, 0.15f, 0f);
+            trafficChassis.transform.localScale = new Vector3(1.8f, 0.55f, 3.5f);
+            trafficChassis.GetComponent<Renderer>().sharedMaterial = i == 0 ? buildingA : buildingB;
+            var trafficCabin = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            trafficCabin.name = "Traffic_Car_Cabin";
+            trafficCabin.transform.SetParent(trafficCar.transform);
+            trafficCabin.transform.localPosition = new Vector3(0f, 0.68f, -0.2f);
+            trafficCabin.transform.localScale = new Vector3(1.45f, 0.55f, 1.7f);
+            trafficCabin.GetComponent<Renderer>().sharedMaterial = roof;
+            var trafficAI = trafficCar.AddComponent<TrafficVehicleAI>();
+            trafficAI.Configure(trafficRoute, start, 6.5f + i * 1.2f);
+        }
 
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene, ScenePath);
