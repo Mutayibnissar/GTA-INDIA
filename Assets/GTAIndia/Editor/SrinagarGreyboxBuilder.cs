@@ -156,6 +156,7 @@ public static class SrinagarGreyboxBuilder
         var saveSystem = player.AddComponent<SaveSystem>();
         saveSystem.Configure(player.transform);
         player.AddComponent<GameHUD>();
+        player.AddComponent<PauseMenu>();
         missionManager.RegisterMission("market_delivery", "A Small Favour",
             "A shopkeeper near the market needs a parcel taken to the courtyard.",
             "Collect the sealed parcel from the market.", 350);
