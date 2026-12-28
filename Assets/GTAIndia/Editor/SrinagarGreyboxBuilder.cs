@@ -76,6 +76,7 @@ public static class SrinagarGreyboxBuilder
                 if (z == -65 || z == -105 || z == -125) continue; // preserve cross streets and the southern garden
                 if (Mathf.Abs(x + 95f) < 16f || Mathf.Abs(x - 35f) < 16f) continue; // keep connector roads clear
                 if (x < -100f && z < -75f && z > -110f) continue; // reserve the Old City bazaar court
+                if (x > 130f && z > -105f && z < -75f) continue; // reserve the vehicle workshop yard
                 float width = 11f + (index % 3) * 2f;
                 float depth = 10f + (index % 2) * 3f;
                 float height = 7f + (index % 5) * 1.8f;
