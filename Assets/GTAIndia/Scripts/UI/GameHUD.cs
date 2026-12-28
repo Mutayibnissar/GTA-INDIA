@@ -116,6 +116,10 @@ namespace GTAIndia.UI
                 DrawMarker(map, new Vector3(-39f, 0f, -17f), "C", Color.cyan);
             if (deliveryActive && hasParcel)
                 DrawMarker(map, new Vector3(70f, 0f, -90f), "D", Color.green);
+            bool phoneMissionActive = missions != null && missions.ActiveMission != null && missions.ActiveMission.id == "lost_phone_return";
+            bool hasPhone = inventory != null && inventory.Count("LostPhone") > 0;
+            if (phoneMissionActive && !hasPhone) DrawMarker(map, new Vector3(-136f, 0f, -94f), "P", Color.cyan);
+            if (phoneMissionActive && hasPhone) DrawMarker(map, new Vector3(132f, 0f, -104f), "R", Color.green);
             DrawMarker(map, transform.position, "P", Color.white);
             GUI.color = Color.white;
             if (expandedMap)
