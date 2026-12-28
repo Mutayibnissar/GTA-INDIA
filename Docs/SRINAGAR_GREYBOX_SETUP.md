@@ -47,7 +47,7 @@ This editor-generated scene is a 360 × 300 m fictionalized Srinagar-inspired te
 11. Toggle rain with **F7**. The directional sun follows a simple time-of-day cycle.
 12. Press **P** to pause/resume. While paused, test save/load and checkpoint respawn; those actions are disabled while driving.
 13. Check the HUD for cash, health, wanted level, time, weather, vehicle speed and vehicle condition. Press **M** to hide/show the schematic district map and **N** to expand/collapse it. Map labels: M Market, B Old City Bazaar, G Garden, R Riverfront, C Collect, D Delivery.
-14. To test vehicle damage, drive into a static obstacle at a controlled speed. Vehicle condition should fall and engine output should reduce; severe impacts while seated can also reduce player health.
+14. To test vehicle damage, drive into a static obstacle at a controlled speed. Vehicle condition should fall and engine output should reduce; severe impacts while seated or hitting the player on foot can also reduce player health. Pedestrians struck by the vehicle should flee briefly.
 15. To test police pursuit naturally, enter the marked restricted depot at the south-west edge of the district (X on the map). It raises the wanted level and alerts police. The police vehicle should pursue the player or occupied vehicle, activate its beacons and clear the wanted level when it gets close enough. You can also set Wanted System → Wanted Level in the Player Inspector for repeat testing.
 16. To test repairs, drive the test vehicle to the Jhelum Vehicle Workshop (V on the map), exit, stand beside the vehicle and press **F** at the workshop. Confirm the ₹250 repair with **Y**. Vehicle condition should return to 100%.
 
@@ -65,6 +65,6 @@ This editor-generated scene is a 360 × 300 m fictionalized Srinagar-inspired te
 - The HUD and district map use Unity's immediate-mode `OnGUI` system as a functional placeholder; replace them with a production UI Toolkit or Canvas interface during polish.
 - The schematic map uses the greybox coordinate bounds and is not a real-world navigation map.
 - The time-of-day system is a simple directional-light/ambient-colour cycle and needs visual tuning in the target URP project.
-- Tune vehicle suspension, friction, steering, torque and impact-damage thresholds in Unity before treating the vehicle as production-ready. Vehicle damage is a condition/engine-output prototype, not visual deformation. The workshop repairs the prototype vehicle only; it does not provide a full garage management system.
+- Tune vehicle suspension, friction, steering, torque and impact-damage thresholds in Unity before treating the vehicle as production-ready. Vehicle damage is a condition/engine-output prototype, not visual deformation. Pedestrian impact response is a short flee reaction, not ragdoll physics or a full injury system. The workshop repairs the prototype vehicle only; it does not provide a full garage management system.
 - Unity Editor compilation and runtime testing have not been performed in this environment. The validator checks scene object counts and references, but it is not a substitute for Play Mode testing.
 - Use only original or appropriately licensed assets. If OpenStreetMap data is added, preserve required attribution and comply with ODbL terms.
