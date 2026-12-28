@@ -103,6 +103,7 @@ public static class SrinagarGreyboxBuilder
         var rain = rainObject.AddComponent<ParticleSystem>();
         var rainMain = rain.main;
         rainMain.loop = true;
+        rainMain.playOnAwake = false;
         rainMain.startLifetime = 3.5f;
         rainMain.startSpeed = 18f;
         rainMain.startSize = 0.035f;
@@ -411,7 +412,7 @@ public static class SrinagarGreyboxBuilder
         var interiorExit = GameObject.CreatePrimitive(PrimitiveType.Cube);
         interiorExit.name = "Shop_Interior_Exit";
         interiorExit.transform.SetParent(world.transform);
-        interiorExit.transform.position = new Vector3(-75f, 1f, -39f);
+        interiorExit.transform.position = new Vector3(-75f, 1f, -43.2f);
         interiorExit.transform.localScale = new Vector3(1.5f, 2f, 0.5f);
         interiorExit.GetComponent<Renderer>().sharedMaterial = roof;
         var exteriorReturn = new GameObject("Shop_Exterior_Return_Anchor");
