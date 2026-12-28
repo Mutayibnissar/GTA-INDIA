@@ -12,6 +12,7 @@ using GTAIndia.City;
 using GTAIndia.Interaction;
 using GTAIndia.Gameplay;
 using GTAIndia.World;
+using GTAIndia.UI;
 
 /// <summary>
 /// Creates a lightweight, original Srinagar-inspired greybox for gameplay prototyping.
@@ -154,6 +155,7 @@ public static class SrinagarGreyboxBuilder
         checkpoints.Configure(player.transform);
         var saveSystem = player.AddComponent<SaveSystem>();
         saveSystem.Configure(player.transform);
+        player.AddComponent<GameHUD>();
         missionManager.RegisterMission("market_delivery", "A Small Favour",
             "A shopkeeper near the market needs a parcel taken to the courtyard.",
             "Reach the residential courtyard marker.", 350);
