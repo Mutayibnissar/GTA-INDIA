@@ -42,29 +42,35 @@ public static class SrinagarGreyboxBuilder
 
         // Compact blockout: lake to the north, promenade, Boulevard-style road,
         // and a simple street/building grid inland.
-        Cube("Terrain_Base", new Vector3(0f, -0.7f, 0f), new Vector3(260f, 1f, 220f), ground, world.transform);
-        Cube("DAL_LAKE", new Vector3(0f, -0.05f, 77f), new Vector3(260f, 0.25f, 66f), water, world.transform);
-        Cube("WATERFRONT_PROMENADE", new Vector3(0f, 0.12f, 39f), new Vector3(260f, 0.5f, 7f), concrete, world.transform);
-        Cube("BOULEVARD_ROAD", new Vector3(0f, 0.05f, 27f), new Vector3(260f, 0.35f, 13f), asphalt, world.transform);
-        Cube("INLAND_MAIN_ROAD", new Vector3(0f, 0.05f, -8f), new Vector3(260f, 0.35f, 10f), asphalt, world.transform);
+        Cube("Terrain_Base", new Vector3(0f, -0.7f, 0f), new Vector3(360f, 1f, 300f), ground, world.transform);
+        Cube("DAL_LAKE", new Vector3(0f, -0.05f, 82f), new Vector3(360f, 0.25f, 76f), water, world.transform);
+        Cube("WATERFRONT_PROMENADE", new Vector3(0f, 0.12f, 39f), new Vector3(360f, 0.5f, 7f), concrete, world.transform);
+        Cube("BOULEVARD_ROAD", new Vector3(0f, 0.05f, 27f), new Vector3(360f, 0.35f, 13f), asphalt, world.transform);
+        Cube("INLAND_MAIN_ROAD", new Vector3(0f, 0.05f, -8f), new Vector3(360f, 0.35f, 10f), asphalt, world.transform);
         Cube("CONNECTOR_ROAD_WEST", new Vector3(-82f, 0.05f, 9f), new Vector3(9f, 0.35f, 39f), asphalt, world.transform);
         Cube("CONNECTOR_ROAD_CENTRE", new Vector3(8f, 0.05f, 9f), new Vector3(9f, 0.35f, 39f), asphalt, world.transform);
         Cube("CONNECTOR_ROAD_EAST", new Vector3(92f, 0.05f, 9f), new Vector3(9f, 0.35f, 39f), asphalt, world.transform);
+        Cube("CONNECTOR_ROAD_FAR_WEST", new Vector3(-145f, 0.05f, 9f), new Vector3(9f, 0.35f, 39f), asphalt, world.transform);
+        Cube("CONNECTOR_ROAD_FAR_EAST", new Vector3(145f, 0.05f, 9f), new Vector3(9f, 0.35f, 39f), asphalt, world.transform);
+        Cube("OLD_CITY_CROSSROAD", new Vector3(0f, 0.05f, -70f), new Vector3(360f, 0.35f, 10f), asphalt, world.transform);
+        Cube("SOUTH_RESIDENTIAL_ROAD", new Vector3(0f, 0.05f, -112f), new Vector3(360f, 0.35f, 9f), asphalt, world.transform);
+        Cube("OLD_CITY_CONNECTOR_WEST", new Vector3(-95f, 0.05f, -90f), new Vector3(9f, 0.35f, 50f), asphalt, world.transform);
+        Cube("OLD_CITY_CONNECTOR_CENTRE", new Vector3(35f, 0.05f, -90f), new Vector3(9f, 0.35f, 50f), asphalt, world.transform);
 
-        for (int x = -120; x <= 120; x += 20)
+        for (int x = -170; x <= 170; x += 20)
             Cube("Boulevard_Dashed_Marking", new Vector3(x, 0.245f, 27f), new Vector3(7f, 0.04f, 0.18f), marking, world.transform);
 
         // Promenade edge markers and simple jetty/pier placeholders.
-        for (int x = -124; x <= 124; x += 16)
+        for (int x = -172; x <= 172; x += 16)
             Cube("Promenade_Lamp_Post", new Vector3(x, 2.2f, 35.5f), new Vector3(0.22f, 4.4f, 0.22f), roof, world.transform);
-        for (int x = -80; x <= 80; x += 40)
+        for (int x = -120; x <= 120; x += 40)
             Cube("Lake_Jetty", new Vector3(x, 0.05f, 53f), new Vector3(4f, 0.35f, 22f), concrete, world.transform);
 
         // Inland blocks with varied heights and simple pitched-roof silhouettes.
         int index = 0;
-        for (int z = -25; z >= -85; z -= 20)
+        for (int z = -25; z >= -125; z -= 20)
         {
-            for (int x = -112; x <= 112; x += 24)
+            for (int x = -160; x <= 160; x += 24)
             {
                 if (Mathf.Abs(x) < 20 && z > -55) continue; // keep a central route open
                 float width = 11f + (index % 3) * 2f;
@@ -81,6 +87,9 @@ public static class SrinagarGreyboxBuilder
         // A few open courtyards / market pads as readable gameplay landmarks.
         Cube("MARKET_SQUARE_BLOCKOUT", new Vector3(-48f, 0.03f, -18f), new Vector3(25f, 0.2f, 15f), concrete, world.transform);
         Cube("RESIDENTIAL_COURTYARD_BLOCKOUT", new Vector3(58f, 0.03f, -62f), new Vector3(22f, 0.2f, 18f), concrete, world.transform);
+        Cube("OLD_CITY_BAZAAR_BLOCKOUT", new Vector3(-105f, 0.03f, -70f), new Vector3(34f, 0.2f, 22f), concrete, world.transform);
+        Cube("SOUTH_RESIDENTIAL_GARDEN", new Vector3(110f, 0.03f, -122f), new Vector3(38f, 0.2f, 22f), concrete, world.transform);
+        Cube("RIVERFRONT_COMMERCIAL_PAD", new Vector3(145f, 0.03f, -34f), new Vector3(24f, 0.2f, 18f), concrete, world.transform);
 
         // Spawn marker and a directional light for immediate scene readability.
         var spawn = GameObject.CreatePrimitive(PrimitiveType.Capsule);
@@ -262,6 +271,7 @@ public static class SrinagarGreyboxBuilder
         Transform rrVisual = CreateWheelVisual("WheelVisual_RearRight", new Vector3(0.9f, -0.065f, -1.25f));
 
         var vehicleController = car.AddComponent<VehicleController>();
+        car.AddComponent<VehicleDamage>();
         var vehicleData = new SerializedObject(vehicleController);
         vehicleData.FindProperty("frontLeft").objectReferenceValue = fl;
         vehicleData.FindProperty("frontRight").objectReferenceValue = fr;
@@ -422,6 +432,15 @@ public static class SrinagarGreyboxBuilder
         shop.GetComponent<Renderer>().sharedMaterial = buildingA;
         shop.AddComponent<ShopCounter>().Configure("Chai & Kahwa Stall", "KashmiriTea", "Kashmiri kahwa", 40);
 
+        CreateShopCounter("Old City Saffron & Dry Fruit", "SaffronPacket", "Kashmiri saffron packet", 180,
+            new Vector3(-64f, 1.1f, -27f), new Vector3(2.8f, 2.2f, 2f), buildingA, world.transform);
+        CreateShopCounter("Kashmir Handicrafts", "CraftSouvenir", "Handcrafted souvenir", 250,
+            new Vector3(-36f, 1.1f, -29f), new Vector3(2.8f, 2.2f, 2f), buildingB, world.transform);
+        CreateShopCounter("Noor Bakery", "BakeryBox", "Local bakery box", 75,
+            new Vector3(-26f, 1.1f, -8f), new Vector3(2.6f, 2.2f, 2f), buildingA, world.transform);
+        CreateShopCounter("Jhelum Tea House", "KahwaTin", "Kahwa gift tin", 120,
+            new Vector3(145f, 1.1f, -34f), new Vector3(2.8f, 2.2f, 2f), buildingB, world.transform);
+
         // A simple enterable shop interior with paired entry/exit interaction points.
         var interior = new GameObject("Shop_Interior_Anchor");
         interior.transform.SetParent(world.transform);
@@ -447,6 +466,11 @@ public static class SrinagarGreyboxBuilder
         exteriorReturn.transform.SetParent(world.transform);
         exteriorReturn.transform.position = new Vector3(-55f, 0.13f, -11f);
         interiorExit.AddComponent<BuildingDoor>().Configure(exteriorReturn.transform, "Exit to market");
+
+        CreateInteriorSpace("OldCity_CraftHouse", new Vector3(-118f, 1f, -79f),
+            new Vector3(-148f, 0f, -128f), buildingB, concrete, roof, world.transform);
+        CreateInteriorSpace("South_Garden_Cafe", new Vector3(132f, 1f, -104f),
+            new Vector3(150f, 0f, -135f), buildingA, concrete, roof, world.transform);
 
         // Mission destination trigger at the residential courtyard.
         var objective = new GameObject("Market_Delivery_Destination");
@@ -476,12 +500,78 @@ public static class SrinagarGreyboxBuilder
         policeBody.transform.localPosition = new Vector3(0f, 0.2f, 0f);
         policeBody.transform.localScale = new Vector3(1.9f, 0.6f, 3.6f);
         policeBody.GetComponent<Renderer>().sharedMaterial = marking;
+        var redBeacon = new GameObject("Police_Red_Beacon");
+        redBeacon.transform.SetParent(policeCar.transform);
+        redBeacon.transform.localPosition = new Vector3(-0.38f, 0.72f, 0f);
+        var redLight = redBeacon.AddComponent<Light>();
+        redLight.type = LightType.Point;
+        redLight.color = new Color(1f, 0.04f, 0.03f);
+        redLight.range = 10f;
+        redLight.intensity = 2.5f;
+        redLight.enabled = false;
+        var blueBeacon = new GameObject("Police_Blue_Beacon");
+        blueBeacon.transform.SetParent(policeCar.transform);
+        blueBeacon.transform.localPosition = new Vector3(0.38f, 0.72f, 0f);
+        var blueLight = blueBeacon.AddComponent<Light>();
+        blueLight.type = LightType.Point;
+        blueLight.color = new Color(0.05f, 0.2f, 1f);
+        blueLight.range = 10f;
+        blueLight.intensity = 2.5f;
+        blueLight.enabled = false;
         policeCar.AddComponent<PoliceResponseAI>().Configure(player.transform);
 
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene, ScenePath);
         Selection.activeGameObject = world;
         Debug.Log("Srinagar greybox generated at " + ScenePath + ". Replace placeholder geometry with licensed, optimized assets as the project matures.");
+    }
+
+    private static void CreateShopCounter(string shopName, string itemId, string itemName, int price,
+        Vector3 position, Vector3 scale, Material material, Transform parent)
+    {
+        GameObject shop = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        shop.name = "Shop_" + shopName.Replace(" ", "_").Replace("&", "And");
+        shop.transform.SetParent(parent);
+        shop.transform.position = position;
+        shop.transform.localScale = scale;
+        shop.GetComponent<Renderer>().sharedMaterial = material;
+        shop.AddComponent<ShopCounter>().Configure(shopName, itemId, itemName, price);
+    }
+
+    private static void CreateInteriorSpace(string name, Vector3 exteriorDoorPosition, Vector3 interiorCentre,
+        Material wallMaterial, Material floorMaterial, Material doorMaterial, Transform parent)
+    {
+        GameObject interiorAnchor = new GameObject(name + "_InteriorAnchor");
+        interiorAnchor.transform.SetParent(parent);
+        interiorAnchor.transform.position = interiorCentre;
+
+        Cube(name + "_Floor", interiorCentre + new Vector3(0f, -0.15f, 0f),
+            new Vector3(16f, 0.3f, 12f), floorMaterial, parent);
+        Cube(name + "_BackWall", interiorCentre + new Vector3(0f, 2.4f, 6f),
+            new Vector3(16f, 4.8f, 0.45f), wallMaterial, parent);
+        Cube(name + "_LeftWall", interiorCentre + new Vector3(-8f, 2.4f, 0f),
+            new Vector3(0.45f, 4.8f, 12f), wallMaterial, parent);
+        Cube(name + "_RightWall", interiorCentre + new Vector3(8f, 2.4f, 0f),
+            new Vector3(0.45f, 4.8f, 12f), wallMaterial, parent);
+
+        GameObject exteriorDoor = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        exteriorDoor.name = name + "_EntryDoor";
+        exteriorDoor.transform.SetParent(parent);
+        exteriorDoor.transform.position = exteriorDoorPosition;
+        exteriorDoor.transform.localScale = new Vector3(1.6f, 2.1f, 0.5f);
+        exteriorDoor.GetComponent<Renderer>().sharedMaterial = doorMaterial;
+        exteriorDoor.AddComponent<BuildingDoor>().Configure(interiorAnchor.transform, "Enter " + name.Replace("_", " ").ToLowerInvariant());
+
+        GameObject interiorExit = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        interiorExit.name = name + "_ExitDoor";
+        interiorExit.transform.SetParent(parent);
+        interiorExit.transform.position = interiorCentre + new Vector3(0f, 1f, -5.2f);
+        interiorExit.transform.localScale = new Vector3(1.6f, 2.1f, 0.5f);
+        interiorExit.GetComponent<Renderer>().sharedMaterial = doorMaterial;
+        GameObject exteriorReturn = new GameObject(name + "_ExteriorReturn");
+        exteriorReturn.transform.SetParent(parent);
+        exteriorReturn.transform.position = exteriorDoorPosition + new Vector3(0f, -0.87f, 2f);
+        interiorExit.AddComponent<BuildingDoor>().Configure(exteriorReturn.transform, "Exit to street");
     }
 
     private static void EnsureFolder(string parent, string child)
