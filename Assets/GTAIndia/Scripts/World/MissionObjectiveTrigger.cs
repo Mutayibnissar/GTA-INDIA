@@ -44,7 +44,6 @@ namespace GTAIndia.World
 
             completed = true;
             manager.CompleteMission(missionId);
-            DialogueUI.Instance?.Show("Objective complete", completionMessage);
             Debug.Log("[GTA-INDIA] " + completionMessage);
         }
     }
