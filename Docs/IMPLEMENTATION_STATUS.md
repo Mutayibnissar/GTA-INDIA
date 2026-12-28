@@ -31,6 +31,8 @@ This checklist records code committed to `main`. **Implemented** means source co
 - Parcel pickup checks the player's inventory and hides itself if the saved inventory already contains the parcel, preventing duplicate collection after loading.
 - Mission state restoration now selects at most one active mission and clears accidental extra active flags in malformed/older save data.
 - The delivery destination still requires the parcel and consumes it on successful delivery.
+- Save data now includes current player health, and loading restores it within the configured health range.
+- The generated scene validator now requires the pause menu component.
 - These changes are committed; Unity Play Mode verification remains pending.
 
 ## Pause-menu milestone
@@ -56,6 +58,8 @@ This checklist records code committed to `main`. **Implemented** means source co
 | 40 | Reconcile parcel pickup with saved inventory and sanitise restored active missions | Committed; Play Mode test pending |
 | 41 | Add pause overlay and pause-safe menu input | Committed; Play Mode test pending |
 | 42 | Add save/load and checkpoint actions to pause menu | Committed; Play Mode test pending |
+| 43 | Persist current player health in local save data | Committed; Play Mode test pending |
+| 44 | Validate pause-menu presence in generated scenes | Committed; Editor validation pending |
 
 ## Required local verification
 
