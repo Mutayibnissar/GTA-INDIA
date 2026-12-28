@@ -522,7 +522,7 @@ public static class SrinagarGreyboxBuilder
         var phoneMissionNpc = GameObject.CreatePrimitive(PrimitiveType.Capsule);
         phoneMissionNpc.name = "OldCity_Phone_Mission_Giver";
         phoneMissionNpc.transform.SetParent(world.transform);
-        phoneMissionNpc.transform.position = new Vector3(-112f, 1.05f, -82f);
+        phoneMissionNpc.transform.position = new Vector3(-100f, 1.05f, -90f);
         phoneMissionNpc.transform.localScale = new Vector3(0.55f, 0.95f, 0.55f);
         phoneMissionNpc.GetComponent<Renderer>().sharedMaterial = marking;
         phoneMissionNpc.AddComponent<NPCDialogue>().Configure("Amin the Craft Merchant",
