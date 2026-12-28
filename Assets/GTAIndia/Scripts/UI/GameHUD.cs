@@ -104,8 +104,8 @@ namespace GTAIndia.UI
             GUI.Box(ToMapRect(map, 30.5f, -115f, 9f, 50f), "");
 
             DrawMarker(map, new Vector3(-48f, 0f, -18f), "M", Color.yellow);
-            DrawMarker(map, new Vector3(-105f, 0f, -70f), "B", new Color(1f, 0.65f, 0.2f));
-            DrawMarker(map, new Vector3(110f, 0f, -122f), "G", new Color(0.35f, 1f, 0.55f));
+            DrawMarker(map, new Vector3(-125f, 0f, -94f), "B", new Color(1f, 0.65f, 0.2f));
+            DrawMarker(map, new Vector3(110f, 0f, -137f), "G", new Color(0.35f, 1f, 0.55f));
             DrawMarker(map, new Vector3(145f, 0f, -34f), "R", Color.cyan);
             bool deliveryActive = missions != null && missions.ActiveMission != null && missions.ActiveMission.id == "market_delivery";
             bool hasParcel = inventory != null && inventory.Count("MarketParcel") > 0;
