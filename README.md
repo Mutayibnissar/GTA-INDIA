@@ -50,6 +50,7 @@ Assets/GTAIndia/
     World/TimeOfDayController.cs
     World/WeatherController.cs
     UI/GameHUD.cs
+    UI/PauseMenu.cs
 Docs/
   DEVELOPMENT_PLAN.md
   SRINAGAR_GREYBOX_SETUP.md
@@ -95,10 +96,11 @@ Docs/
 - Pickup/inventory reconciliation prevents collecting a second copy after loading a save that already contains the parcel.
 - Mission-state restore recovers at most one active mission from saved data.
 - One paired entry/exit interaction for a placeholder shop interior.
-- Checkpoint, player-health and local save/load prototypes (position, rotation, cash, inventory, missions, wanted level, checkpoint, time and weather).
+- Checkpoint, player-health and local save/load prototypes (position, rotation, cash, inventory, missions, wanted level, checkpoint, time, weather and current health).
 - Wanted-level data and a simple police pursuit prototype.
 - Directional-light day/night cycle and toggleable particle rain.
 - Player HUD with cash, health, wanted level, time, weather, driving speed and inventory status.
+- Pause menu with resume, save, load and checkpoint respawn actions.
 - Schematic Srinagar district map with player, market and delivery markers.
 - Editor scene validator for required scene objects and key references.
 - Pause overlay with resume, save, load and checkpoint respawn actions.
