@@ -98,8 +98,9 @@ namespace GTAIndia.UI
             GUI.Box(ToMapRect(map, -180f, -75f, 360f, 10f), "");
             GUI.Box(ToMapRect(map, -180f, -116f, 360f, 9f), "");
             GUI.color = new Color(0.24f, 0.24f, 0.26f, 0.9f);
-            GUI.Box(ToMapRect(map, -149.5f, -15f, 9f, 40f), "");
-            GUI.Box(ToMapRect(map, 140.5f, -15f, 9f, 40f), "");
+            GUI.Box(ToMapRect(map, -149.5f, -148f, 9f, 36f), "");
+            GUI.Box(ToMapRect(map, 140.5f, -148f, 9f, 176f), "");
+            GUI.Box(ToMapRect(map, 75.5f, -148f, 9f, 36f), "");
             GUI.Box(ToMapRect(map, -99.5f, -115f, 9f, 50f), "");
             GUI.Box(ToMapRect(map, 30.5f, -115f, 9f, 50f), "");
 
@@ -107,7 +108,7 @@ namespace GTAIndia.UI
             DrawMarker(map, new Vector3(-125f, 0f, -94f), "B", new Color(1f, 0.65f, 0.2f));
             DrawMarker(map, new Vector3(110f, 0f, -137f), "G", new Color(0.35f, 1f, 0.55f));
             DrawMarker(map, new Vector3(145f, 0f, -34f), "R", Color.cyan);
-            DrawMarker(map, new Vector3(154f, 0f, -92f), "V", new Color(0.7f, 0.85f, 1f));
+            DrawMarker(map, new Vector3(160f, 0f, -92f), "V", new Color(0.7f, 0.85f, 1f));
             DrawMarker(map, new Vector3(-160f, 0f, -130f), "X", Color.red);
             bool deliveryActive = missions != null && missions.ActiveMission != null && missions.ActiveMission.id == "market_delivery";
             bool hasParcel = inventory != null && inventory.Count("MarketParcel") > 0;
