@@ -2,6 +2,7 @@ using UnityEngine;
 using GTAIndia.Gameplay;
 using GTAIndia.World;
 using GTAIndia.Core;
+using GTAIndia.Vehicles;
 
 namespace GTAIndia.UI
 {
@@ -46,7 +47,7 @@ namespace GTAIndia.UI
         private void DrawStatus()
         {
             float width = Mathf.Min(340f, Screen.width - 32f);
-            GUI.Box(new Rect(16f, 16f, width, 132f), "GTA-INDIA  |  SRINAGAR");
+            GUI.Box(new Rect(16f, 16f, width, 152f), "GTA-INDIA  |  SRINAGAR");
             int cash = wallet != null ? wallet.Cash : 0;
             int hp = health != null ? Mathf.CeilToInt(health.Health) : 100;
             int stars = wanted != null ? wanted.WantedLevel : 0;
@@ -58,11 +59,17 @@ namespace GTAIndia.UI
             bool driving = GameSession.Instance != null && GameSession.Instance.IsInVehicle;
             float speed = driving && GameSession.Instance.CurrentVehicleController != null ? GameSession.Instance.CurrentVehicleController.SpeedKph : 0f;
             GUI.Label(new Rect(30f, 108f, width - 28f, 22f), driving ? "DRIVING  " + Mathf.RoundToInt(speed) + " km/h" : "ON FOOT");
+            if (driving && GameSession.Instance.CurrentVehicleController != null)
+            {
+                VehicleDamage damage = GameSession.Instance.CurrentVehicleController.GetComponent<VehicleDamage>();
+                if (damage != null)
+                    GUI.Label(new Rect(30f, 130f, width - 28f, 20f), "VEHICLE CONDITION  " + Mathf.RoundToInt(damage.Condition * 100f) + "%");
+            }
             if (missions != null && missions.ActiveMission != null)
             {
-                GUI.Box(new Rect(16f, 138f, width, 84f), "CURRENT OBJECTIVE");
-                GUI.Label(new Rect(30f, 163f, width - 28f, 22f), missions.ActiveMission.title);
-                GUI.Label(new Rect(30f, 185f, width - 28f, 30f), missions.ActiveMission.objective);
+                GUI.Box(new Rect(16f, 158f, width, 84f), "CURRENT OBJECTIVE");
+                GUI.Label(new Rect(30f, 183f, width - 28f, 22f), missions.ActiveMission.title);
+                GUI.Label(new Rect(30f, 205f, width - 28f, 30f), missions.ActiveMission.objective);
             }
             if (inventory != null && inventory.Entries.Count > 0)
             {
