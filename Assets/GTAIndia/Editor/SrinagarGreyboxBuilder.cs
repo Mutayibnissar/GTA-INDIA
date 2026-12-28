@@ -4,6 +4,10 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.IO;
+using GTAIndia.Player;
+using GTAIndia.CameraSystem;
+using GTAIndia.Core;
+using GTAIndia.Vehicles;
 
 /// <summary>
 /// Creates a lightweight, original Srinagar-inspired greybox for gameplay prototyping.
@@ -92,6 +96,111 @@ public static class SrinagarGreyboxBuilder
         cameraObject.transform.position = new Vector3(0f, 105f, -125f);
         cameraObject.transform.rotation = Quaternion.Euler(32f, 0f, 0f);
         cameraObject.AddComponent<Camera>();
+
+        // Playable third-person character.
+        var player = new GameObject("Player");
+        player.transform.position = new Vector3(-4f, 1.0f, 12f);
+        var characterController = player.AddComponent<CharacterController>();
+        characterController.height = 1.8f;
+        characterController.radius = 0.35f;
+        characterController.center = new Vector3(0f, 0.9f, 0f);
+        var playerVisual = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        playerVisual.name = "Player_Visual";
+        playerVisual.transform.SetParent(player.transform);
+        playerVisual.transform.localPosition = new Vector3(0f, 0.9f, 0f);
+        playerVisual.transform.localScale = new Vector3(0.7f, 0.9f, 0.7f);
+        Object.DestroyImmediate(playerVisual.GetComponent<Collider>());
+        playerVisual.GetComponent<Renderer>().sharedMaterial = marking;
+        var cameraTarget = new GameObject("CameraTarget");
+        cameraTarget.transform.SetParent(player.transform);
+        cameraTarget.transform.localPosition = new Vector3(0f, 1.55f, 0f);
+        var motor = player.AddComponent<PlayerMotor>();
+        var motorData = new SerializedObject(motor);
+        motorData.FindProperty("cameraTarget").objectReferenceValue = cameraTarget.transform;
+        motorData.ApplyModifiedPropertiesWithoutUndo();
+
+        // Main third-person camera.
+        var cameraObject = new GameObject("Main Camera");
+        cameraObject.tag = "MainCamera";
+        cameraObject.transform.position = new Vector3(-4f, 4f, 6f);
+        var camera = cameraObject.AddComponent<Camera>();
+        cameraObject.AddComponent<AudioListener>();
+        var cameraRig = cameraObject.AddComponent<ThirdPersonCamera>();
+        var cameraData = new SerializedObject(cameraRig);
+        cameraData.FindProperty("target").objectReferenceValue = cameraTarget.transform;
+        cameraData.ApplyModifiedPropertiesWithoutUndo();
+
+        // Drivable placeholder vehicle with four WheelColliders.
+        var car = new GameObject("Playable_Test_Vehicle");
+        car.transform.position = new Vector3(7f, 0.65f, 27f);
+        var carBody = car.AddComponent<Rigidbody>();
+        carBody.mass = 1250f;
+        carBody.linearDamping = 0.05f;
+        carBody.angularDamping = 0.8f;
+        var chassis = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        chassis.name = "Vehicle_Chassis";
+        chassis.transform.SetParent(car.transform);
+        chassis.transform.localPosition = new Vector3(0f, 0.25f, 0f);
+        chassis.transform.localScale = new Vector3(1.9f, 0.55f, 3.8f);
+        chassis.GetComponent<Renderer>().sharedMaterial = buildingB;
+        var cabin = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        cabin.name = "Vehicle_Cabin";
+        cabin.transform.SetParent(car.transform);
+        cabin.transform.localPosition = new Vector3(0f, 0.78f, -0.25f);
+        cabin.transform.localScale = new Vector3(1.55f, 0.65f, 1.8f);
+        cabin.GetComponent<Renderer>().sharedMaterial = roof;
+
+        WheelCollider CreateWheel(string wheelName, Vector3 localPosition)
+        {
+            var wheelObject = new GameObject(wheelName);
+            wheelObject.transform.SetParent(car.transform);
+            wheelObject.transform.localPosition = localPosition;
+            var wheel = wheelObject.AddComponent<WheelCollider>();
+            wheel.radius = 0.36f;
+            wheel.suspensionDistance = 0.18f;
+            wheel.mass = 20f;
+            wheel.wheelDampingRate = 1f;
+            JointSpring spring = wheel.suspensionSpring;
+            spring.spring = 30000f;
+            spring.damper = 4500f;
+            spring.targetPosition = 0.5f;
+            wheel.suspensionSpring = spring;
+            return wheel;
+        }
+
+        WheelCollider fl = CreateWheel("WheelCollider_FrontLeft", new Vector3(-0.9f, -0.45f, 1.25f));
+        WheelCollider fr = CreateWheel("WheelCollider_FrontRight", new Vector3(0.9f, -0.45f, 1.25f));
+        WheelCollider rl = CreateWheel("WheelCollider_RearLeft", new Vector3(-0.9f, -0.45f, -1.25f));
+        WheelCollider rr = CreateWheel("WheelCollider_RearRight", new Vector3(0.9f, -0.45f, -1.25f));
+        var vehicleController = car.AddComponent<VehicleController>();
+        var vehicleData = new SerializedObject(vehicleController);
+        vehicleData.FindProperty("frontLeft").objectReferenceValue = fl;
+        vehicleData.FindProperty("frontRight").objectReferenceValue = fr;
+        vehicleData.FindProperty("rearLeft").objectReferenceValue = rl;
+        vehicleData.FindProperty("rearRight").objectReferenceValue = rr;
+        vehicleData.ApplyModifiedPropertiesWithoutUndo();
+
+        var driverSeat = new GameObject("DriverSeat");
+        driverSeat.transform.SetParent(car.transform);
+        driverSeat.transform.localPosition = new Vector3(0f, 0.75f, 0.1f);
+        var exitPoint = new GameObject("ExitPoint");
+        exitPoint.transform.SetParent(car.transform);
+        exitPoint.transform.localPosition = new Vector3(1.8f, 0.1f, 0f);
+        var interactable = car.AddComponent<VehicleInteractable>();
+        var interactableData = new SerializedObject(interactable);
+        interactableData.FindProperty("driverSeat").objectReferenceValue = driverSeat.transform;
+        interactableData.FindProperty("exitPoint").objectReferenceValue = exitPoint.transform;
+        interactableData.FindProperty("vehicleController").objectReferenceValue = vehicleController;
+        interactableData.ApplyModifiedPropertiesWithoutUndo();
+
+        var sessionObject = new GameObject("GameSession");
+        var session = sessionObject.AddComponent<GameSession>();
+        var sessionData = new SerializedObject(session);
+        sessionData.FindProperty("playerRoot").objectReferenceValue = player.transform;
+        sessionData.FindProperty("playerMotor").objectReferenceValue = motor;
+        sessionData.FindProperty("thirdPersonCamera").objectReferenceValue = cameraRig;
+        sessionData.FindProperty("mainCamera").objectReferenceValue = camera;
+        sessionData.ApplyModifiedPropertiesWithoutUndo();
 
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene, ScenePath);
