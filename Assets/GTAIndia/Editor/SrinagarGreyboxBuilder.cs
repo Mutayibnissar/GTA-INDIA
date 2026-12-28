@@ -556,6 +556,22 @@ public static class SrinagarGreyboxBuilder
         CreateInteriorSpace("South_Garden_Cafe", new Vector3(132f, 1f, -104f),
             new Vector3(150f, 0f, -135f), buildingA, concrete, roof, world.transform);
 
+        Cube("VEHICLE_WORKSHOP_PAD", new Vector3(154f, 0.03f, -92f), new Vector3(18f, 0.2f, 14f), concrete, world.transform);
+        var workshop = Cube("Jhelum_Vehicle_Workshop", new Vector3(154f, 1.15f, -92f),
+            new Vector3(3.2f, 2.3f, 2.8f), roof, world.transform);
+        workshop.AddComponent<VehicleRepairShop>().Configure("Jhelum Vehicle Workshop", 250, 7f);
+
+        Cube("RESTRICTED_DEPOT_PAD", new Vector3(-160f, 0.03f, -130f), new Vector3(18f, 0.2f, 18f), concrete, world.transform);
+        Cube("RESTRICTED_DEPOT_BUILDING", new Vector3(-160f, 3.1f, -145f), new Vector3(14f, 6f, 8f), buildingB, world.transform);
+        var restrictedZone = new GameObject("Restricted_Depot_Alert_Zone");
+        restrictedZone.transform.SetParent(world.transform);
+        restrictedZone.transform.position = new Vector3(-160f, 1f, -130f);
+        var restrictedTrigger = restrictedZone.AddComponent<BoxCollider>();
+        restrictedTrigger.size = new Vector3(12f, 2.5f, 12f);
+        restrictedTrigger.isTrigger = true;
+        restrictedZone.AddComponent<WantedLevelTrigger>().Configure(1,
+            "Restricted depot entered. Police units are responding.");
+
         // Mission destination trigger at the residential courtyard.
         var objective = new GameObject("Market_Delivery_Destination");
         objective.transform.SetParent(world.transform);
