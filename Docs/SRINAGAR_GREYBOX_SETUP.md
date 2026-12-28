@@ -52,7 +52,8 @@ This editor-generated scene is a compact, fictionalized Srinagar-inspired test d
 
 - The district is a procedural blockout, not an accurate survey/map of Srinagar or a finished environment.
 - Buildings, roads, shoreline, characters and vehicles use primitive placeholder geometry.
-- Pedestrians use simple waypoint movement. Traffic uses kinematic waypoint movement and a basic timed red-light stop; there is no lane planning, obstacle avoidance, collision-aware driving or advanced traffic simulation.
+- Pedestrians use waypoint movement with lightweight forward obstacle steering and personal-space separation. Traffic uses kinematic waypoint movement, visible timed lights, signal-aware deceleration and a forward check for another traffic agent. This is still a small prototype: there is no lane planning, path replanning, robust collision response, pedestrian crossing logic or advanced traffic simulation.
+- The player test vehicle now has speed-sensitive steering, reverse, braking, handbrake, traction scaling, downforce and anti-roll forces. Its WheelCollider friction and suspension still require hands-on tuning against the actual Unity physics scene.
 - NPC dialogue and the shop use a basic keyboard-driven prototype UI. The mission objective is a simple trigger volume; there is no full mission scripting/editor yet.
 - The enterable shop is a small placeholder room, not a fully furnished or streamed interior.
 - Player position/rotation, cash, health, inventory, mission state, wanted level, checkpoint, time and weather are saved locally with PlayerPrefs JSON under save format v3. Earlier v2 prototype saves are not migrated. Save/load is blocked while seated in a vehicle. This is prototype persistence, not a production save-slot/cloud-save system.
