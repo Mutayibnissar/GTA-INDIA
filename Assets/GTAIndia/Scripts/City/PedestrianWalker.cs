@@ -26,6 +26,8 @@ namespace GTAIndia.City
         private bool waiting;
         private float reactionTimer;
         private Vector3 reactionDirection;
+        private readonly RaycastHit[] obstacleHits = new RaycastHit[8];
+        private readonly Collider[] nearbyColliders = new Collider[16];
 
         private void Start()
         {
@@ -113,10 +115,11 @@ namespace GTAIndia.City
         private Vector3 CalculateAvoidance(Vector3 desired)
         {
             Vector3 origin = transform.position + Vector3.up * 0.65f;
-            RaycastHit[] hits = Physics.SphereCastAll(origin, 0.28f, desired, obstacleCheckDistance,
+            int hitCount = Physics.SphereCastNonAlloc(origin, 0.28f, desired, obstacleHits, obstacleCheckDistance,
                 Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
-            foreach (RaycastHit hit in hits)
+            for (int i = 0; i < hitCount; i++)
             {
+                RaycastHit hit = obstacleHits[i];
                 if (IsOwnCollider(hit.collider)) continue;
                 if (hit.collider.GetComponentInParent<PedestrianWalker>() != null) continue;
                 Vector3 side = Vector3.Cross(Vector3.up, hit.normal).normalized;
@@ -124,11 +127,12 @@ namespace GTAIndia.City
                 return (desired * 0.25f + side * 0.75f).normalized;
             }
 
-            Collider[] nearby = Physics.OverlapSphere(transform.position + Vector3.up * 0.6f,
-                personalSpaceRadius, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            int nearbyCount = Physics.OverlapSphereNonAlloc(transform.position + Vector3.up * 0.6f,
+                personalSpaceRadius, nearbyColliders, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
             Vector3 separation = Vector3.zero;
-            foreach (Collider other in nearby)
+            for (int i = 0; i < nearbyCount; i++)
             {
+                Collider other = nearbyColliders[i];
                 if (other == null || IsOwnCollider(other) || other.GetComponentInParent<PedestrianWalker>() == null) continue;
                 Vector3 away = transform.position - other.transform.position;
                 away.y = 0f;
