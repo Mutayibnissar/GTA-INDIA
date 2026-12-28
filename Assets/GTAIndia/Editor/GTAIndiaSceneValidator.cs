@@ -32,7 +32,7 @@ public static class GTAIndiaSceneValidator
         if (wheelCount < 4) issues.Add("Expected at least four WheelColliders; found " + wheelCount + ".");
         if (pedestrianCount == 0) issues.Add("No PedestrianWalker agents found.");
         if (trafficCount < 4) issues.Add("Expected at least four traffic agents across the district; found " + trafficCount + ".");
-        if (shopCount < 4) issues.Add("Expected at least four interactive shops; found " + shopCount + ".");
+        if (shopCount < 5) issues.Add("Expected at least five interactive shops; found " + shopCount + ".");
         if (doorCount < 6) issues.Add("Expected at least six enter/exit doors; found " + doorCount + ".");
         if (signalCount < 2) issues.Add("Expected two traffic signals; found " + signalCount + ".");
         if (pedestrianCount < 12) issues.Add("Expected at least twelve pedestrian agents across the district; found " + pedestrianCount + ".");
