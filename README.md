@@ -46,6 +46,7 @@ Assets/GTAIndia/
     Vehicles/VehicleInteractable.cs
     World/BuildingDoor.cs
     World/MissionObjectiveTrigger.cs
+    World/ParcelPickup.cs
     World/TimeOfDayController.cs
     World/WeatherController.cs
     UI/GameHUD.cs
@@ -88,7 +89,7 @@ Docs/
 - Procedural Srinagar-inspired lakefront, promenade, road loop, market/courtyard blockout.
 - Waypoint pedestrian agents and kinematic traffic agents with a timed red-light stop.
 - NPC dialogue, interaction prompts, a shop counter, wallet and inventory.
-- A starter delivery mission with an objective trigger and cash reward.
+- A parcel pickup and delivery mission: accept the task, collect the parcel, deliver it to the courtyard and receive a cash reward.
 - One paired entry/exit interaction for a placeholder shop interior.
 - Checkpoint, player-health and local save/load prototypes.
 - Wanted-level data and a simple police pursuit prototype.
