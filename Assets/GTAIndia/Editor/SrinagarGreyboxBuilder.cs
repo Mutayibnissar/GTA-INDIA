@@ -190,6 +190,9 @@ public static class SrinagarGreyboxBuilder
         carBody.mass = 1250f;
         carBody.linearDamping = 0.05f;
         carBody.angularDamping = 0.8f;
+        carBody.maxAngularVelocity = 3.5f;
+        carBody.solverIterations = 12;
+        carBody.solverVelocityIterations = 8;
         var chassis = GameObject.CreatePrimitive(PrimitiveType.Cube);
         chassis.name = "Vehicle_Chassis";
         chassis.transform.SetParent(car.transform);
@@ -218,6 +221,20 @@ public static class SrinagarGreyboxBuilder
             spring.damper = 4500f;
             spring.targetPosition = 0.5f;
             wheel.suspensionSpring = spring;
+            WheelFrictionCurve forward = wheel.forwardFriction;
+            forward.extremumSlip = 0.4f;
+            forward.extremumValue = 1f;
+            forward.asymptoteSlip = 0.8f;
+            forward.asymptoteValue = 0.72f;
+            forward.stiffness = 1.2f;
+            wheel.forwardFriction = forward;
+            WheelFrictionCurve sideways = wheel.sidewaysFriction;
+            sideways.extremumSlip = 0.22f;
+            sideways.extremumValue = 1f;
+            sideways.asymptoteSlip = 0.5f;
+            sideways.asymptoteValue = 0.75f;
+            sideways.stiffness = 1.45f;
+            wheel.sidewaysFriction = sideways;
             return wheel;
         }
 
