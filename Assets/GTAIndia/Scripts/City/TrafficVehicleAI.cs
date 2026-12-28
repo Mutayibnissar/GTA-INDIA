@@ -19,6 +19,7 @@ namespace GTAIndia.City
         private int targetIndex;
         private TrafficSignal trafficSignal;
         private float currentSpeed;
+        private readonly RaycastHit[] trafficHits = new RaycastHit[8];
 
         public float CurrentSpeed => currentSpeed;
 
@@ -68,11 +69,16 @@ namespace GTAIndia.City
         private bool IsVehicleAhead(Vector3 direction)
         {
             Vector3 origin = body.position + Vector3.up * 0.65f;
-            if (!Physics.SphereCast(origin, vehicleAvoidanceRadius, direction, out RaycastHit hit,
-                vehicleLookAhead, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) return false;
-            if (hit.rigidbody == body) return false;
-            TrafficVehicleAI otherTraffic = hit.collider.GetComponentInParent<TrafficVehicleAI>();
-            return otherTraffic != null && otherTraffic != this;
+            int hitCount = Physics.SphereCastNonAlloc(origin, vehicleAvoidanceRadius, direction, trafficHits,
+                vehicleLookAhead, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < hitCount; i++)
+            {
+                RaycastHit hit = trafficHits[i];
+                if (hit.rigidbody == body || hit.collider == null) continue;
+                TrafficVehicleAI otherTraffic = hit.collider.GetComponentInParent<TrafficVehicleAI>();
+                if (otherTraffic != null && otherTraffic != this) return true;
+            }
+            return false;
         }
 
         public void SetTrafficSignal(TrafficSignal signal) { trafficSignal = signal; }
