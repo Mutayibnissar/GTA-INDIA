@@ -49,8 +49,8 @@ This checklist records code committed to `main`. **Implemented** means source co
 
 - Pedestrian behaviour now includes waypoint dwell time, simple obstacle steering, personal-space separation and a flee response when the player or player-driven vehicle approaches.
 - Player vehicle impacts reduce a condition value; engine output scales down as condition falls. Severe impacts can damage the player while driving. The HUD displays vehicle condition.
-- Police response now follows the player vehicle when occupied, steers around simple obstacles, flashes emergency lights during pursuit and clears wanted status when it reaches arrest range.
-- The market now has five interactive purchase counters and the district includes additional paired enter/exit doors for an Old City craft house and a southern garden cafe.
+- Police response now follows the player vehicle when occupied, steers around simple obstacles, flashes emergency lights during pursuit and clears wanted status when it reaches arrest range. A restricted-depot trigger can raise wanted level for an in-game pursuit test.
+- The market now has five interactive purchase counters and the district includes additional paired entry/exit doors for an Old City craft house and a southern garden cafe. A vehicle workshop provides a paid full repair service.
 - The generated district footprint has expanded to 360 × 300 metres, with Old City and southern roads, commercial/residential landmarks, added pedestrian loops, two traffic routes and a second timed signal. The schematic map bounds and landmarks have been updated.
 - The scene validator now checks minimum counts for pedestrian, traffic, shop, door and signal content, plus the vehicle damage component.
 - These are implemented source and generator changes. Unity compilation, scene generation, physics tuning and Play Mode acceptance tests are still required; this environment cannot run Unity Editor.
@@ -96,6 +96,9 @@ This checklist records code committed to `main`. **Implemented** means source co
 | 58 | Add market/commercial purchase counters and enterable interiors | Committed; interaction test pending |
 | 59 | Expand district roads, landmarks, pedestrian and traffic routes | Committed; scene-generation test pending |
 | 60 | Expand schematic map and strengthen scene validation | Committed; Editor validation pending |
+| 61 | Add restricted-area trigger to activate wanted/police response | Committed; Play Mode test pending |
+| 62 | Add paid vehicle repair workshop and condition restoration | Committed; interaction test pending |
+| 63 | Add workshop and restricted-depot map markers | Committed; map test pending |
 
 ## Required local verification
 
