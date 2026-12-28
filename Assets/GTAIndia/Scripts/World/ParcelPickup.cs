@@ -9,6 +9,7 @@ namespace GTAIndia.World
         [SerializeField] private string missionId = "market_delivery";
         [SerializeField] private string itemId = "MarketParcel";
         [SerializeField] private string displayName = "Sealed delivery parcel";
+        private bool collected;
 
         public override string Prompt => "Collect " + displayName;
 
@@ -17,6 +18,20 @@ namespace GTAIndia.World
             missionId = mission;
             itemId = item;
             displayName = label;
+        }
+
+        private void Update()
+        {
+            // The scene is regenerated/reloaded independently of PlayerPrefs.
+            // Reconcile the pickup with saved inventory to prevent duplicate parcels.
+            if (collected) return;
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            Inventory inventory = player != null ? player.GetComponent<Inventory>() : null;
+            if (inventory != null && inventory.Count(itemId) > 0)
+            {
+                collected = true;
+                gameObject.SetActive(false);
+            }
         }
 
         public override void Interact(GameObject actor)
@@ -29,8 +44,16 @@ namespace GTAIndia.World
                 DialogueUI.Instance?.Show("Delivery parcel", "Speak to the shopkeeper and accept the delivery first.");
                 return;
             }
+            if (inventory.Count(itemId) > 0)
+            {
+                collected = true;
+                gameObject.SetActive(false);
+                return;
+            }
 
             inventory.Add(itemId);
+            collected = true;
+            missions.SetActiveObjective(missionId, "Deliver the sealed parcel to the residential courtyard.");
             gameObject.SetActive(false);
             DialogueUI.Instance?.Show("Parcel collected", "The sealed parcel is in your inventory. Take it to the residential courtyard.");
         }
