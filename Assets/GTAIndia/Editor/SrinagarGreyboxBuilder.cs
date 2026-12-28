@@ -56,6 +56,10 @@ public static class SrinagarGreyboxBuilder
         Cube("SOUTH_RESIDENTIAL_ROAD", new Vector3(0f, 0.05f, -112f), new Vector3(360f, 0.35f, 9f), asphalt, world.transform);
         Cube("OLD_CITY_CONNECTOR_WEST", new Vector3(-95f, 0.05f, -90f), new Vector3(9f, 0.35f, 50f), asphalt, world.transform);
         Cube("OLD_CITY_CONNECTOR_CENTRE", new Vector3(35f, 0.05f, -90f), new Vector3(9f, 0.35f, 50f), asphalt, world.transform);
+        Cube("OLD_CITY_CONNECTOR_EAST", new Vector3(145f, 0.05f, -90f), new Vector3(9f, 0.35f, 50f), asphalt, world.transform);
+        Cube("EAST_DISTRICT_CONNECTOR", new Vector3(145f, 0.05f, -37.5f), new Vector3(9f, 0.35f, 55f), asphalt, world.transform);
+        Cube("SOUTH_GARDEN_CONNECTOR", new Vector3(80f, 0.05f, -130f), new Vector3(9f, 0.35f, 36f), asphalt, world.transform);
+        Cube("DEPOT_ACCESS_ROAD", new Vector3(-145f, 0.05f, -130f), new Vector3(9f, 0.35f, 36f), asphalt, world.transform);
 
         for (int x = -170; x <= 170; x += 20)
             Cube("Boulevard_Dashed_Marking", new Vector3(x, 0.245f, 27f), new Vector3(7f, 0.04f, 0.18f), marking, world.transform);
@@ -77,6 +81,7 @@ public static class SrinagarGreyboxBuilder
                 if (Mathf.Abs(x + 95f) < 16f || Mathf.Abs(x - 35f) < 16f) continue; // keep connector roads clear
                 if (x < -100f && z < -75f && z > -110f) continue; // reserve the Old City bazaar court
                 if (x > 130f && z > -105f && z < -75f) continue; // reserve the vehicle workshop yard
+                if (Mathf.Abs(x - 145f) < 16f && z > -65f && z < -10f) continue; // keep east connector clear
                 float width = 11f + (index % 3) * 2f;
                 float depth = 10f + (index % 2) * 3f;
                 float height = 7f + (index % 5) * 1.8f;
@@ -557,8 +562,8 @@ public static class SrinagarGreyboxBuilder
         CreateInteriorSpace("South_Garden_Cafe", new Vector3(132f, 1f, -104f),
             new Vector3(150f, 0f, -135f), buildingA, concrete, roof, world.transform);
 
-        Cube("VEHICLE_WORKSHOP_PAD", new Vector3(154f, 0.03f, -92f), new Vector3(18f, 0.2f, 14f), concrete, world.transform);
-        var workshop = Cube("Jhelum_Vehicle_Workshop", new Vector3(154f, 1.15f, -92f),
+        Cube("VEHICLE_WORKSHOP_PAD", new Vector3(160f, 0.03f, -92f), new Vector3(18f, 0.2f, 14f), concrete, world.transform);
+        var workshop = Cube("Jhelum_Vehicle_Workshop", new Vector3(160f, 1.15f, -92f),
             new Vector3(3.2f, 2.3f, 2.8f), roof, world.transform);
         workshop.AddComponent<VehicleRepairShop>().Configure("Jhelum Vehicle Workshop", 250, 7f);
 
