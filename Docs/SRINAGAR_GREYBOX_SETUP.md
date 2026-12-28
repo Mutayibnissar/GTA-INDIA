@@ -30,6 +30,7 @@ This editor-generated scene is a compact, fictionalized Srinagar-inspired test d
 | Toggle rain | F7 |
 | Toggle district map | M |
 | Expand / close map | N |
+| Pause / resume | P |
 
 ## Test the gameplay loop
 
@@ -44,7 +45,8 @@ This editor-generated scene is a compact, fictionalized Srinagar-inspired test d
 9. Press **F5** to save and **F9** to load player position/rotation, cash, inventory, mission progress, wanted level, checkpoint, time and weather. Save/load while on foot; exit the vehicle first.
 10. For a persistence check, accept the delivery, collect the parcel, save, then reload. The parcel pickup should remain hidden because the saved inventory already contains it. The delivery objective should remain active. Complete the delivery and verify the reward is paid once.
 11. Toggle rain with **F7**. The directional sun follows a simple time-of-day cycle.
-12. Check the HUD for cash, health, wanted level, time, weather and vehicle speed. Press **M** to hide/show the schematic district map and **N** to expand/collapse it.
+12. Press **P** to pause/resume. While paused, test save/load and checkpoint respawn; those actions are disabled while driving.
+13. Check the HUD for cash, health, wanted level, time, weather and vehicle speed. Press **M** to hide/show the schematic district map and **N** to expand/collapse it.
 
 ## Current limitations
 
