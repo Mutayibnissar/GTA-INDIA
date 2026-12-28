@@ -91,7 +91,7 @@ Docs/
 - NPC dialogue, interaction prompts, a shop counter, wallet and inventory.
 - A parcel pickup and delivery mission: accept the task, collect the parcel, deliver it to the courtyard and receive a cash reward.
 - One paired entry/exit interaction for a placeholder shop interior.
-- Checkpoint, player-health and local save/load prototypes.
+- Checkpoint, player-health and local save/load prototypes (position, rotation, cash, inventory, missions, wanted level, checkpoint, time and weather).
 - Wanted-level data and a simple police pursuit prototype.
 - Directional-light day/night cycle and toggleable particle rain.
 - Player HUD with cash, health, wanted level, time, weather, driving speed and inventory status.
