@@ -1,6 +1,6 @@
 # Srinagar Greybox — setup and gameplay
 
-This editor-generated scene is a 360 × 300 m fictionalized Srinagar-inspired test district: Dal Lake waterfront, promenade, Boulevard-style road, Old City bazaar, southern residential garden, riverfront commercial area, connector streets, placeholder buildings, market square and courtyard. It wires a player, test vehicle, waypoint pedestrians/traffic, NPC dialogue, one starter mission, a small shop, a simple enterable interior, checkpoints, health, a vehicle-aware wanted-level/police pursuit prototype, a day/night cycle and toggleable rain.
+This editor-generated scene is a 360 × 300 m fictionalized Srinagar-inspired test district: Dal Lake waterfront, promenade, Boulevard-style road, Old City bazaar, southern residential garden, riverfront commercial area, connector streets, placeholder buildings, market square and courtyard. It wires a player, test vehicle, waypoint pedestrians/traffic, NPC dialogue, one starter mission, a small shop, a simple enterable interior, checkpoints, health, a vehicle-aware wanted-level/police pursuit prototype with a restricted-area test trigger, a paid vehicle repair workshop, a day/night cycle and toggleable rain.
 
 ## Generate the scene
 
@@ -48,7 +48,8 @@ This editor-generated scene is a 360 × 300 m fictionalized Srinagar-inspired te
 12. Press **P** to pause/resume. While paused, test save/load and checkpoint respawn; those actions are disabled while driving.
 13. Check the HUD for cash, health, wanted level, time, weather, vehicle speed and vehicle condition. Press **M** to hide/show the schematic district map and **N** to expand/collapse it. Map labels: M Market, B Old City Bazaar, G Garden, R Riverfront, C Collect, D Delivery.
 14. To test vehicle damage, drive into a static obstacle at a controlled speed. Vehicle condition should fall and engine output should reduce; severe impacts while seated can also reduce player health.
-15. To test police pursuit, enter Play Mode, select the Player object and set Wanted System → Wanted Level to 1 or higher in the Inspector. The police vehicle should pursue the player or occupied vehicle, activate its beacons and clear the wanted level when it gets close enough.
+15. To test police pursuit naturally, enter the marked restricted depot at the south-west edge of the district (X on the map). It raises the wanted level and alerts police. The police vehicle should pursue the player or occupied vehicle, activate its beacons and clear the wanted level when it gets close enough. You can also set Wanted System → Wanted Level in the Player Inspector for repeat testing.
+16. To test repairs, drive the test vehicle to the Jhelum Vehicle Workshop (V on the map), exit, stand beside the vehicle and press **F** at the workshop. Confirm the ₹250 repair with **Y**. Vehicle condition should return to 100%.
 
 ## Current limitations
 
@@ -59,11 +60,11 @@ This editor-generated scene is a 360 × 300 m fictionalized Srinagar-inspired te
 - NPC dialogue and the shop use a basic keyboard-driven prototype UI. The mission objective is a simple trigger volume; there is no full mission scripting/editor yet.
 - The enterable shop, Old City Craft House and South Garden Cafe are small placeholder rooms, not fully furnished or streamed interiors.
 - Player position/rotation, cash, health, inventory, mission state, wanted level, checkpoint, time and weather are saved locally with PlayerPrefs JSON under save format v3. Earlier v2 prototype saves are not migrated. Save/load is blocked while seated in a vehicle. This is prototype persistence, not a production save-slot/cloud-save system.
-- Health and wanted-level systems expose gameplay methods but no complete combat/crime system currently calls them. The police response agent now follows the occupied vehicle, uses a basic obstacle-steering check and clears wanted status at close range. It is not full police AI or a complete crime/dispatch system.
+- Health and wanted-level systems expose gameplay methods but no complete combat/crime system currently calls them. The police response agent now follows the occupied vehicle, uses a basic obstacle-steering check and clears wanted status at close range. The restricted depot is a one-shot test trigger. This is not full police AI or a complete crime/dispatch system.
 - Rain is a basic particle effect. There are no wet-surface shaders, puddles, weather transitions or ambient audio assets yet.
 - The HUD and district map use Unity's immediate-mode `OnGUI` system as a functional placeholder; replace them with a production UI Toolkit or Canvas interface during polish.
 - The schematic map uses the greybox coordinate bounds and is not a real-world navigation map.
 - The time-of-day system is a simple directional-light/ambient-colour cycle and needs visual tuning in the target URP project.
-- Tune vehicle suspension, friction, steering, torque and impact-damage thresholds in Unity before treating the vehicle as production-ready. Vehicle damage is a condition/engine-output prototype, not visual deformation.
+- Tune vehicle suspension, friction, steering, torque and impact-damage thresholds in Unity before treating the vehicle as production-ready. Vehicle damage is a condition/engine-output prototype, not visual deformation. The workshop repairs the prototype vehicle only; it does not provide a full garage management system.
 - Unity Editor compilation and runtime testing have not been performed in this environment. The validator checks scene object counts and references, but it is not a substitute for Play Mode testing.
 - Use only original or appropriately licensed assets. If OpenStreetMap data is added, preserve required attribution and comply with ODbL terms.
