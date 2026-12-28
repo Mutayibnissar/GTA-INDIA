@@ -36,6 +36,15 @@ This checklist records code committed to `main`. **Implemented** means source co
 - The generated scene validator now requires the pause menu component.
 - These changes are committed; Unity Play Mode verification remains pending.
 
+## Driving and city-life behaviour milestone
+
+- Reworked player vehicle handling with forward/reverse speed limits, braking-before-direction-change, speed-sensitive steering, traction scaling, downforce and anti-roll force.
+- Added greybox wheel friction profiles and improved Rigidbody solver settings in the scene generator.
+- Pedestrians now attempt simple steering around obstacles and maintain separation from nearby pedestrian agents.
+- Traffic agents now approach red/yellow signals with a decelerating stop and use a forward sphere cast to avoid driving into another traffic agent.
+- The traffic signal now changes its visible material colour and displays its state/countdown above the pole when visible to the camera.
+- These are lightweight prototype behaviours; they still need in-Unity tuning and do not replace NavMesh, full traffic rules or collision-aware simulation.
+
 ## Pause-menu milestone
 
 - Added a keyboard pause overlay on P with resume, save, load and checkpoint respawn buttons.
@@ -61,6 +70,12 @@ This checklist records code committed to `main`. **Implemented** means source co
 | 42 | Add save/load and checkpoint actions to pause menu | Committed; Play Mode test pending |
 | 43 | Persist current player health in local save data | Committed; Play Mode test pending |
 | 44 | Validate pause-menu presence in generated scenes | Committed; Editor validation pending |
+| 45 | Add speed-sensitive steering, reverse and braking to player vehicle | Committed; vehicle tuning pending |
+| 46 | Add traction scaling, downforce and anti-roll stability | Committed; vehicle tuning pending |
+| 47 | Add pedestrian obstacle and personal-space avoidance | Committed; Play Mode test pending |
+| 48 | Add traffic signal compliance and vehicle spacing | Committed; Play Mode test pending |
+| 49 | Display traffic signal state and countdown | Committed; Play Mode test pending |
+| 50 | Tune generated wheel friction and vehicle Rigidbody solver settings | Committed; vehicle tuning pending |
 
 ## Required local verification
 
