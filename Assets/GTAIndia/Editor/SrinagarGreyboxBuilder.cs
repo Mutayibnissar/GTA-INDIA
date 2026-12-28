@@ -405,6 +405,87 @@ public static class SrinagarGreyboxBuilder
             trafficAI.Configure(trafficRoute, start, 6.5f + i * 1.2f);
         }
 
+        // Old City bazaar pedestrian route adds life beyond the waterfront and market square.
+        Transform[] oldCityPedestrianRoute = new Transform[4];
+        Vector3[] oldCityPedestrianPoints =
+        {
+            new Vector3(-132f, 1.03f, -78f), new Vector3(-78f, 1.03f, -78f),
+            new Vector3(-78f, 1.03f, -61f), new Vector3(-132f, 1.03f, -61f)
+        };
+        for (int i = 0; i < oldCityPedestrianPoints.Length; i++)
+        {
+            var point = new GameObject("OldCityPedestrian_Waypoint_" + i);
+            point.transform.SetParent(world.transform);
+            point.transform.position = oldCityPedestrianPoints[i];
+            oldCityPedestrianRoute[i] = point.transform;
+        }
+        for (int i = 0; i < 4; i++)
+        {
+            var npc = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            npc.name = "OldCity_Pedestrian_" + (i + 1);
+            npc.transform.SetParent(world.transform);
+            npc.transform.position = oldCityPedestrianPoints[i];
+            npc.transform.localScale = new Vector3(0.48f, 0.9f, 0.48f);
+            npc.GetComponent<Renderer>().sharedMaterial = (i % 2 == 0) ? buildingA : buildingB;
+            npc.AddComponent<PedestrianWalker>().Configure(oldCityPedestrianRoute, i);
+        }
+
+        Transform[] gardenPedestrianRoute = new Transform[4];
+        Vector3[] gardenPedestrianPoints =
+        {
+            new Vector3(88f, 1.03f, -135f), new Vector3(132f, 1.03f, -135f),
+            new Vector3(132f, 1.03f, -110f), new Vector3(88f, 1.03f, -110f)
+        };
+        for (int i = 0; i < gardenPedestrianPoints.Length; i++)
+        {
+            var point = new GameObject("GardenPedestrian_Waypoint_" + i);
+            point.transform.SetParent(world.transform);
+            point.transform.position = gardenPedestrianPoints[i];
+            gardenPedestrianRoute[i] = point.transform;
+        }
+        for (int i = 0; i < 3; i++)
+        {
+            var npc = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            npc.name = "Garden_Pedestrian_" + (i + 1);
+            npc.transform.SetParent(world.transform);
+            npc.transform.position = gardenPedestrianPoints[i];
+            npc.transform.localScale = new Vector3(0.48f, 0.9f, 0.48f);
+            npc.GetComponent<Renderer>().sharedMaterial = (i % 2 == 0) ? buildingB : buildingA;
+            npc.AddComponent<PedestrianWalker>().Configure(gardenPedestrianRoute, i);
+        }
+
+        // Old City traffic lane uses its own signal and route.
+        Transform[] oldCityTrafficRoute = new Transform[4];
+        Vector3[] oldCityTrafficPoints =
+        {
+            new Vector3(-160f, 0.35f, -73f), new Vector3(160f, 0.35f, -73f),
+            new Vector3(160f, 0.35f, -67f), new Vector3(-160f, 0.35f, -67f)
+        };
+        for (int i = 0; i < oldCityTrafficPoints.Length; i++)
+        {
+            var point = new GameObject("OldCityTraffic_Waypoint_" + i);
+            point.transform.SetParent(world.transform);
+            point.transform.position = oldCityTrafficPoints[i];
+            oldCityTrafficRoute[i] = point.transform;
+        }
+        for (int i = 0; i < 2; i++)
+        {
+            int start = i * 2;
+            var trafficCar = new GameObject("OldCity_Traffic_Car_" + (i + 1));
+            trafficCar.transform.SetParent(world.transform);
+            trafficCar.transform.position = oldCityTrafficPoints[start];
+            var trafficBody = trafficCar.AddComponent<Rigidbody>();
+            trafficBody.mass = 1000f;
+            trafficBody.isKinematic = true;
+            var trafficChassis = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            trafficChassis.name = "OldCity_Traffic_Body";
+            trafficChassis.transform.SetParent(trafficCar.transform);
+            trafficChassis.transform.localPosition = new Vector3(0f, 0.15f, 0f);
+            trafficChassis.transform.localScale = new Vector3(1.8f, 0.55f, 3.5f);
+            trafficChassis.GetComponent<Renderer>().sharedMaterial = i == 0 ? buildingB : buildingA;
+            trafficCar.AddComponent<TrafficVehicleAI>().Configure(oldCityTrafficRoute, start, 5.2f + i * 0.8f);
+        }
+
         // Dialogue, mission-giver and market shop anchors.
         var missionNpc = GameObject.CreatePrimitive(PrimitiveType.Capsule);
         missionNpc.name = "Market_Mission_Giver";
@@ -491,6 +572,16 @@ public static class SrinagarGreyboxBuilder
         var signal = signalObject.AddComponent<TrafficSignal>();
         foreach (TrafficVehicleAI trafficAgent in Object.FindObjectsByType<TrafficVehicleAI>(FindObjectsSortMode.None))
             trafficAgent.SetTrafficSignal(signal);
+
+        var oldCitySignalObject = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        oldCitySignalObject.name = "OldCity_Traffic_Signal";
+        oldCitySignalObject.transform.SetParent(world.transform);
+        oldCitySignalObject.transform.position = new Vector3(-95f, 3f, -70f);
+        oldCitySignalObject.transform.localScale = new Vector3(0.35f, 5f, 0.35f);
+        oldCitySignalObject.GetComponent<Renderer>().sharedMaterial = marking;
+        var oldCitySignal = oldCitySignalObject.AddComponent<TrafficSignal>();
+        foreach (TrafficVehicleAI trafficAgent in Object.FindObjectsByType<TrafficVehicleAI>(FindObjectsSortMode.None))
+            if (trafficAgent.name.StartsWith("OldCity_")) trafficAgent.SetTrafficSignal(oldCitySignal);
 
         var policeCar = new GameObject("Police_Response_Prototype");
         policeCar.transform.SetParent(world.transform);
