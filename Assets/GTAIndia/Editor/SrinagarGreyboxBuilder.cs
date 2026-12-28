@@ -100,7 +100,7 @@ public static class SrinagarGreyboxBuilder
 
         // Playable third-person character.
         var player = new GameObject("Player");
-        player.transform.position = new Vector3(-4f, 1.0f, 12f);
+        player.transform.position = new Vector3(-4f, -0.2f, 12f);
         var characterController = player.AddComponent<CharacterController>();
         characterController.height = 1.8f;
         characterController.radius = 0.35f;
@@ -265,10 +265,10 @@ public static class SrinagarGreyboxBuilder
         Transform[] trafficRoute = new Transform[4];
         Vector3[] trafficPoints =
         {
-            new Vector3(-115f, 0.7f, 23.5f),
-            new Vector3(115f, 0.7f, 23.5f),
-            new Vector3(115f, 0.7f, 30.5f),
-            new Vector3(-115f, 0.7f, 30.5f)
+            new Vector3(-115f, 0.35f, 23.5f),
+            new Vector3(115f, 0.35f, 23.5f),
+            new Vector3(115f, 0.35f, 30.5f),
+            new Vector3(-115f, 0.35f, 30.5f)
         };
         for (int i = 0; i < trafficPoints.Length; i++)
         {
