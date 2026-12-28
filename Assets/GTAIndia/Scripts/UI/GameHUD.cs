@@ -107,6 +107,8 @@ namespace GTAIndia.UI
             DrawMarker(map, new Vector3(-125f, 0f, -94f), "B", new Color(1f, 0.65f, 0.2f));
             DrawMarker(map, new Vector3(110f, 0f, -137f), "G", new Color(0.35f, 1f, 0.55f));
             DrawMarker(map, new Vector3(145f, 0f, -34f), "R", Color.cyan);
+            DrawMarker(map, new Vector3(154f, 0f, -92f), "V", new Color(0.7f, 0.85f, 1f));
+            DrawMarker(map, new Vector3(-160f, 0f, -130f), "X", Color.red);
             bool deliveryActive = missions != null && missions.ActiveMission != null && missions.ActiveMission.id == "market_delivery";
             bool hasParcel = inventory != null && inventory.Count("MarketParcel") > 0;
             if (deliveryActive && !hasParcel)
@@ -116,7 +118,7 @@ namespace GTAIndia.UI
             DrawMarker(map, transform.position, "P", Color.white);
             GUI.color = Color.white;
             if (expandedMap)
-                GUI.Label(new Rect(panel.x + 14f, panel.yMax - 22f, panel.width - 20f, 18f), "P You   M Market   B Bazaar   G Garden   R Riverfront   C Collect   D Delivery   |   N close");
+                GUI.Label(new Rect(panel.x + 14f, panel.yMax - 22f, panel.width - 20f, 18f), "P You   M Market   B Bazaar   G Garden   R Riverfront   V Workshop   X Restricted   C Collect   D Delivery   |   N close");
             else
                 GUI.Label(new Rect(panel.x + 12f, panel.yMax - 20f, panel.width - 16f, 18f), "N expand");
             GUI.color = Color.white;
