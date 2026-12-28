@@ -12,6 +12,7 @@ namespace GTAIndia.Gameplay
         public float x, y, z;
         public float rotX, rotY, rotZ, rotW;
         public int cash;
+        public float health;
         public int wantedLevel;
         public float timeOfDay;
         public bool raining;
@@ -39,6 +40,7 @@ namespace GTAIndia.Gameplay
             Inventory inventory = GetComponent<Inventory>();
             MissionManager missions = GetComponent<MissionManager>();
             WantedSystem wanted = GetComponent<WantedSystem>();
+            PlayerHealth playerHealth = GetComponent<PlayerHealth>();
             CheckpointSystem checkpoints = GetComponent<CheckpointSystem>();
             TimeOfDayController clock = FindFirstObjectByType<TimeOfDayController>();
             WeatherController weather = FindFirstObjectByType<WeatherController>();
@@ -49,6 +51,7 @@ namespace GTAIndia.Gameplay
                 x = player.position.x, y = player.position.y, z = player.position.z,
                 rotX = rotation.x, rotY = rotation.y, rotZ = rotation.z, rotW = rotation.w,
                 cash = wallet != null ? wallet.Cash : 0,
+                health = playerHealth != null ? playerHealth.Health : 100f,
                 wantedLevel = wanted != null ? wanted.WantedLevel : 0,
                 timeOfDay = clock != null ? clock.NormalizedTime : 0.32f,
                 raining = weather != null && weather.IsRaining,
@@ -91,6 +94,8 @@ namespace GTAIndia.Gameplay
             if (inventory != null) inventory.ReplaceContents(data.inventory);
             MissionManager missions = GetComponent<MissionManager>();
             if (missions != null) missions.ImportStates(data.missions);
+            PlayerHealth playerHealth = GetComponent<PlayerHealth>();
+            if (playerHealth != null) playerHealth.SetHealth(data.health);
             WantedSystem wanted = GetComponent<WantedSystem>();
             if (wanted != null) wanted.SetWantedLevel(data.wantedLevel);
 
