@@ -381,9 +381,10 @@ public static class SrinagarGreyboxBuilder
         interiorExit.transform.position = new Vector3(-75f, 1f, -39f);
         interiorExit.transform.localScale = new Vector3(1.5f, 2f, 0.5f);
         interiorExit.GetComponent<Renderer>().sharedMaterial = roof;
-        interiorExit.AddComponent<BuildingDoor>().Configure(new GameObject("Shop_Exterior_Return_Anchor").transform, "Exit to market");
-        var exteriorReturn = world.transform.Find("Shop_Exterior_Return_Anchor");
-        exteriorReturn.position = new Vector3(-55f, 0.9f, -11f);
+        var exteriorReturn = new GameObject("Shop_Exterior_Return_Anchor");
+        exteriorReturn.transform.SetParent(world.transform);
+        exteriorReturn.transform.position = new Vector3(-55f, 0.9f, -11f);
+        interiorExit.AddComponent<BuildingDoor>().Configure(exteriorReturn.transform, "Exit to market");
 
         // Mission destination trigger at the residential courtyard.
         var objective = new GameObject("Market_Delivery_Destination");
