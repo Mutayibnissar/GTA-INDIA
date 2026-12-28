@@ -154,7 +154,12 @@ namespace GTAIndia.Vehicles
             if (rearRight != null) rearRight.brakeTorque = rearBrake;
         }
 
-        public void SetDamageMultiplier(float multiplier)\n        {\n            damageMultiplier = Mathf.Clamp(multiplier, 0.2f, 1f);\n        }\n\n        public void SetPlayerInControl(bool inControl)
+        public void SetDamageMultiplier(float multiplier)
+        {
+            damageMultiplier = Mathf.Clamp(multiplier, 0.2f, 1f);
+        }
+
+        public void SetPlayerInControl(bool inControl)
         {
             playerInControl = inControl;
             if (!inControl)
