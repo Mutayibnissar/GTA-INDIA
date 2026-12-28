@@ -81,6 +81,7 @@ Docs/
 | Toggle rain | F7 |
 | Toggle district map | M |
 | Expand / close map | N |
+| Pause / resume | P |
 
 ## Implemented prototype systems
 
@@ -100,6 +101,7 @@ Docs/
 - Player HUD with cash, health, wanted level, time, weather, driving speed and inventory status.
 - Schematic Srinagar district map with player, market and delivery markers.
 - Editor scene validator for required scene objects and key references.
+- Pause overlay with resume, save, load and checkpoint respawn actions.
 
 ## Important limitations
 
