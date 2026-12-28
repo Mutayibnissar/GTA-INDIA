@@ -179,6 +179,9 @@ public static class SrinagarGreyboxBuilder
         missionManager.RegisterMission("market_delivery", "A Small Favour",
             "A shopkeeper near the market needs a parcel taken to the courtyard.",
             "Collect the sealed parcel from the market.", 350);
+        missionManager.RegisterMission("lost_phone_return", "A Phone Returned",
+            "A craft merchant in the Old City found a visitor phone. Return it to the owner at the South Garden Cafe.",
+            "Collect the lost phone from the Old City merchant.", 500);
 
         var dialogueObject = new GameObject("DialogueUI");
         dialogueObject.AddComponent<DialogueUI>();
@@ -514,6 +517,36 @@ public static class SrinagarGreyboxBuilder
         parcelCrate.transform.localScale = new Vector3(0.8f, 0.8f, 0.8f);
         parcelCrate.GetComponent<Renderer>().sharedMaterial = roof;
         parcelCrate.AddComponent<ParcelPickup>().Configure("market_delivery", "MarketParcel", "sealed parcel");
+
+
+        var phoneMissionNpc = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        phoneMissionNpc.name = "OldCity_Phone_Mission_Giver";
+        phoneMissionNpc.transform.SetParent(world.transform);
+        phoneMissionNpc.transform.position = new Vector3(-112f, 1.05f, -82f);
+        phoneMissionNpc.transform.localScale = new Vector3(0.55f, 0.95f, 0.55f);
+        phoneMissionNpc.GetComponent<Renderer>().sharedMaterial = marking;
+        phoneMissionNpc.AddComponent<NPCDialogue>().Configure("Amin the Craft Merchant",
+            "A visitor left their phone at my shop. I have kept it safe. Please return it to the owner at the South Garden Cafe.",
+            "lost_phone_return");
+
+        var lostPhone = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        lostPhone.name = "OldCity_Lost_Phone";
+        lostPhone.transform.SetParent(world.transform);
+        lostPhone.transform.position = new Vector3(-136f, 0.45f, -94f);
+        lostPhone.transform.localScale = new Vector3(0.32f, 0.12f, 0.55f);
+        lostPhone.GetComponent<Renderer>().sharedMaterial = marking;
+        lostPhone.AddComponent<ParcelPickup>().Configure("lost_phone_return", "LostPhone",
+            "lost phone", "Return the phone to its owner at the South Garden Cafe.", "Lost phone");
+
+        var phoneReturn = new GameObject("South_Garden_Phone_Return_Trigger");
+        phoneReturn.transform.SetParent(world.transform);
+        phoneReturn.transform.position = new Vector3(132f, 1f, -104f);
+        var phoneReturnCollider = phoneReturn.AddComponent<BoxCollider>();
+        phoneReturnCollider.size = new Vector3(5f, 2.5f, 5f);
+        phoneReturnCollider.isTrigger = true;
+        phoneReturn.AddComponent<MissionObjectiveTrigger>().Configure("lost_phone_return",
+            "The phone has been returned to its owner at the South Garden Cafe. Thank you!", "LostPhone", true,
+            "You need to collect the lost phone from the Old City merchant first.");
 
         var shop = GameObject.CreatePrimitive(PrimitiveType.Cube);
         shop.name = "Market_Tea_Stall";
