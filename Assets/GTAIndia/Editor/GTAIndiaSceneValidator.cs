@@ -22,13 +22,20 @@ public static class GTAIndiaSceneValidator
         int wheelCount = Object.FindObjectsByType<WheelCollider>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int pedestrianCount = Object.FindObjectsByType<PedestrianWalker>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int trafficCount = Object.FindObjectsByType<TrafficVehicleAI>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
+        int shopCount = Object.FindObjectsByType<ShopCounter>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
+        int doorCount = Object.FindObjectsByType<BuildingDoor>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
+        int signalCount = Object.FindObjectsByType<TrafficSignal>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
 
         if (cameraCount != 1) issues.Add("Expected exactly one Camera; found " + cameraCount + ".");
         if (Object.FindFirstObjectByType<PlayerMotor>() == null) issues.Add("No PlayerMotor found.");
         if (Object.FindFirstObjectByType<GameSession>() == null) issues.Add("No GameSession found.");
         if (wheelCount < 4) issues.Add("Expected at least four WheelColliders; found " + wheelCount + ".");
         if (pedestrianCount == 0) issues.Add("No PedestrianWalker agents found.");
-        if (trafficCount == 0) issues.Add("No TrafficVehicleAI agents found.");
+        if (trafficCount < 4) issues.Add("Expected at least four traffic agents across the district; found " + trafficCount + ".");
+        if (shopCount < 4) issues.Add("Expected at least four interactive shops; found " + shopCount + ".");
+        if (doorCount < 6) issues.Add("Expected at least six enter/exit doors; found " + doorCount + ".");
+        if (signalCount < 2) issues.Add("Expected two traffic signals; found " + signalCount + ".");
+        if (pedestrianCount < 12) issues.Add("Expected at least twelve pedestrian agents across the district; found " + pedestrianCount + ".");
         if (Object.FindFirstObjectByType<PlayerInteractor>() == null) issues.Add("No PlayerInteractor found.");
         if (Object.FindFirstObjectByType<DialogueUI>() == null) issues.Add("No DialogueUI found.");
         if (Object.FindFirstObjectByType<MissionManager>() == null) issues.Add("No MissionManager found.");
@@ -70,7 +77,7 @@ public static class GTAIndiaSceneValidator
         {
             Debug.Log("[GTA-INDIA] Scene validation passed. Cameras: " + cameraCount +
                       ", WheelColliders: " + wheelCount + ", pedestrians: " + pedestrianCount +
-                      ", traffic agents: " + trafficCount + ".");
+                      ", traffic agents: " + trafficCount + ", shops: " + shopCount + ", doors: " + doorCount + ".");
         }
         else
         {
