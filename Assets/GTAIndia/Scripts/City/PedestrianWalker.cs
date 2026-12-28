@@ -107,7 +107,6 @@ namespace GTAIndia.City
             delta.y = 0f;
             if (delta.sqrMagnitude > radius * radius) return false;
             threatPosition = threat.position;
-            threatRadius = radius;
             return true;
         }
 
