@@ -22,6 +22,7 @@ namespace GTAIndia.City
         private float arrestTimer;
         private float lightTimer;
         private int lightPhase;
+        private readonly RaycastHit[] obstacleHits = new RaycastHit[8];
 
         public void Configure(Transform target)
         {
@@ -64,17 +65,19 @@ namespace GTAIndia.City
             if (toTarget.sqrMagnitude < 0.01f) return;
 
             Vector3 desired = toTarget.normalized;
-            Vector3 origin = transform.position + Vector3.up * 0.8f;
-            if (Physics.SphereCast(origin, 0.55f, desired, out RaycastHit hit,
-                obstacleCheckDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            Vector3 origin = transform.position + desired * 2f + Vector3.up * 0.8f;
+            int hitCount = Physics.SphereCastNonAlloc(origin, 0.55f, desired, obstacleHits,
+                obstacleCheckDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < hitCount; i++)
             {
-                if (hit.collider.transform != transform && !hit.collider.transform.IsChildOf(transform) &&
-                    hit.collider.GetComponentInParent<PlayerHealth>() == null)
-                {
-                    Vector3 side = Vector3.Cross(Vector3.up, hit.normal).normalized;
-                    if (Vector3.Dot(side, desired) < 0f) side = -side;
-                    desired = (desired * 0.35f + side * 0.65f).normalized;
-                }
+                RaycastHit hit = obstacleHits[i];
+                if (hit.collider == null || hit.collider.transform == transform ||
+                    hit.collider.transform.IsChildOf(transform) ||
+                    hit.collider.GetComponentInParent<PlayerHealth>() != null) continue;
+                Vector3 side = Vector3.Cross(Vector3.up, hit.normal).normalized;
+                if (Vector3.Dot(side, desired) < 0f) side = -side;
+                desired = (desired * 0.35f + side * 0.65f).normalized;
+                break;
             }
 
             Quaternion look = Quaternion.LookRotation(desired, Vector3.up);
