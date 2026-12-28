@@ -1,6 +1,6 @@
 # Srinagar Greybox — setup and gameplay
 
-This editor-generated scene is a 360 × 300 m fictionalized Srinagar-inspired test district: Dal Lake waterfront, promenade, Boulevard-style road, Old City bazaar, southern residential garden, riverfront commercial area, connector streets, placeholder buildings, market square and courtyard. It wires a player, test vehicle, waypoint pedestrians/traffic, NPC dialogue, one starter mission, a small shop, a simple enterable interior, checkpoints, health, a vehicle-aware wanted-level/police pursuit prototype with a restricted-area test trigger, a paid vehicle repair workshop, a day/night cycle and toggleable rain.
+This editor-generated scene is a 360 × 300 m fictionalized Srinagar-inspired test district: Dal Lake waterfront, promenade, Boulevard-style road, Old City bazaar, southern residential garden, riverfront commercial area, connector streets, placeholder buildings, market square and courtyard. It wires a player, test vehicle, waypoint pedestrians/traffic, NPC dialogue, one starter mission, five interactive purchase counters, three enterable placeholder interiors, checkpoints, health, a vehicle-aware wanted-level/police pursuit prototype with a restricted-area test trigger, a paid vehicle repair workshop, a day/night cycle and toggleable rain.
 
 ## Generate the scene
 
