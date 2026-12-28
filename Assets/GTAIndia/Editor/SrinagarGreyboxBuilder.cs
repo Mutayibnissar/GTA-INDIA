@@ -553,7 +553,7 @@ public static class SrinagarGreyboxBuilder
         interiorExit.AddComponent<BuildingDoor>().Configure(exteriorReturn.transform, "Exit to market");
 
         CreateInteriorSpace("OldCity_CraftHouse", new Vector3(-118f, 1f, -79f),
-            new Vector3(-148f, 0f, -128f), buildingB, concrete, roof, world.transform);
+            new Vector3(-112f, 0f, -135f), buildingB, concrete, roof, world.transform);
         CreateInteriorSpace("South_Garden_Cafe", new Vector3(132f, 1f, -104f),
             new Vector3(150f, 0f, -135f), buildingA, concrete, roof, world.transform);
 
