@@ -10,6 +10,7 @@ using GTAIndia.World;
 using GTAIndia.Core;
 using GTAIndia.Player;
 using GTAIndia.Vehicles;
+using GTAIndia.UI;
 
 public static class GTAIndiaSceneValidator
 {
@@ -45,6 +46,7 @@ public static class GTAIndiaSceneValidator
         if (Object.FindFirstObjectByType<CheckpointTrigger>() == null) issues.Add("No CheckpointTrigger found.");
         if (Object.FindFirstObjectByType<TimeOfDayController>() == null) issues.Add("No TimeOfDayController found.");
         if (Object.FindFirstObjectByType<WeatherController>() == null) issues.Add("No WeatherController found.");
+        if (Object.FindFirstObjectByType<GameHUD>() == null) issues.Add("No GameHUD found.");
 
         var session = Object.FindFirstObjectByType<GameSession>();
         if (session != null)
