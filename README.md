@@ -50,7 +50,7 @@ Assets/GTAIndia/
     World/WeatherController.cs
 Docs/
   DEVELOPMENT_PLAN.md
-  SRINAGAR_GREYBOX_SETUP.md
+  SRINAGAR_GREYBOX_SETUP.md\n  IMPLEMENTATION_STATUS.md
 ```
 
 ## Getting started
@@ -60,7 +60,7 @@ Docs/
 3. In **Edit → Project Settings → Player → Other Settings**, set **Active Input Handling** to **Both** or **Input Manager (Old)**. The prototype uses Unity's legacy `Input` API.
 4. Wait for Unity to compile. Choose **Tools → GTA India → Generate Srinagar Greybox**.
 5. Open `Assets/GTAIndia/Scenes/Srinagar_Greybox.unity`, run **Tools → GTA India → Validate Current Scene**, then press Play.
-6. Follow `Docs/SRINAGAR_GREYBOX_SETUP.md` for controls and the guided gameplay loop.
+6. Follow `Docs/SRINAGAR_GREYBOX_SETUP.md` for controls and the guided gameplay loop.\n7. Track implementation and pending Unity QA in `Docs/IMPLEMENTATION_STATUS.md`.
 
 ## Prototype controls
 
