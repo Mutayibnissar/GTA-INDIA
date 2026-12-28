@@ -158,7 +158,7 @@ public static class SrinagarGreyboxBuilder
         player.AddComponent<GameHUD>();
         missionManager.RegisterMission("market_delivery", "A Small Favour",
             "A shopkeeper near the market needs a parcel taken to the courtyard.",
-            "Reach the residential courtyard marker.", 350);
+            "Collect the sealed parcel from the market.", 350);
 
         var dialogueObject = new GameObject("DialogueUI");
         dialogueObject.AddComponent<DialogueUI>();
