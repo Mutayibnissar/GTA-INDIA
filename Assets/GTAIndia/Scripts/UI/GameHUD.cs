@@ -81,7 +81,6 @@ namespace GTAIndia.UI
             Rect map = new Rect(panel.x + 10f, panel.y + 24f, panel.width - 20f, panel.height - 36f);
             GUI.Box(map, "");
 
-            // Schematic water, promenade and road bands (not a navigationally accurate map).
             GUI.color = new Color(0.25f, 0.55f, 0.65f, 0.8f);
             GUI.Box(ToMapRect(map, -130f, 44f, 260f, 66f), "");
             GUI.color = new Color(0.72f, 0.68f, 0.56f, 0.9f);
