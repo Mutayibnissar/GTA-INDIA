@@ -55,6 +55,15 @@ This checklist records code committed to `main`. **Implemented** means source co
 - The scene validator now checks minimum counts for pedestrian, traffic, shop, door and signal content, plus vehicle damage, repair workshop and wanted-trigger components.
 - These are implemented source and generator changes. Unity compilation, scene generation, physics tuning and Play Mode acceptance tests are still required; this environment cannot run Unity Editor.
 
+## Two-mission district milestone
+
+- Added a second side mission, **A Phone Returned**, offered by Amin the Old City craft merchant.
+- The player collects a lost phone in the Old City and returns it to its owner at the South Garden Cafe for ₹500.
+- Generalised the existing pickup and destination trigger so multiple mission IDs, item IDs, objective text and missing-item prompts can share the same interaction components.
+- Added contextual pickup and destination markers to the district map while the phone mission is active.
+- The scene validator now requires two mission givers, two pickup objects and two destination triggers.
+- Mission acceptance, inventory and completion use the existing save-backed mission/inventory systems. Unity compilation and Play Mode testing remain pending.
+
 ## Pause-menu milestone
 
 - Added a keyboard pause overlay on P with resume, save, load and checkpoint respawn buttons.
@@ -100,6 +109,9 @@ This checklist records code committed to `main`. **Implemented** means source co
 | 62 | Add paid vehicle repair workshop and condition restoration | Committed; interaction test pending |
 | 63 | Add workshop and restricted-depot map markers | Committed; map test pending |
 | 64 | Validate the five shops, repair service and wanted trigger | Committed; Editor validation pending |
+| 65 | Add second side mission with independent pickup and destination | Committed; Play Mode test pending |
+| 66 | Generalise mission pickup/objective interactions for reusable missions | Committed; Play Mode test pending |
+| 67 | Add active side-mission map markers and validate mission content | Committed; Editor validation pending |
 
 ## Required local verification
 
