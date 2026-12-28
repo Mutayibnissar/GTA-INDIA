@@ -50,6 +50,7 @@ public static class GTAIndiaSceneValidator
         if (Object.FindFirstObjectByType<GameHUD>() == null) issues.Add("No GameHUD found.");
         if (Object.FindFirstObjectByType<PauseMenu>() == null) issues.Add("No PauseMenu found.");
         if (Object.FindFirstObjectByType<VehicleController>() == null) issues.Add("No VehicleController found.");
+        if (Object.FindFirstObjectByType<GTAIndia.Vehicles.VehicleDamage>() == null) issues.Add("No VehicleDamage found.");
 
         var session = Object.FindFirstObjectByType<GameSession>();
         if (session != null)
