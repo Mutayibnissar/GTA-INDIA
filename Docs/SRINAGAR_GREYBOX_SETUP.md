@@ -1,32 +1,56 @@
-# Srinagar Greybox — setup
+# Srinagar Greybox — setup and gameplay
 
-This milestone generates a compact, fictionalized Srinagar-inspired gameplay test area: a Dal Lake water plane, waterfront promenade, Boulevard-style road, connector streets, inland building blocks, a market pad, and a residential courtyard. It also adds a basic player, third-person camera, test vehicle, waypoint pedestrians, and simple waypoint traffic.
+This editor-generated scene is a compact, fictionalized Srinagar-inspired test district: Dal Lake waterfront, promenade, Boulevard-style road, connector streets, placeholder buildings, a market square and courtyard. It wires a player, test vehicle, waypoint pedestrians/traffic, NPC dialogue, one starter mission, a small shop, a simple enterable interior, checkpoints, health, a wanted-level/police prototype, a day/night cycle and toggleable rain.
 
 ## Generate the scene
 
-1. Open the repository as part of a Unity 6 3D URP project.
-2. Copy the repository's `Assets/GTAIndia` folder into the Unity project's `Assets` folder (or pull the latest repository changes if it is already linked).
-3. Wait for Unity to compile scripts.
-4. In Unity, choose **Tools → GTA India → Generate Srinagar Greybox**.
-5. Open `Assets/GTAIndia/Scenes/Srinagar_Greybox.unity`.
-6. Choose **Tools → GTA India → Validate Current Scene** to run the editor-side reference/count checks.\n7. Press Play to test walking, camera look, vehicle entry/exit, and the simple city agents.
+1. Create/open a Unity 6 project using the **3D (URP)** template.
+2. Copy the repository's `Assets/GTAIndia` folder into the Unity project's `Assets` directory (or pull the latest repository changes if already linked).
+3. In **Edit → Project Settings → Player → Other Settings**, set **Active Input Handling** to **Both** or **Input Manager (Old)**. The starter scripts use Unity's legacy `Input` API.
+4. Wait for Unity to compile.
+5. Choose **Tools → GTA India → Generate Srinagar Greybox**.
+6. Open `Assets/GTAIndia/Scenes/Srinagar_Greybox.unity`.
+7. Choose **Tools → GTA India → Validate Current Scene** and review the Console.
+8. Press Play.
 
-## Prototype controls
+## Controls
 
-- **WASD:** walk / steer and throttle
-- **Left Shift:** sprint
-- **Space:** jump on foot / handbrake in vehicle
-- **E:** enter or exit the test vehicle when close
-- **Mouse:** camera look
-- **Escape:** unlock or relock the cursor
+| Action | Control |
+|---|---|
+| Move / steer / throttle | WASD |
+| Sprint | Left Shift |
+| Jump on foot / handbrake in vehicle | Space |
+| Enter / exit vehicle | E |
+| Interact with NPCs, shop and doors | F |
+| Accept a displayed mission/shop choice | Y |
+| Look | Mouse |
+| Lock / unlock cursor | Escape |
+| Save | F5 |
+| Load | F9 |
+| Toggle rain | F7 |
+
+## Test the gameplay loop
+
+1. Walk to **Yusuf the Shopkeeper** in the market and press **F**.
+2. Read the mission offer and press **Y** to accept **A Small Favour**.
+3. Reach the marked residential courtyard to complete the delivery objective and receive ₹350.
+4. Walk to the **Chai & Kahwa Stall**, press **F**, then **Y** to buy Kashmiri kahwa for ₹40. The purchase is recorded in the inventory.
+5. Press **F** at the shop's exterior door to enter the placeholder interior; use the interior exit marker and press **F** to return.
+6. Walk through the market checkpoint marker to update the respawn point.
+7. Press **F5** to save and **F9** to load the saved player position, cash, inventory and mission states.
+8. Toggle rain with **F7**. The directional sun follows a simple time-of-day cycle.
 
 ## Current limitations
 
-- This is a procedural greybox, not an accurate survey/map of Srinagar or a finished environment.
-- All buildings, roads, shoreline, people and vehicles are placeholder geometry intended for scale and gameplay tests.
-- Pedestrians and traffic follow simple waypoint loops. They do not yet avoid obstacles, obey signals, react to the player, or use NavMesh/pathfinding.
-- Traffic cars are kinematic prototypes, not full vehicle-physics traffic. The player vehicle now has visible placeholder wheel meshes driven by the WheelCollider poses.
-- The generated test vehicle uses WheelColliders; tune suspension, friction, torque and steering in Unity before driving.
-- The generator creates placeholder materials in the editor. Replace them with project-managed materials and optimized assets before production.
-- Unity Editor compilation and runtime testing have not been performed in this environment.
-- If OpenStreetMap data is added later, preserve required attribution and comply with ODbL terms. Use only assets whose licences permit the intended distribution.
+- The district is a procedural blockout, not an accurate survey/map of Srinagar or a finished environment.
+- Buildings, roads, shoreline, characters and vehicles use primitive placeholder geometry.
+- Pedestrians use simple waypoint movement. Traffic uses kinematic waypoint movement and a basic timed red-light stop; there is no lane planning, obstacle avoidance, collision-aware driving or advanced traffic simulation.
+- NPC dialogue and the shop use a basic keyboard-driven prototype UI. The mission objective is a simple trigger volume; there is no full mission scripting/editor yet.
+- The enterable shop is a small placeholder room, not a fully furnished or streamed interior.
+- Wallet, inventory, mission state and player position are saved locally with PlayerPrefs JSON. This is prototype persistence, not a production save-slot/cloud-save system.
+- Health and wanted-level systems expose gameplay methods but no complete combat/crime system currently calls them. The police response agent is a simple pursuit prototype, not full police AI.
+- Rain is a basic particle effect. There are no wet-surface shaders, puddles, weather transitions or ambient audio assets yet.
+- The time-of-day system is a simple directional-light/ambient-colour cycle and needs visual tuning in the target URP project.
+- Tune vehicle suspension, friction, steering and torque in Unity before treating the vehicle as production-ready.
+- Unity Editor compilation and runtime testing have not been performed in this environment. The validator checks scene object counts and references, but it is not a substitute for Play Mode testing.
+- Use only original or appropriately licensed assets. If OpenStreetMap data is added, preserve required attribution and comply with ODbL terms.
