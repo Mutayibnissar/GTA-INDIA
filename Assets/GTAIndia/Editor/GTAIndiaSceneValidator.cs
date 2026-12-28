@@ -40,6 +40,7 @@ public static class GTAIndiaSceneValidator
         if (Object.FindFirstObjectByType<ShopCounter>() == null) issues.Add("No ShopCounter found.");
         if (Object.FindFirstObjectByType<BuildingDoor>() == null) issues.Add("No BuildingDoor found.");
         if (Object.FindFirstObjectByType<MissionObjectiveTrigger>() == null) issues.Add("No MissionObjectiveTrigger found.");
+        if (Object.FindFirstObjectByType<ParcelPickup>() == null) issues.Add("No ParcelPickup found.");
         if (Object.FindFirstObjectByType<PoliceResponseAI>() == null) issues.Add("No PoliceResponseAI found.");
         if (Object.FindFirstObjectByType<PlayerHealth>() == null) issues.Add("No PlayerHealth found.");
         if (Object.FindFirstObjectByType<CheckpointSystem>() == null) issues.Add("No CheckpointSystem found.");
