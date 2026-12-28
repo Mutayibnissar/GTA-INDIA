@@ -87,9 +87,9 @@ Docs/
 ## Implemented prototype systems
 
 - Third-person player movement and orbit camera.
-- WheelCollider test vehicle, enter/exit flow and placeholder wheel visuals.
+- WheelCollider test vehicle with speed-sensitive steering, reverse, service braking, handbrake, traction scaling, downforce and anti-roll stability.
 - Procedural Srinagar-inspired lakefront, promenade, road loop, market/courtyard blockout.
-- Waypoint pedestrian agents and kinematic traffic agents with a timed red-light stop.
+- Waypoint pedestrians with basic obstacle/personal-space avoidance, plus kinematic traffic with signal stopping, vehicle spacing and visible light countdown.
 - NPC dialogue, interaction prompts, a shop counter, wallet and inventory.
 - A parcel pickup and delivery mission: accept the task, collect the parcel, deliver it to the courtyard and receive a cash reward.
 - Live mission-stage text: the objective changes from collecting the parcel to delivering it after pickup.
