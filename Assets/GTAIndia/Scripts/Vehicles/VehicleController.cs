@@ -39,7 +39,6 @@ namespace GTAIndia.Vehicles
 
         private Rigidbody body;
         private bool playerInControl;
-        private float steeringInput;
         private float smoothedSteering;
         private float damageMultiplier = 1f;
 
@@ -115,17 +114,19 @@ namespace GTAIndia.Vehicles
         {
             float worstSlip = 0f;
             bool foundGround = false;
-            WheelCollider[] wheels = { rearLeft, rearRight };
-            foreach (WheelCollider wheel in wheels)
-            {
-                if (wheel == null || !wheel.GetGroundHit(out WheelHit hit)) continue;
-                foundGround = true;
-                worstSlip = Mathf.Max(worstSlip, Mathf.Abs(hit.forwardSlip));
-            }
+            AccumulateWheelSlip(rearLeft, ref foundGround, ref worstSlip);
+            AccumulateWheelSlip(rearRight, ref foundGround, ref worstSlip);
 
             if (!foundGround || worstSlip <= tractionSlipLimit) return 1f;
             float excess = Mathf.Clamp01((worstSlip - tractionSlipLimit) / Mathf.Max(0.01f, tractionSlipLimit));
             return Mathf.Lerp(1f, tractionTorqueScale, excess);
+        }
+
+        private static void AccumulateWheelSlip(WheelCollider wheel, ref bool foundGround, ref float worstSlip)
+        {
+            if (wheel == null || !wheel.GetGroundHit(out WheelHit hit)) return;
+            foundGround = true;
+            worstSlip = Mathf.Max(worstSlip, Mathf.Abs(hit.forwardSlip));
         }
 
         private void ApplyAntiRoll(WheelCollider left, WheelCollider right)
