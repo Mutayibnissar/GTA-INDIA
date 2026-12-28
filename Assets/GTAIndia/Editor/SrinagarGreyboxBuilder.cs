@@ -94,6 +94,28 @@ public static class SrinagarGreyboxBuilder
         var directional = light.AddComponent<Light>();
         directional.type = LightType.Directional;
         directional.intensity = 1.15f;
+        light.AddComponent<TimeOfDayController>().Configure(directional);
+
+        // Lightweight rainfall particles; disabled until the player toggles weather with F7.
+        var rainObject = new GameObject("Rain_Particles");
+        rainObject.transform.SetParent(world.transform);
+        rainObject.transform.position = new Vector3(0f, 18f, 0f);
+        var rain = rainObject.AddComponent<ParticleSystem>();
+        var rainMain = rain.main;
+        rainMain.loop = true;
+        rainMain.startLifetime = 3.5f;
+        rainMain.startSpeed = 18f;
+        rainMain.startSize = 0.035f;
+        rainMain.maxParticles = 2500;
+        rainMain.simulationSpace = ParticleSystemSimulationSpace.World;
+        var rainShape = rain.shape;
+        rainShape.shapeType = ParticleSystemShapeType.Box;
+        rainShape.scale = new Vector3(180f, 1f, 160f);
+        var rainEmission = rain.emission;
+        rainEmission.rateOverTime = 450f;
+        rain.Stop();
+        var weatherObject = new GameObject("WeatherController");
+        weatherObject.AddComponent<WeatherController>().Configure(rain);
 
         // The generated scene uses one playable third-person Main Camera below.
 
@@ -126,6 +148,9 @@ public static class SrinagarGreyboxBuilder
         var inventory = player.AddComponent<Inventory>();
         var missionManager = player.AddComponent<MissionManager>();
         player.AddComponent<WantedSystem>();
+        player.AddComponent<PlayerHealth>();
+        var checkpoints = player.AddComponent<CheckpointSystem>();
+        checkpoints.Configure(player.transform);
         var saveSystem = player.AddComponent<SaveSystem>();
         saveSystem.Configure(player.transform);
         missionManager.RegisterMission("market_delivery", "A Small Favour",
@@ -134,6 +159,14 @@ public static class SrinagarGreyboxBuilder
 
         var dialogueObject = new GameObject("DialogueUI");
         dialogueObject.AddComponent<DialogueUI>();
+
+        var checkpoint = new GameObject("Market_Checkpoint");
+        checkpoint.transform.SetParent(world.transform);
+        checkpoint.transform.position = new Vector3(-48f, 0.6f, -18f);
+        var checkpointCollider = checkpoint.AddComponent<BoxCollider>();
+        checkpointCollider.size = new Vector3(7f, 2f, 7f);
+        checkpointCollider.isTrigger = true;
+        checkpoint.AddComponent<CheckpointTrigger>();
 
         // Main third-person camera.
         var cameraObject = new GameObject("Main Camera");
