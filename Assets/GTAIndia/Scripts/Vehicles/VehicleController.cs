@@ -41,6 +41,7 @@ namespace GTAIndia.Vehicles
         private bool playerInControl;
         private float steeringInput;
         private float smoothedSteering;
+        private float damageMultiplier = 1f;
 
         public float SpeedKph => body != null ? body.linearVelocity.magnitude * 3.6f : 0f;
         public float SignedSpeedKph => body != null ? Vector3.Dot(body.linearVelocity, transform.forward) * 3.6f : 0f;
@@ -103,7 +104,7 @@ namespace GTAIndia.Vehicles
             ApplyBrakes(brake, handbrake ? handbrakeTorque : brake);
 
             float tractionScale = GetTractionScale();
-            ApplyMotorTorque(torque * tractionScale);
+            ApplyMotorTorque(torque * tractionScale * damageMultiplier);
 
             body.AddForce(-transform.up * (downforce * body.linearVelocity.magnitude), ForceMode.Force);
             ApplyAntiRoll(frontLeft, frontRight);
@@ -153,7 +154,7 @@ namespace GTAIndia.Vehicles
             if (rearRight != null) rearRight.brakeTorque = rearBrake;
         }
 
-        public void SetPlayerInControl(bool inControl)
+        public void SetDamageMultiplier(float multiplier)\n        {\n            damageMultiplier = Mathf.Clamp(multiplier, 0.2f, 1f);\n        }\n\n        public void SetPlayerInControl(bool inControl)
         {
             playerInControl = inControl;
             if (!inControl)
