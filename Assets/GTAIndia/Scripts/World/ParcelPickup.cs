@@ -9,15 +9,19 @@ namespace GTAIndia.World
         [SerializeField] private string missionId = "market_delivery";
         [SerializeField] private string itemId = "MarketParcel";
         [SerializeField] private string displayName = "Sealed delivery parcel";
+        [SerializeField] private string nextObjective = "Deliver the sealed parcel to the residential courtyard.";
+        [SerializeField] private string missionLabel = "Delivery parcel";
         private bool collected;
 
         public override string Prompt => "Collect " + displayName;
 
-        public void Configure(string mission, string item, string label)
+        public void Configure(string mission, string item, string label, string objective = "Deliver the sealed parcel to the residential courtyard.", string promptLabel = "Delivery parcel")
         {
             missionId = mission;
             itemId = item;
             displayName = label;
+            nextObjective = objective;
+            missionLabel = promptLabel;
         }
 
         private Inventory playerInventory;
@@ -52,7 +56,7 @@ namespace GTAIndia.World
             if (missions == null || inventory == null) return;
             if (missions.ActiveMission == null || missions.ActiveMission.id != missionId)
             {
-                DialogueUI.Instance?.Show("Delivery parcel", "Speak to the shopkeeper and accept the delivery first.");
+                DialogueUI.Instance?.Show(missionLabel, "Speak to the person who offered this task and accept the mission first.");
                 return;
             }
             if (inventory.Count(itemId) > 0)
@@ -64,9 +68,9 @@ namespace GTAIndia.World
 
             inventory.Add(itemId);
             collected = true;
-            missions.SetActiveObjective(missionId, "Deliver the sealed parcel to the residential courtyard.");
+            missions.SetActiveObjective(missionId, nextObjective);
             gameObject.SetActive(false);
-            DialogueUI.Instance?.Show("Parcel collected", "The sealed parcel is in your inventory. Take it to the residential courtyard.");
+            DialogueUI.Instance?.Show(displayName + " collected", "Added to your inventory. " + nextObjective);
         }
     }
 }
