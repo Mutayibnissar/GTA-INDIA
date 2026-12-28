@@ -26,7 +26,7 @@ namespace GTAIndia.Gameplay
     public class SaveSystem : MonoBehaviour
     {
         [SerializeField] private Transform player;
-        private const string SaveKey = "GTAIndia_Save_v2";
+        private const string SaveKey = "GTAIndia_Save_v3";
 
         public void Configure(Transform playerTransform) { player = playerTransform; }
 
