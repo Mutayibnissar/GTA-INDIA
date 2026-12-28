@@ -12,13 +12,15 @@ An original India-inspired open-world action-adventure game. The first playable 
 - **Core loop:** Explore on foot, enter and drive vehicles, discover locations, and build toward missions and city-life systems.
 - **Visual target:** Realistic third-person 3D, developed in achievable greybox-to-art stages.
 
-This repository currently contains the first gameplay-code foundation. It is a starter framework, not a complete playable game or finished Unity project.
+This repository contains an early gameplay-code foundation and a procedural environment blockout tool. It is not yet a complete playable game or finished Unity project.
 
 ## Repository structure
 
 ```
 Assets/
   GTAIndia/
+    Editor/
+      SrinagarGreyboxBuilder.cs
     Scripts/
       Camera/
         ThirdPersonCamera.cs
@@ -29,18 +31,19 @@ Assets/
       Vehicles/
         VehicleController.cs
         VehicleInteractable.cs
+Docs/
+  DEVELOPMENT_PLAN.md
+  SRINAGAR_GREYBOX_SETUP.md
 ```
 
 ## Getting started in Unity
 
 1. Install Unity 6 with the **3D (URP)** project template.
 2. Create a new project and copy this repository's `Assets/GTAIndia` folder into its `Assets` directory.
-3. In **Edit → Project Settings → Player → Other Settings**, set **Active Input Handling** to **Both** (or **Input Manager (Old)**). These starter scripts use Unity's legacy `Input` API.
-4. Create a player object with a `CharacterController` and `PlayerMotor`. Add a child transform named `CameraTarget` around head/shoulder height and assign it to the motor.
-5. Add a camera and `ThirdPersonCamera`; assign the player's `CameraTarget` as its target.
-6. Add an empty object with `GameSession`; assign the player root, player motor, camera controller, and the camera transform.
-7. For a test vehicle, add a Rigidbody, `VehicleController`, four WheelColliders and visible wheel meshes. Add child transforms named/assigned as the driver seat and exit point, then add `VehicleInteractable`.
-8. Assign the vehicle and its references in the Inspector. Enter/exit uses **E**; driving uses **WASD**, **Space** for handbrake, and **E** to exit.
+3. In **Edit → Project Settings → Player → Other Settings**, set **Active Input Handling** to **Both** (or **Input Manager (Old)**). The starter gameplay scripts use Unity's legacy `Input` API.
+4. Wait for Unity to compile. To generate the first environment blockout, choose **Tools → GTA India → Generate Srinagar Greybox**.
+5. Open `Assets/GTAIndia/Scenes/Srinagar_Greybox.unity`.
+6. Add and configure the player, camera, and vehicle objects using the instructions in `Docs/SRINAGAR_GREYBOX_SETUP.md` and the scripts' Inspector references.
 
 ## Controls (prototype)
 
@@ -56,8 +59,8 @@ Assets/
 
 ## Development roadmap
 
-1. **Foundation:** player movement, third-person camera, vehicle entry/exit and basic driving.
-2. **Srinagar greybox:** block out a compact, original city district with roads, waterfront, landmarks and navigable interiors.
+1. **Foundation:** player movement, third-person camera, vehicle entry/exit and basic driving — starter scripts committed; Unity validation still pending.
+2. **Srinagar greybox:** procedural blockout tool committed for a lakefront, promenade, Boulevard-style road, connector streets, building blocks, market pad and courtyard. Generate and inspect it in Unity.
 3. **City systems:** traffic routes, pedestrian navigation, ambient audio and day/night cycle.
 4. **Gameplay:** interaction framework, mission flow, wanted/police response and save/load.
 5. **Polish:** licensed environment/vehicle assets, optimisation, accessibility and controller support.
@@ -65,10 +68,11 @@ Assets/
 
 ## Important
 
+- The greybox is a fictionalized gameplay blockout, not a precise survey or complete representation of Srinagar. Its geometry is placeholder primitives.
 - This is an original project. It is **not affiliated with Rockstar Games** and does not use Rockstar's proprietary code, maps, characters, logos, audio or assets.
 - Use only original or appropriately licensed assets. Check each asset and package licence before distribution.
 - If OpenStreetMap data is used, provide the required attribution and comply with its ODbL terms.
-- No Unity build or runtime test is claimed by this repository scaffold yet. Test and tune the scripts in the target Unity version.
+- The scripts and scene generator have not been compiled or runtime-tested in Unity in this environment. Test and tune them in the target Unity version before treating the prototype as playable.
 
 ## Contributing
 
