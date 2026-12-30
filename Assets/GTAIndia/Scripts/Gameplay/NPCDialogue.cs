@@ -21,7 +21,16 @@ namespace GTAIndia.Gameplay
         public override void Interact(GameObject actor)
         {
             MissionManager missions = actor.GetComponent<MissionManager>();
-            if (!string.IsNullOrEmpty(missionId) && missions != null && missions.OfferMission(missionId)) return;
+            if (!string.IsNullOrEmpty(missionId) && missions != null)
+            {
+                MissionState mission = missions.GetMission(missionId);
+                if (mission != null && !mission.accepted && !mission.completed && !missions.ArePrerequisitesComplete(mission))
+                {
+                    DialogueUI.Instance?.Show(characterName, missions.GetLockedReason(mission));
+                    return;
+                }
+                if (missions.OfferMission(missionId)) return;
+            }
             DialogueUI.Instance?.Show(characterName, greeting);
         }
     }
