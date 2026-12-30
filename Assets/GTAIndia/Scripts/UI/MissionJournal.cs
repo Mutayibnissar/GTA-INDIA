@@ -46,12 +46,14 @@ namespace GTAIndia.UI
                 foreach (MissionState mission in missions.Missions)
                 {
                     if (mission == null) continue;
+                    bool locked = !mission.completed && !mission.accepted && !missions.ArePrerequisitesComplete(mission);
                     string state = mission.completed ? "COMPLETED" :
-                        mission.accepted ? "IN PROGRESS" : "AVAILABLE";
+                        mission.accepted ? "IN PROGRESS" : locked ? "LOCKED" : "AVAILABLE";
                     GUILayout.Space(8f);
                     GUILayout.Label(mission.title + "   [" + state + "]");
                     GUILayout.Label(mission.description);
                     GUILayout.Label("Objective: " + mission.objective);
+                    if (locked) GUILayout.Label("Unlock: " + missions.GetLockedReason(mission));
                     GUILayout.Label("Reward: ₹" + mission.reward);
                     GUILayout.Box("", GUILayout.Height(1f), GUILayout.ExpandWidth(true));
                 }
