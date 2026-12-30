@@ -97,8 +97,8 @@ Docs/
 - Four kinematic traffic agents across Boulevard and Old City routes, two timed signals, deceleration and basic vehicle spacing.
 - NPC dialogue, interaction prompts, five purchase counters across the market/commercial district, wallet and inventory.
 - Three enterable placeholder interiors with paired entry/exit interactions.
-- Two playable mission loops: deliver a market parcel to the residential courtyard, then return a lost phone from the Old City to its owner at the South Garden Cafe for cash rewards.
-- Mission journal (J) lists available, active and completed missions, current objectives and rewards.
+- Two mission loops with progression gating: complete the market parcel delivery before Amin offers the lost-phone return mission in the Old City.
+- Mission journal (J) lists locked, available, active and completed missions, current objectives, unlock requirements and rewards.
 - Mission-specific pickup and destination interactions, inventory requirements, objective updates and contextual district-map markers.
 - Live mission-stage text: the objective changes from collecting the parcel to delivering it after pickup.
 - Pickup/inventory reconciliation prevents collecting a second copy after loading a save that already contains the parcel.
