@@ -183,6 +183,7 @@ public static class SrinagarGreyboxBuilder
         missionManager.RegisterMission("lost_phone_return", "A Phone Returned",
             "A craft merchant in the Old City found a visitor phone. Return it to the owner at the South Garden Cafe.",
             "Collect the lost phone from the Old City merchant.", 500);
+        missionManager.SetPrerequisites("lost_phone_return", "market_delivery");
 
         var dialogueObject = new GameObject("DialogueUI");
         dialogueObject.AddComponent<DialogueUI>();
