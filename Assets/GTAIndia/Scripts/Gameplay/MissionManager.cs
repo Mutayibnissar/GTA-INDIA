@@ -15,6 +15,7 @@ namespace GTAIndia.Gameplay
         public int reward;
         public bool accepted;
         public bool completed;
+        public List<string> prerequisites = new List<string>();
     }
 
     public class MissionManager : MonoBehaviour
@@ -22,6 +23,38 @@ namespace GTAIndia.Gameplay
         [SerializeField] private List<MissionState> missions = new List<MissionState>();
         public IReadOnlyList<MissionState> Missions => missions;
         public MissionState ActiveMission { get; private set; }
+
+        public MissionState GetMission(string id) => missions.Find(m => m != null && m.id == id);
+
+        public bool ArePrerequisitesComplete(MissionState mission)
+        {
+            if (mission == null || mission.prerequisites == null) return true;
+            foreach (string prerequisiteId in mission.prerequisites)
+            {
+                MissionState prerequisite = GetMission(prerequisiteId);
+                if (prerequisite == null || !prerequisite.completed) return false;
+            }
+            return true;
+        }
+
+        public string GetLockedReason(MissionState mission)
+        {
+            if (mission == null || mission.prerequisites == null) return string.Empty;
+            foreach (string prerequisiteId in mission.prerequisites)
+            {
+                MissionState prerequisite = GetMission(prerequisiteId);
+                if (prerequisite == null || !prerequisite.completed)
+                    return prerequisite == null ? "Complete the previous mission first." : "Complete \"" + prerequisite.title + "\" first.";
+            }
+            return string.Empty;
+        }
+
+        public void SetPrerequisites(string missionId, params string[] prerequisiteIds)
+        {
+            MissionState mission = GetMission(missionId);
+            if (mission == null) return;
+            mission.prerequisites = prerequisiteIds == null ? new List<string>() : new List<string>(prerequisiteIds);
+        }
 
         public void RegisterMission(string id, string title, string description, string objective, int reward)
         {
@@ -31,8 +64,8 @@ namespace GTAIndia.Gameplay
 
         public bool OfferMission(string id)
         {
-            MissionState mission = missions.Find(m => m.id == id);
-            if (mission == null || mission.accepted || mission.completed) return false;
+            MissionState mission = GetMission(id);
+            if (mission == null || mission.accepted || mission.completed || !ArePrerequisitesComplete(mission)) return false;
             if (ActiveMission != null && !ActiveMission.completed) return false;
             DialogueUI.Instance?.Show(mission.title, mission.description + "\nObjective: " + mission.objective + "\nReward: ₹" + mission.reward,
                 "Accept mission", () => AcceptMission(id));
@@ -41,8 +74,8 @@ namespace GTAIndia.Gameplay
 
         public void AcceptMission(string id)
         {
-            MissionState mission = missions.Find(m => m.id == id);
-            if (mission == null || mission.accepted || mission.completed) return;
+            MissionState mission = GetMission(id);
+            if (mission == null || mission.accepted || mission.completed || !ArePrerequisitesComplete(mission)) return;
             if (ActiveMission != null && !ActiveMission.completed) return;
             mission.accepted = true;
             ActiveMission = mission;
@@ -83,6 +116,7 @@ namespace GTAIndia.Gameplay
             foreach (MissionState mission in missions)
             {
                 if (mission == null || !mission.accepted || mission.completed) continue;
+                if (!ArePrerequisitesComplete(mission)) { mission.accepted = false; continue; }
                 if (ActiveMission == null) ActiveMission = mission;
                 else mission.accepted = false;
             }
