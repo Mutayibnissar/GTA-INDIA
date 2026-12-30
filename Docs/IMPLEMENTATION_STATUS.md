@@ -70,6 +70,14 @@ This checklist records code committed to `main`. **Implemented** means source co
 - The scene validator now requires two mission givers, two pickup objects and two destination triggers.
 - Mission acceptance, inventory and completion use the existing save-backed mission/inventory systems. Unity compilation and Play Mode testing remain pending.
 
+## Mission progression milestone
+
+- Added prerequisite-aware mission availability. The lost-phone return mission is locked until the market parcel delivery is completed.
+- NPC mission givers now explain the missing prerequisite instead of silently falling back to generic dialogue.
+- The mission journal distinguishes locked missions from available missions and displays the requirement needed to unlock each one.
+- Mission acceptance and save restoration both enforce prerequisites, preventing a saved or manually accepted mission from bypassing the intended sequence.
+- Unity compilation, dialogue interaction and save/load regression tests remain pending.
+
 ## Pause-menu milestone
 
 - Added a keyboard pause overlay on P with resume, save, load and checkpoint respawn buttons.
@@ -120,6 +128,8 @@ This checklist records code committed to `main`. **Implemented** means source co
 | 67 | Add active side-mission map markers and validate mission content | Committed; Editor validation pending |
 | 68 | Add mission journal with mission states, objectives and rewards | Committed; Play Mode test pending |
 | 69 | Wire mission journal into generated player and scene validator | Committed; Editor validation pending |
+| 70 | Add prerequisite-gated mission progression | Committed; Play Mode test pending |
+| 71 | Explain locked mission requirements in NPC dialogue and journal | Committed; Play Mode test pending |
 
 ## Required local verification
 
