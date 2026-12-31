@@ -140,6 +140,14 @@ public static class GTAIndiaEconomySelfTest
                 "Backup recovery should restore the complete previous inventory.");
             passed += 3;
 
+            PlayerPrefs.SetString(SaveKey, "not-json");
+            PlayerPrefs.SetString(BackupKey, "also-not-json");
+            PlayerPrefs.Save();
+            wallet.SetCash(777);
+            Assert(!saveSystem.Load(), "Load should fail cleanly when primary and backup are both corrupt.");
+            Assert(wallet.Cash == 777, "Failed load must not mutate live game state.");
+            passed += 2;
+
             // A v3-format payload has no schema field in the original game; schemaVersion 0
             // represents that legacy shape and must remain readable.
             PlayerPrefs.DeleteKey(SaveKey);
