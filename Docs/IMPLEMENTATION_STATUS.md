@@ -141,6 +141,8 @@ This checklist records code committed to `main`. **Implemented** means source co
 | 80 | Preserve traffic signal countdown through frame-time overshoot | Committed; Play Mode test pending |
 | 81 | Filter null traffic waypoints and safely handle empty routes | Committed; self-test pending |
 | 82 | Add Editor self-tests for traffic signal and route configuration | Committed; 46 assertions authored, not yet executed |
+| 83 | Validate all four vehicle wheel references and wheel physics dimensions | Committed; Editor validation pending |
+| 84 | Validate traffic agents have complete waypoint routes | Committed; Editor validation pending |
 
 ## Economy and save-data reliability milestone
 
@@ -157,6 +159,12 @@ This checklist records code committed to `main`. **Implemented** means source co
 - Traffic route configuration now filters null waypoints, safely accepts empty routes, clamps movement settings and begins newly configured routes from rest.
 - The Editor self-test now includes traffic signal phase/countdown and route-configuration assertions (46 assertions authored in total).
 - These changes are committed. Unity Editor compilation and Play Mode testing remain pending; no traffic-driving behaviour is marked verified.
+
+## Vehicle and traffic scene-validation milestone
+
+- The scene validator now checks all four wheel-collider references on every VehicleController, positive wheel radius and suspension travel, and a valid positive Rigidbody mass.
+- The validator now checks each traffic agent's serialized waypoint route for an empty route or missing waypoint references.
+- These checks are committed as Editor validation only. They have not been run against a Unity-generated scene in this environment.
 
 ## Required local verification
 
