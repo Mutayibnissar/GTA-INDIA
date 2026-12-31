@@ -137,6 +137,10 @@ This checklist records code committed to `main`. **Implemented** means source co
 | 76 | Preserve a last-known-good local save backup and fallback load path | Committed; recovery test pending |
 | 77 | Retain compatibility with legacy v3 save payloads | Committed; migration test pending |
 | 78 | Add Editor self-tests for economy, mission progression and save recovery | Committed; 38 assertions authored, not yet executed |
+| 79 | Clamp traffic signal phase durations and expose runtime phase controls | Committed; self-test pending |
+| 80 | Preserve traffic signal countdown through frame-time overshoot | Committed; Play Mode test pending |
+| 81 | Filter null traffic waypoints and safely handle empty routes | Committed; self-test pending |
+| 82 | Add Editor self-tests for traffic signal and route configuration | Committed; 46 assertions authored, not yet executed |
 
 ## Economy and save-data reliability milestone
 
@@ -145,6 +149,14 @@ This checklist records code committed to `main`. **Implemented** means source co
 - Save data now uses schema v4 with a signature, finite-number validation, primary/backup fallback and legacy v3 loading.
 - Added a Unity Editor self-test menu covering wallet, inventory, mission progression, save/load round-trip, corrupted-save recovery and legacy migration (38 assertions authored).
 - These changes are committed. The self-test has not yet been executed in Unity; compilation and runtime verification remain mandatory.
+
+## Traffic reliability milestone
+
+- Traffic signals now clamp all phase durations to a safe minimum, expose controlled runtime phase/duration configuration and retain the Green → Yellow → Red cycle.
+- Signal countdown transitions account for frame-time overshoot instead of discarding all excess elapsed time.
+- Traffic route configuration now filters null waypoints, safely accepts empty routes, clamps movement settings and begins newly configured routes from rest.
+- The Editor self-test now includes traffic signal phase/countdown and route-configuration assertions (46 assertions authored in total).
+- These changes are committed. Unity Editor compilation and Play Mode testing remain pending; no traffic-driving behaviour is marked verified.
 
 ## Required local verification
 
