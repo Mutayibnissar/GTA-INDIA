@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using GTAIndia.Gameplay;
+using GTAIndia.City;
 using UnityEditor;
 using UnityEngine;
 
@@ -101,6 +102,43 @@ public static class GTAIndiaEconomySelfTest
             missionManager.CompleteMission("market_run");
             Assert(wallet.Cash == 175, "The follow-up mission should award its configured reward.");
             passed += 9;
+
+            // Traffic configuration: phase durations are clamped and phase transitions are deterministic.
+            GameObject signalObject = new GameObject("GTAIndia_TrafficSignal_Test");
+            TrafficSignal signal = signalObject.AddComponent<TrafficSignal>();
+            signal.ConfigureDurations(0f, -2f, 5f);
+            Assert(signal.GreenDuration >= 0.1f && signal.YellowDuration >= 0.1f,
+                "Traffic signal phases must never have zero or negative duration.");
+            signal.SetState(TrafficSignal.SignalState.Red);
+            Assert(signal.State == TrafficSignal.SignalState.Red,
+                "Traffic signal should accept an explicit phase change.");
+            Assert(Mathf.Abs(signal.RemainingSeconds - 5f) < 0.001f,
+                "Traffic signal countdown should reset when its phase changes.");
+            signal.AdvancePhase();
+            Assert(signal.State == TrafficSignal.SignalState.Green,
+                "Traffic signal phase order should wrap Red to Green.");
+            signal.AdvancePhase();
+            Assert(signal.State == TrafficSignal.SignalState.Yellow,
+                "Traffic signal phase order should advance Green to Yellow.");
+            passed += 5;
+
+            // Traffic routes should discard null waypoints and clamp invalid speed values.
+            GameObject trafficObject = new GameObject("GTAIndia_TrafficVehicle_Test");
+            trafficObject.AddComponent<Rigidbody>();
+            TrafficVehicleAI traffic = trafficObject.AddComponent<TrafficVehicleAI>();
+            GameObject waypointObject = new GameObject("GTAIndia_TrafficWaypoint_Test");
+            traffic.Configure(new Transform[] { null, waypointObject.transform, null }, 99, -10f);
+            Assert(traffic.HasRoute && traffic.WaypointCount == 1,
+                "Traffic configuration should filter null route points.");
+            Assert(traffic.CurrentSpeed == 0f,
+                "Traffic should start from rest after route configuration.");
+            traffic.Configure(null, 0, 5f);
+            Assert(!traffic.HasRoute && traffic.WaypointCount == 0,
+                "Traffic should safely accept an empty route.");
+            passed += 3;
+            UnityEngine.Object.DestroyImmediate(signalObject);
+            UnityEngine.Object.DestroyImmediate(trafficObject);
+            UnityEngine.Object.DestroyImmediate(waypointObject);
 
             // Integration: verify save/load restores player, wallet and inventory.
             PlayerPrefs.DeleteKey(SaveKey);
