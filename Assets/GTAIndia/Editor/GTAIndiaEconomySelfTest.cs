@@ -7,10 +7,15 @@ using UnityEngine;
 
 public static class GTAIndiaEconomySelfTest
 {
-    [MenuItem("Tools/GTA India/Run Economy Self-Tests")]
+    private const string SaveKey = "GTAIndia_Save_v4";
+    private const string BackupKey = "GTAIndia_Save_v4_Backup";
+    private const string LegacyKey = "GTAIndia_Save_v3";
+
+    [MenuItem("Tools/GTA India/Run Economy & Save Self-Tests")]
     public static void Run()
     {
         GameObject host = new GameObject("GTAIndia_EconomySelfTest_Temp");
+        GameObject playerObject = new GameObject("GTAIndia_SaveTest_Player");
         int passed = 0;
 
         try
@@ -30,7 +35,7 @@ public static class GTAIndiaEconomySelfTest
             Assert(wallet.Cash == int.MaxValue, "Wallet must saturate instead of overflowing.");
             wallet.SetCash(-1);
             Assert(wallet.Cash == 0, "Wallet must clamp negative restored cash to zero.");
-            passed += 7;
+            passed += 8;
 
             inventory.Add("parcel", 2);
             inventory.Add("parcel", 3);
@@ -67,18 +72,86 @@ public static class GTAIndiaEconomySelfTest
                 "Restoring duplicate quantities must saturate rather than overflow.");
             passed++;
 
-            Debug.Log("[GTA-INDIA] Economy self-tests passed: " + passed + " assertions.");
+            // Integration: verify save/load restores player, wallet and inventory.
+            PlayerPrefs.DeleteKey(SaveKey);
+            PlayerPrefs.DeleteKey(BackupKey);
+            PlayerPrefs.DeleteKey(LegacyKey);
+
+            SaveSystem saveSystem = host.AddComponent<SaveSystem>();
+            Transform player = playerObject.transform;
+            saveSystem.Configure(player);
+            player.SetPositionAndRotation(new Vector3(12f, 3f, -8f), Quaternion.Euler(0f, 45f, 0f));
+            wallet.SetCash(1234);
+            inventory.ReplaceContents(new List<InventoryEntry>
+            {
+                new InventoryEntry { itemId = "parcel", quantity = 7 }
+            });
+            saveSystem.Save();
+
+            player.position = new Vector3(99f, 99f, 99f);
+            wallet.SetCash(5);
+            inventory.ReplaceContents(null);
+            Assert(saveSystem.Load(), "A newly written save should load.");
+            Assert(Vector3.Distance(player.position, new Vector3(12f, 3f, -8f)) < 0.001f,
+                "Save/load must restore player position.");
+            Assert(wallet.Cash == 1234, "Save/load must restore wallet cash.");
+            Assert(inventory.Count("parcel") == 7, "Save/load must restore inventory.");
+            passed += 4;
+
+            // A second save should retain the first valid save as backup.
+            wallet.SetCash(2222);
+            inventory.Add("new_item", 1);
+            saveSystem.Save();
+            PlayerPrefs.SetString(SaveKey, "corrupted-json");
+            PlayerPrefs.Save();
+            Assert(saveSystem.Load(), "A corrupted primary save should fall back to the backup.");
+            Assert(wallet.Cash == 1234, "Backup recovery should restore the last known-good wallet.");
+            Assert(inventory.Count("parcel") == 7 && inventory.Count("new_item") == 0,
+                "Backup recovery should restore the complete previous inventory.");
+            passed += 3;
+
+            // A v3-format payload has no schema field in the original game; schemaVersion 0
+            // represents that legacy shape and must remain readable.
+            PlayerPrefs.DeleteKey(SaveKey);
+            PlayerPrefs.DeleteKey(BackupKey);
+            GameSaveData legacy = new GameSaveData
+            {
+                schemaVersion = 0,
+                x = 4f, y = 1f, z = 6f,
+                rotX = 0f, rotY = 0f, rotZ = 0f, rotW = 1f,
+                cash = 321,
+                health = 80f,
+                timeOfDay = 0.5f,
+                inventory = new List<InventoryEntry>
+                {
+                    new InventoryEntry { itemId = "legacy_item", quantity = 2 }
+                },
+                missions = new List<MissionState>()
+            };
+            PlayerPrefs.SetString(LegacyKey, JsonUtility.ToJson(legacy));
+            PlayerPrefs.Save();
+            Assert(saveSystem.Load(), "Legacy v3 save data should still load.");
+            Assert(wallet.Cash == 321 && inventory.Count("legacy_item") == 2,
+                "Legacy save migration should preserve wallet and inventory.");
+            passed += 2;
+
+            Debug.Log("[GTA-INDIA] Economy/save self-tests passed: " + passed + " assertions.");
             EditorUtility.DisplayDialog("GTA-INDIA Self-Tests", "Passed " + passed +
-                " economy assertions. This checks Wallet and Inventory behaviour in the Editor.", "OK");
+                " economy and save assertions. Run this after opening the project in Unity.", "OK");
         }
         catch (Exception exception)
         {
-            Debug.LogError("[GTA-INDIA] Economy self-test failed: " + exception);
+            Debug.LogError("[GTA-INDIA] Economy/save self-test failed: " + exception);
             EditorUtility.DisplayDialog("GTA-INDIA Self-Tests Failed", exception.Message, "OK");
             throw;
         }
         finally
         {
+            PlayerPrefs.DeleteKey(SaveKey);
+            PlayerPrefs.DeleteKey(BackupKey);
+            PlayerPrefs.DeleteKey(LegacyKey);
+            PlayerPrefs.Save();
+            UnityEngine.Object.DestroyImmediate(playerObject);
             UnityEngine.Object.DestroyImmediate(host);
         }
     }
