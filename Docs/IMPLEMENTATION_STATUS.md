@@ -130,6 +130,21 @@ This checklist records code committed to `main`. **Implemented** means source co
 | 69 | Wire mission journal into generated player and scene validator | Committed; Editor validation pending |
 | 70 | Add prerequisite-gated mission progression | Committed; Play Mode test pending |
 | 71 | Explain locked mission requirements in NPC dialogue and journal | Committed; Play Mode test pending |
+| 72 | Reject zero/negative wallet spending and prevent cash overflow | Committed; self-test pending |
+| 73 | Sanitize inventory restore data and merge duplicate item IDs | Committed; self-test pending |
+| 74 | Prevent inventory quantity overflow and invalid item mutations | Committed; self-test pending |
+| 75 | Add signed schema-v4 saves with finite-number validation | Committed; Unity verification pending |
+| 76 | Preserve a last-known-good local save backup and fallback load path | Committed; recovery test pending |
+| 77 | Retain compatibility with legacy v3 save payloads | Committed; migration test pending |
+| 78 | Add Editor self-tests for economy, mission progression and save recovery | Committed; 38 assertions authored, not yet executed |
+
+## Economy and save-data reliability milestone
+
+- Wallet spending now rejects zero/negative amounts and additions saturate rather than overflowing the cash balance.
+- Inventory operations now filter invalid entries, merge duplicate item IDs during restore and prevent quantity overflow.
+- Save data now uses schema v4 with a signature, finite-number validation, primary/backup fallback and legacy v3 loading.
+- Added a Unity Editor self-test menu covering wallet, inventory, mission progression, save/load round-trip, corrupted-save recovery and legacy migration (38 assertions authored).
+- These changes are committed. The self-test has not yet been executed in Unity; compilation and runtime verification remain mandatory.
 
 ## Required local verification
 
