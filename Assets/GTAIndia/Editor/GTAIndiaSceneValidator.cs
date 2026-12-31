@@ -64,6 +64,8 @@ public static class GTAIndiaSceneValidator
         if (Object.FindFirstObjectByType<MissionJournal>() == null) issues.Add("No MissionJournal found.");
         if (Object.FindFirstObjectByType<PauseMenu>() == null) issues.Add("No PauseMenu found.");
         if (Object.FindFirstObjectByType<VehicleController>() == null) issues.Add("No VehicleController found.");
+        ValidateVehicleSetup(issues);
+        ValidateTrafficRoutes(issues);
         if (Object.FindFirstObjectByType<VehicleDamage>() == null) issues.Add("No VehicleDamage found.");
         if (Object.FindFirstObjectByType<VehicleRepairShop>() == null) issues.Add("No VehicleRepairShop found.");
         if (Object.FindFirstObjectByType<WantedLevelTrigger>() == null) issues.Add("No WantedLevelTrigger found.");
@@ -92,6 +94,67 @@ public static class GTAIndiaSceneValidator
         {
             Debug.LogError("[GTA-INDIA] Scene validation found " + issues.Count + " issue(s):\n- " +
                            string.Join("\n- ", issues));
+        }
+    }
+
+
+    private static void ValidateVehicleSetup(List<string> issues)
+    {
+        VehicleController[] vehicles = Object.FindObjectsByType<VehicleController>(
+            FindObjectsInactive.Include, FindObjectsSortMode.None);
+
+        foreach (VehicleController vehicle in vehicles)
+        {
+            SerializedObject serialized = new SerializedObject(vehicle);
+            string[] wheelFields = { "frontLeft", "frontRight", "rearLeft", "rearRight" };
+
+            foreach (string field in wheelFields)
+            {
+                SerializedProperty property = serialized.FindProperty(field);
+                if (property == null || property.objectReferenceValue == null)
+                {
+                    issues.Add(vehicle.name + ": VehicleController." + field + " is not assigned.");
+                    continue;
+                }
+
+                WheelCollider wheel = property.objectReferenceValue as WheelCollider;
+                if (wheel != null)
+                {
+                    if (wheel.radius <= 0f)
+                        issues.Add(vehicle.name + ": " + field + " has a non-positive wheel radius.");
+                    if (wheel.suspensionDistance <= 0f)
+                        issues.Add(vehicle.name + ": " + field + " has a non-positive suspension distance.");
+                }
+            }
+
+            Rigidbody body = vehicle.GetComponent<Rigidbody>();
+            if (body == null)
+                issues.Add(vehicle.name + ": VehicleController requires a Rigidbody.");
+            else if (body.mass <= 0f)
+                issues.Add(vehicle.name + ": vehicle Rigidbody mass must be positive.");
+        }
+    }
+
+    private static void ValidateTrafficRoutes(List<string> issues)
+    {
+        TrafficVehicleAI[] trafficVehicles = Object.FindObjectsByType<TrafficVehicleAI>(
+            FindObjectsInactive.Include, FindObjectsSortMode.None);
+
+        foreach (TrafficVehicleAI traffic in trafficVehicles)
+        {
+            SerializedObject serialized = new SerializedObject(traffic);
+            SerializedProperty route = serialized.FindProperty("waypoints");
+            if (route == null || !route.isArray || route.arraySize == 0)
+            {
+                issues.Add(traffic.name + ": traffic route has no waypoints.");
+                continue;
+            }
+
+            for (int i = 0; i < route.arraySize; i++)
+            {
+                if (route.GetArrayElementAtIndex(i).objectReferenceValue == null)
+                    issues.Add(traffic.name + ": traffic route contains a missing waypoint at index " + i + ".");
+            }
         }
     }
 
