@@ -9,7 +9,8 @@ namespace GTAIndia.Gameplay
     [Serializable]
     public class GameSaveData
     {
-        public int schemaVersion = 4;
+        public int schemaVersion;
+        public string saveSignature;
         public float x, y, z;
         public float rotX, rotY, rotZ, rotW;
         public int cash;
@@ -55,6 +56,7 @@ namespace GTAIndia.Gameplay
             GameSaveData data = new GameSaveData
             {
                 schemaVersion = CurrentSchemaVersion,
+                saveSignature = "GTAINDIA_SAVE_V4",
                 x = player.position.x, y = player.position.y, z = player.position.z,
                 rotX = rotation.x, rotY = rotation.y, rotZ = rotation.z, rotW = rotation.w,
                 cash = wallet != null ? wallet.Cash : 0,
@@ -197,6 +199,8 @@ namespace GTAIndia.Gameplay
         {
             data = null;
             if (string.IsNullOrWhiteSpace(json)) return false;
+            string trimmed = json.Trim();
+            if (!trimmed.StartsWith("{", StringComparison.Ordinal) || !trimmed.EndsWith("}", StringComparison.Ordinal)) return false;
             try
             {
                 data = JsonUtility.FromJson<GameSaveData>(json);
@@ -214,6 +218,7 @@ namespace GTAIndia.Gameplay
         {
             if (data == null) return false;
             if (data.schemaVersion != 0 && data.schemaVersion != CurrentSchemaVersion) return false;
+            if (data.schemaVersion == CurrentSchemaVersion && data.saveSignature != "GTAINDIA_SAVE_V4") return false;
 
             if (!IsFinite(data.x) || !IsFinite(data.y) || !IsFinite(data.z) ||
                 !IsFinite(data.rotX) || !IsFinite(data.rotY) || !IsFinite(data.rotZ) || !IsFinite(data.rotW) ||
