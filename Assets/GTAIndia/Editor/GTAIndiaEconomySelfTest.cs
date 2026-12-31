@@ -72,6 +72,36 @@ public static class GTAIndiaEconomySelfTest
                 "Restoring duplicate quantities must saturate rather than overflow.");
             passed++;
 
+            // Mission progression: prerequisites, active mission exclusivity and rewards.
+            MissionManager missionManager = host.AddComponent<MissionManager>();
+            wallet.SetCash(100);
+            missionManager.RegisterMission("intro_delivery", "Intro Delivery", "A starter task.", "Deliver the parcel.", 50);
+            missionManager.RegisterMission("market_run", "Market Run", "A follow-up task.", "Visit the market.", 25);
+            missionManager.SetPrerequisites("market_run", "intro_delivery");
+            MissionState followUp = missionManager.GetMission("market_run");
+            Assert(!missionManager.ArePrerequisitesComplete(followUp),
+                "A mission with an incomplete prerequisite must remain locked.");
+            Assert(!missionManager.OfferMission("market_run"),
+                "A locked mission must not be offered.");
+            missionManager.AcceptMission("intro_delivery");
+            Assert(missionManager.ActiveMission != null &&
+                missionManager.ActiveMission.id == "intro_delivery",
+                "Accepting a valid mission should make it active.");
+            Assert(!missionManager.OfferMission("market_run"),
+                "A second mission must not be offered while another is active.");
+            Assert(missionManager.SetActiveObjective("intro_delivery", "Return to the shop"),
+                "The active mission objective should be updateable.");
+            missionManager.CompleteMission("intro_delivery");
+            Assert(missionManager.GetMission("intro_delivery").completed,
+                "Completing the active mission should mark it completed.");
+            Assert(wallet.Cash == 150, "Completing a mission should award its cash reward.");
+            Assert(missionManager.ArePrerequisitesComplete(followUp),
+                "Completing a prerequisite should unlock its follow-up mission.");
+            missionManager.AcceptMission("market_run");
+            missionManager.CompleteMission("market_run");
+            Assert(wallet.Cash == 175, "The follow-up mission should award its configured reward.");
+            passed += 9;
+
             // Integration: verify save/load restores player, wallet and inventory.
             PlayerPrefs.DeleteKey(SaveKey);
             PlayerPrefs.DeleteKey(BackupKey);
