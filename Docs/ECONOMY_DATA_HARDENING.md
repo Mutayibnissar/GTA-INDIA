@@ -91,3 +91,11 @@ Runtime source changes and the Editor self-test are committed to GitHub. They ha
 - Four business locations can be purchased using wallet cash. Each owned business accrues capped hourly income, including a maximum 24-hour offline window; revenue is collected through the business interaction.
 - Business records use a separate PlayerPrefs payload. They are not yet part of the main schema-v4 save envelope.
 - The Editor self-test includes timed contract failure, reputation rewards, business purchase, hourly accrual and revenue collection. The current source contains 79 assertions, none executed in this environment.
+
+
+## Unified save schema v5
+
+- Main local save payload now includes job records, reputation and owned-business records alongside player, inventory and mission state.
+- Save v5 uses a signature and retains the v4 and legacy v3 key fallback path.
+- Import paths sanitize duplicate/unknown job and business IDs, invalid timestamps, reputation and stored-income caps.
+- Schema-v4 migration and unified job/business restoration are covered by Editor assertions. The assertions remain unexecuted.
