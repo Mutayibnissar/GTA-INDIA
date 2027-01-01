@@ -300,3 +300,10 @@ Photoreal assets, animation, audio, NavMesh and crowd avoidance, realistic traff
 
 
 - Job HUD and board now show the live remaining deadline for the active contract. The Editor suite verifies the countdown while active and confirms it clears after completion.
+
+
+## Active job destination guidance
+
+- Each of the five starter job completion zones now has a floating world marker.
+- A marker appears only while its matching contract is active and hides after completion/failure; markers remain separate from the trigger collider.
+- The scene validator checks all five destination markers.
