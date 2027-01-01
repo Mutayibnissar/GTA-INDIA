@@ -290,3 +290,10 @@ Photoreal assets, animation, audio, NavMesh and crowd avoidance, realistic traff
 - Added a distinct completion trigger for each of the five starter jobs: Dal Lake Courier, Old City Market Runner, Garage Assistant, Shop Assistant and Private Driver.
 - Starter contracts now use individual cooldowns so the board naturally rotates through unlocked contracts rather than offering the same completed task repeatedly.
 - Scene validation now requires all five job destinations. The contract cooldown assertion is included in the 90-call Editor self-test suite.
+
+
+## District identity and traffic population
+
+- The generated blockout now includes three Dal Lake shikara silhouettes and five Chinar-inspired garden trees, using original procedural geometry and persistent material assets.
+- Ambient traffic has been increased to eight kinematic vehicles distributed across Boulevard and Old City routes. The scene validator requires all eight agents and their distance-LOD components.
+- Each of the five starter jobs now has a distinct completion destination; job cooldowns allow the board to rotate through unlocked work.
