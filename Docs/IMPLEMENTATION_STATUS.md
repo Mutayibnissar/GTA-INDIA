@@ -186,7 +186,7 @@ This checklist records code committed to `main`. **Implemented** means source co
 - Mission recovery permits only one active mission and clears invalid or duplicate accepted flags.
 - Vehicle damage settings now clamp to safe ranges; repair ignores NaN/infinite amounts and cannot raise condition above maximum health.
 - Added Editor self-test coverage for mission import sanitisation, single-active recovery, export isolation, prerequisite-cycle rejection and vehicle repair bounds.
-- The self-test now contains 64 authored assertions. They remain unexecuted until run inside Unity Editor.
+- The self-test now contains 74 authored assertions. They remain unexecuted until run inside Unity Editor.
 
 ## Vehicle and traffic scene-validation milestone
 
@@ -202,7 +202,7 @@ This checklist records code committed to `main`. **Implemented** means source co
 - Added a persistent starter job board with courier, market, garage, shop and driver contract definitions. Job acceptance, completion, failure, cooldown state and one-time cash payout are implemented; job records currently persist in a separate PlayerPrefs payload.
 - Added a job board interaction and a courier destination trigger to the generated greybox.
 - Added additive district scene streaming with load/unload hysteresis, plus an optional pedestrian Animator driver and a central ambience/music volume router.
-- Extended Editor self-tests to cover intersection reservation ordering and one-time job payouts. The source contains 64 assertion calls; none have been executed in Unity in this environment.
+- Extended Editor self-tests to cover intersection reservation ordering and one-time job payouts. The source contains 74 assertion calls; none have been executed in Unity in this environment.
 - Extended scene validation to require intersection controllers, a job board, a job completion trigger and a JobManager.
 
 ### Remaining limitations
@@ -235,3 +235,16 @@ Photoreal assets, animation, audio, NavMesh and crowd avoidance, realistic traff
 - Job persistence has moved to a v2 key and migrates existing v1 job records forward. The job board still needs a richer selection UI and multiple configured destinations.
 - Added a reusable `MissionObjectiveTrigger` for advancing the active mission objective or completing the mission when the player enters a configured trigger volume.
 - These changes are committed source code only. Unity compilation, Editor self-tests, scene wiring and Play Mode timing checks have not been run here.
+
+
+## Business ownership and contract progression milestone
+
+- Added four purchasable local businesses: Dal Waterfront Kahwa Stall, Old City Craft Kiosk, Neighbourhood Bakery Counter and Jhelum Tea House.
+- Business acquisition deducts the purchase price from the player wallet. Owned businesses accrue capped hourly revenue, including a maximum 24-hour offline accrual window, and the player must visit the business to collect earnings.
+- Business ownership and stored revenue persist in a separate PlayerPrefs payload. This is not yet merged into the main schema-v4 save envelope or a cloud-save system.
+- Added four business interaction points to the generated greybox and scene validation for the BusinessManager and all four locations.
+- Job contracts now enforce one active contract, UTC deadlines, automatic overdue failure, cooldowns and minimum reputation gates. Reputation changes are persisted, but no full reputation reward/level progression UI is wired yet.
+- Extended the existing world mission trigger to support intermediate objective checkpoints as well as final completion. Removed a duplicate MissionObjectiveTrigger class that would have caused ambiguous type resolution in Editor scripts.
+- WorldCellStreamer now checks whether a district scene is enabled in Build Settings before attempting additive loading. District cell scenes still need to be authored and configured.
+- Editor self-tests now contain 74 assertion calls, including timed-job failure and business purchase/accrual/collection checks. These are authored, not executed.
+- All work in this milestone is committed source code. Unity compilation, scene generation, self-tests, validator and Play Mode checks remain outstanding.
