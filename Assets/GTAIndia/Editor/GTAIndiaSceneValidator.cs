@@ -21,6 +21,7 @@ public static class GTAIndiaSceneValidator
         int cameraCount = Object.FindObjectsByType<Camera>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int wheelCount = Object.FindObjectsByType<WheelCollider>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int pedestrianCount = Object.FindObjectsByType<PedestrianWalker>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
+        int pedestrianAnimatorCount = Object.FindObjectsByType<PedestrianProceduralAnimator>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int trafficCount = Object.FindObjectsByType<TrafficVehicleAI>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int shopCount = Object.FindObjectsByType<ShopCounter>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int doorCount = Object.FindObjectsByType<BuildingDoor>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
