@@ -265,6 +265,7 @@ namespace GTAIndia.Gameplay
                 mission.reward = Mathf.Max(0, mission.reward);
                 mission.failureReason = mission.failureReason ?? string.Empty;
                 if (mission.completed) { mission.failed = false; mission.accepted = false; }
+                else if (mission.failed) mission.accepted = false;
                 if (!ids.Add(mission.id))
                 {
                     missions.RemoveAt(i);
