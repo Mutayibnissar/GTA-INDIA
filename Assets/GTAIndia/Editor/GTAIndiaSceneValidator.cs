@@ -30,6 +30,7 @@ public static class GTAIndiaSceneValidator
         int distanceLodCount = Object.FindObjectsByType<WorldDistanceLod>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int jobBoardCount = Object.FindObjectsByType<JobBoardInteractable>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int jobTriggerCount = Object.FindObjectsByType<JobCompletionTrigger>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
+        int jobMarkerCount = Object.FindObjectsByType<JobDestinationMarker>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int businessCount = Object.FindObjectsByType<BusinessInteractable>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int missionNpcCount = Object.FindObjectsByType<NPCDialogue>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int pickupCount = Object.FindObjectsByType<ParcelPickup>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
@@ -47,6 +48,7 @@ public static class GTAIndiaSceneValidator
         if (intersectionCount < 2) issues.Add("Expected two traffic intersection controllers; found " + intersectionCount + ".");
         if (jobBoardCount < 1) issues.Add("No interactive job board found.");
         if (jobTriggerCount < 5) issues.Add("Expected five job contract destinations; found " + jobTriggerCount + ".");
+        if (jobMarkerCount < 5) issues.Add("Expected five active-contract destination markers; found " + jobMarkerCount + ".");
         if (businessCount < 4) issues.Add("Expected four purchasable business locations; found " + businessCount + ".");
         if (missionNpcCount < 2) issues.Add("Expected at least two mission-giver NPCs; found " + missionNpcCount + ".");
         if (pickupCount < 3) issues.Add("Expected at least three mission pickup objects; found " + pickupCount + ".");
@@ -108,7 +110,7 @@ public static class GTAIndiaSceneValidator
         {
             Debug.Log("[GTA-INDIA] Scene validation passed. Cameras: " + cameraCount +
                       ", WheelColliders: " + wheelCount + ", pedestrians: " + pedestrianCount +
-                      ", traffic agents: " + trafficCount + ", intersections: " + intersectionCount + ", crossings: " + crossingCount + ", distance LOD: " + distanceLodCount + ", job boards: " + jobBoardCount + ", shops: " + shopCount + ", businesses: " + businessCount + ", world cells: " + (streamer != null ? streamer.ConfiguredCellCount : 0) + ", doors: " + doorCount + ", mission givers: " + missionNpcCount + ", pickups: " + pickupCount + ".");
+                      ", traffic agents: " + trafficCount + ", intersections: " + intersectionCount + ", crossings: " + crossingCount + ", distance LOD: " + distanceLodCount + ", job boards: " + jobBoardCount + ", job markers: " + jobMarkerCount + ", shops: " + shopCount + ", businesses: " + businessCount + ", world cells: " + (streamer != null ? streamer.ConfiguredCellCount : 0) + ", doors: " + doorCount + ", mission givers: " + missionNpcCount + ", pickups: " + pickupCount + ".");
         }
         else
         {
