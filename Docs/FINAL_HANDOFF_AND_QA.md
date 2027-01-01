@@ -9,6 +9,7 @@ Committed foundations include:
 - A generated district blockout with waterfront, Boulevard corridor, market, Old City, residential/garden and commercial landmarks.
 - Waypoint pedestrian and traffic prototypes, timed signals and a basic police response.
 - Dialogue, interaction, shops, wallet, inventory, mission progression, checkpoints, local save/load, health, wanted level, day/night, rain and HUD.
+- Starter timed job contracts and four purchasable businesses with capped revenue collection.
 - Editor scene validation and an Editor self-test menu for economy, persistence, mission, vehicle-condition, traffic and pedestrian checks.
 
 ## Required Unity project setup
@@ -21,7 +22,7 @@ Committed foundations include:
 6. Run Tools → GTA India → Generate Srinagar Greybox.
 7. Open `Assets/GTAIndia/Scenes/Srinagar_Greybox.unity`.
 8. Run Tools → GTA India → Validate Current Scene and resolve all reported errors.
-9. Run Tools → GTA India → Run Economy & Save Self-Tests. Record the actual pass/fail result and Unity version; the source currently contains 56 assertions, but these assertions have not been executed in this environment.
+9. Run Tools → GTA India → Run Economy & Save Self-Tests. Record the actual pass/fail result and Unity version; the source currently contains 74 assertions, but these assertions have not been executed in this environment.
 10. Enter Play Mode and complete the acceptance checks below.
 
 ## Minimum acceptance checks
@@ -65,7 +66,7 @@ Committed foundations include:
 - The city is a compact fictionalized blockout, not a detailed or surveyed Srinagar world.
 - Characters, vehicles, buildings, roads, signals and UI are placeholders.
 - Traffic and pedestrian behaviours are lightweight waypoint prototypes, not production navigation or traffic simulation.
-- The project still lacks a complete crime/combat loop, broad mission campaign, rich NPC schedules, interiors, full economy, audio/animation pipeline, world streaming, multiplayer and Android optimisation.
+- The project still lacks a complete crime/combat loop, broad mission campaign, rich NPC schedules, interiors, complete economy, production audio/animation pipeline, configured district world streaming, multiplayer and Android optimisation.
 - No Unity Editor is available in this execution environment. Compilation, scene generation, self-tests, Play Mode, profiling and Windows builds therefore remain unverified.
 
 ## Definition of done
