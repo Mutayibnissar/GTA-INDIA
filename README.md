@@ -56,7 +56,6 @@ Assets/GTAIndia/
     World/MissionObjectiveTrigger.cs
     World/ParcelPickup.cs
     World/WorldCellStreamer.cs
-    World/WorldDistanceLod.cs
     World/WorldAudioManager.cs
     Animation/PedestrianAnimationDriver.cs
     World/TimeOfDayController.cs
