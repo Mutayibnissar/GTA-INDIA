@@ -165,6 +165,14 @@ This checklist records code committed to `main`. **Implemented** means source co
 - The Editor self-test now includes traffic signal phase/countdown and route-configuration assertions (46 assertions authored in total).
 - These changes are committed. Unity Editor compilation and Play Mode testing remain pending; no traffic-driving behaviour is marked verified.
 
+## Pedestrian route and lifecycle milestone
+
+- Pedestrian route configuration now filters null waypoint references and safely accepts empty routes without permanently disabling the component.
+- Movement settings and dwell-time ranges are clamped to safe values.
+- Player lookup is retried when needed, and route validity is checked before movement to avoid stale waypoint references.
+- Added Editor self-test coverage for valid and empty pedestrian route configuration.
+- Unity Play Mode movement, crowd density and collision avoidance still require in-engine tuning.
+
 ## Mission and vehicle-condition hardening milestone
 
 - Mission registration, lookup and import now sanitize null/blank records, duplicate IDs, missing text and negative rewards.
