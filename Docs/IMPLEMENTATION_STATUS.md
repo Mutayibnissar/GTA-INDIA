@@ -165,6 +165,11 @@ This checklist records code committed to `main`. **Implemented** means source co
 - The Editor self-test now includes traffic signal phase/countdown and route-configuration assertions (46 assertions authored in total).
 - These changes are committed. Unity Editor compilation and Play Mode testing remain pending; no traffic-driving behaviour is marked verified.
 
+## Pedestrian scene-validation milestone
+
+- The Editor scene validator now checks every PedestrianWalker route for an empty waypoint list and missing waypoint references, in addition to its existing vehicle and traffic checks.
+- This is a committed static scene check; generated-scene validation has not yet been executed in Unity.
+
 ## Pedestrian route and lifecycle milestone
 
 - Pedestrian route configuration now filters null waypoint references and safely accepts empty routes without permanently disabling the component.
