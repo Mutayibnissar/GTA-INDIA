@@ -39,6 +39,36 @@ namespace GTAIndia.Gameplay
         private const string SaveKey = "GTAIndia_Jobs_v2";
         private const string LegacySaveKey = "GTAIndia_Jobs_v1";
         public IReadOnlyList<JobDefinition> Jobs => jobs;
+        public List<JobRecord> ExportRecords()
+        {
+            List<JobRecord> copy = new List<JobRecord>();
+            foreach (JobRecord record in records) if (record != null)
+                copy.Add(new JobRecord { id = record.id, status = record.status, completions = record.completions,
+                    acceptedUtcTicks = record.acceptedUtcTicks, nextAvailableUtcTicks = record.nextAvailableUtcTicks });
+            return copy;
+        }
+        public void ImportRecords(List<JobRecord> saved, int reputation)
+        {
+            records = new List<JobRecord>();
+            HashSet<string> seen = new HashSet<string>(StringComparer.Ordinal);
+            bool activeKept = false;
+            if (saved != null) foreach (JobRecord source in saved)
+            {
+                if (source == null || string.IsNullOrWhiteSpace(source.id) || !seen.Add(source.id) || GetJob(source.id) == null) continue;
+                JobStatus status = Enum.IsDefined(typeof(JobStatus), source.status) ? source.status : JobStatus.Available;
+                if (status == JobStatus.Active)
+                {
+                    if (activeKept) status = JobStatus.Failed;
+                    else activeKept = true;
+                }
+                records.Add(new JobRecord { id = source.id, status = status,
+                    completions = Mathf.Max(0, source.completions),
+                    acceptedUtcTicks = status == JobStatus.Active && source.acceptedUtcTicks > 0 && source.acceptedUtcTicks <= DateTime.UtcNow.Ticks ? source.acceptedUtcTicks : 0,
+                    nextAvailableUtcTicks = Math.Max(0, source.nextAvailableUtcTicks) });
+            }
+            playerReputation = Mathf.Max(0, reputation);
+            ExpireOverdueJobs(); Save();
+        }
         public int PlayerReputation => playerReputation;
         public string ActiveJobId
         {
