@@ -11,6 +11,7 @@ using GTAIndia.Core;
 using GTAIndia.Player;
 using GTAIndia.Vehicles;
 using GTAIndia.UI;
+using GTAIndia.Animation;
 
 public static class GTAIndiaSceneValidator
 {
