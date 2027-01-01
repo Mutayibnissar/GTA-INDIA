@@ -196,6 +196,10 @@ namespace GTAIndia.Gameplay
                         !seen.Add(record.id) || GetJob(record.id) == null) continue;
                     record.completions = Mathf.Max(0, record.completions);
                     if (!Enum.IsDefined(typeof(JobStatus), record.status)) record.status = JobStatus.Available;
+                    if (record.status == JobStatus.Active &&
+                        (record.acceptedUtcTicks <= 0 || record.acceptedUtcTicks > DateTime.UtcNow.Ticks))
+                        record.acceptedUtcTicks = DateTime.UtcNow.Ticks;
+                    if (record.nextAvailableUtcTicks < 0) record.nextAvailableUtcTicks = 0;
                     records.Add(record);
                 }
                 playerReputation = Mathf.Max(0, data.reputation);
