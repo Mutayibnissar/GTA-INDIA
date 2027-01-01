@@ -4,6 +4,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.IO;
+using System.Collections.Generic;
 using GTAIndia.Player;
 using GTAIndia.CameraSystem;
 using GTAIndia.Core;
@@ -812,6 +813,11 @@ public static class SrinagarGreyboxBuilder
             pedestrian.AddComponent<WorldDistanceLod>().Configure(player.transform);
         }
 
+        // Split static district geometry into additive cell scenes; keep runtime agents and systems in the bootstrap scene.
+        WorldCellDefinition[] worldCells = GenerateWorldCellScenes(world.transform, scene);
+        var worldStreamer = world.AddComponent<WorldCellStreamer>();
+        worldStreamer.Configure(player.transform, worldCells);
+
         var policeCar = new GameObject("Police_Response_Prototype");
         policeCar.transform.SetParent(world.transform);
         policeCar.transform.position = new Vector3(100f, 0.325f, 27f);
@@ -911,11 +917,96 @@ public static class SrinagarGreyboxBuilder
 
     private static Material MakeMaterial(string name, Color color)
     {
+        EnsureFolder(Root, "Materials");
+        string path = Root + "/Materials/" + name.Replace(" ", "_") + ".mat";
+        Material material = AssetDatabase.LoadAssetAtPath<Material>(path);
         Shader shader = Shader.Find("Universal Render Pipeline/Lit");
         if (shader == null) shader = Shader.Find("Standard");
-        var material = new Material(shader) { name = name };
+        if (material == null)
+        {
+            material = new Material(shader) { name = name };
+            AssetDatabase.CreateAsset(material, path);
+        }
+        material.shader = shader;
         material.color = color;
+        EditorUtility.SetDirty(material);
         return material;
+    }
+
+    private static WorldCellDefinition[] GenerateWorldCellScenes(Transform worldRoot, Scene mainScene)
+    {
+        EnsureFolder(SceneFolder, "Cells");
+        string[] names = { "Srinagar_Central_Cell", "Srinagar_Waterfront_Cell", "Srinagar_OldCity_Cell",
+            "Srinagar_Garden_Cell", "Srinagar_Riverfront_Cell" };
+        var grouped = new Dictionary<string, List<GameObject>>();
+        foreach (string name in names) grouped[name] = new List<GameObject>();
+
+        var candidates = new List<GameObject>();
+        for (int i = 0; i < worldRoot.childCount; i++)
+        {
+            GameObject child = worldRoot.GetChild(i).gameObject;
+            if (child.name == "Terrain_Base" || child.name == "Rain_Particles") continue;
+            if (child.GetComponent<Renderer>() == null || child.GetComponents<MonoBehaviour>().Length > 0) continue;
+            candidates.Add(child);
+        }
+
+        foreach (GameObject item in candidates)
+        {
+            Vector3 p = item.transform.position;
+            string cell = p.z >= 35f ? names[1] :
+                (p.x <= -80f && p.z <= -55f) ? names[2] :
+                (p.x >= 75f && p.z <= -100f) ? names[3] :
+                (p.x >= 120f && p.z >= -60f && p.z <= 0f) ? names[4] : names[0];
+            grouped[cell].Add(item);
+        }
+
+        WorldCellDefinition[] definitions = new WorldCellDefinition[names.Length];
+        Vector3[] centres =
+        {
+            new Vector3(0f, 0f, -40f), new Vector3(0f, 0f, 45f),
+            new Vector3(-125f, 0f, -85f), new Vector3(100f, 0f, -135f),
+            new Vector3(145f, 0f, -35f)
+        };
+
+        for (int i = 0; i < names.Length; i++)
+        {
+            Scene cellScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+            SceneManager.SetActiveScene(cellScene);
+            GameObject cellRoot = new GameObject(names[i]);
+            foreach (GameObject item in grouped[names[i]])
+            {
+                item.transform.SetParent(null, true);
+                SceneManager.MoveGameObjectToScene(item, cellScene);
+                item.transform.SetParent(cellRoot.transform, true);
+                GameObjectUtility.SetStaticEditorFlags(item, StaticEditorFlags.BatchingStatic);
+            }
+
+            string path = SceneFolder + "/Cells/" + names[i] + ".unity";
+            EditorSceneManager.MarkSceneDirty(cellScene);
+            EditorSceneManager.SaveScene(cellScene, path);
+            SceneManager.SetActiveScene(mainScene);
+            EditorSceneManager.CloseScene(cellScene, true);
+
+            definitions[i] = new WorldCellDefinition
+            {
+                sceneName = names[i],
+                centre = centres[i],
+                loadRadius = 125f,
+                unloadRadius = 180f
+            };
+        }
+
+        List<EditorBuildSettingsScene> buildScenes = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
+        string[] paths = new string[names.Length + 1];
+        paths[0] = ScenePath;
+        for (int i = 0; i < names.Length; i++)
+            paths[i + 1] = SceneFolder + "/Cells/" + names[i] + ".unity";
+        foreach (string path in paths)
+            if (!buildScenes.Exists(x => x.path == path))
+                buildScenes.Add(new EditorBuildSettingsScene(path, true));
+        EditorBuildSettings.scenes = buildScenes.ToArray();
+        AssetDatabase.SaveAssets();
+        return definitions;
     }
 
     private static GameObject Cube(string name, Vector3 position, Vector3 scale, Material material, Transform parent)
