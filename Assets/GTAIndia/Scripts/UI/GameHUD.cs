@@ -72,7 +72,8 @@ namespace GTAIndia.UI
                 GUI.Label(new Rect(30f, 152f, width - 28f, 20f), "REPUTATION  " + jobs.PlayerReputation);
                 JobDefinition activeJob = jobs.GetJob(jobs.ActiveJobId);
                 GUI.Label(new Rect(30f, 174f, width - 28f, 20f),
-                    activeJob != null ? "CONTRACT  " + activeJob.title : "CONTRACT  None");
+                    activeJob != null ? "CONTRACT  " + activeJob.title + "  |  " +
+                    Mathf.CeilToInt(jobs.GetRemainingSeconds(activeJob.id) / 60f) + "m left" : "CONTRACT  None");
             }
             if (missions != null && missions.ActiveMission != null)
             {
