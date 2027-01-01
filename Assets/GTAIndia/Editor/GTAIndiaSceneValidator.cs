@@ -46,7 +46,7 @@ public static class GTAIndiaSceneValidator
         if (signalCount < 2) issues.Add("Expected two traffic signals; found " + signalCount + ".");
         if (intersectionCount < 2) issues.Add("Expected two traffic intersection controllers; found " + intersectionCount + ".");
         if (jobBoardCount < 1) issues.Add("No interactive job board found.");
-        if (jobTriggerCount < 1) issues.Add("No job completion trigger found.");
+        if (jobTriggerCount < 5) issues.Add("Expected five job contract destinations; found " + jobTriggerCount + ".");
         if (businessCount < 4) issues.Add("Expected four purchasable business locations; found " + businessCount + ".");
         if (missionNpcCount < 2) issues.Add("Expected at least two mission-giver NPCs; found " + missionNpcCount + ".");
         if (pickupCount < 3) issues.Add("Expected at least three mission pickup objects; found " + pickupCount + ".");
