@@ -359,6 +359,7 @@ public static class SrinagarGreyboxBuilder
             npc.GetComponent<Renderer>().sharedMaterial = (i % 2 == 0) ? buildingA : buildingB;
             var walker = npc.AddComponent<PedestrianWalker>();
             walker.Configure(promenadeRoute, i % promenadeRoute.Length);
+            npc.AddComponent<WorldDistanceLod>().Configure(player.transform);
         }
 
         // A smaller market-lane walking loop.
@@ -388,6 +389,7 @@ public static class SrinagarGreyboxBuilder
             npc.GetComponent<Renderer>().sharedMaterial = (i % 2 == 0) ? buildingB : buildingA;
             var walker = npc.AddComponent<PedestrianWalker>();
             walker.Configure(marketRoute, i);
+            npc.AddComponent<WorldDistanceLod>().Configure(player.transform);
         }
 
         // Two simple kinematic traffic cars follow a loop along the Boulevard blockout.
@@ -430,6 +432,7 @@ public static class SrinagarGreyboxBuilder
             trafficCabin.GetComponent<Renderer>().sharedMaterial = roof;
             var trafficAI = trafficCar.AddComponent<TrafficVehicleAI>();
             trafficAI.Configure(trafficRoute, start, 6.5f + i * 1.2f);
+            trafficCar.AddComponent<WorldDistanceLod>().Configure(player.transform, 260f, 220f);
         }
 
         // Old City bazaar pedestrian route adds life beyond the waterfront and market square.
@@ -455,6 +458,7 @@ public static class SrinagarGreyboxBuilder
             npc.transform.localScale = new Vector3(0.48f, 0.9f, 0.48f);
             npc.GetComponent<Renderer>().sharedMaterial = (i % 2 == 0) ? buildingA : buildingB;
             npc.AddComponent<PedestrianWalker>().Configure(oldCityPedestrianRoute, i);
+            npc.AddComponent<WorldDistanceLod>().Configure(player.transform);
         }
 
         Transform[] gardenPedestrianRoute = new Transform[4];
@@ -479,6 +483,7 @@ public static class SrinagarGreyboxBuilder
             npc.transform.localScale = new Vector3(0.48f, 0.9f, 0.48f);
             npc.GetComponent<Renderer>().sharedMaterial = (i % 2 == 0) ? buildingB : buildingA;
             npc.AddComponent<PedestrianWalker>().Configure(gardenPedestrianRoute, i);
+            npc.AddComponent<WorldDistanceLod>().Configure(player.transform);
         }
 
         // Old City traffic lane uses its own signal and route.
@@ -511,6 +516,7 @@ public static class SrinagarGreyboxBuilder
             trafficChassis.transform.localScale = new Vector3(1.8f, 0.55f, 3.5f);
             trafficChassis.GetComponent<Renderer>().sharedMaterial = i == 0 ? buildingB : buildingA;
             trafficCar.AddComponent<TrafficVehicleAI>().Configure(oldCityTrafficRoute, start, 5.2f + i * 0.8f);
+            trafficCar.AddComponent<WorldDistanceLod>().Configure(player.transform, 260f, 220f);
         }
 
         // Dialogue, mission-giver and market shop anchors.
@@ -714,6 +720,7 @@ public static class SrinagarGreyboxBuilder
             var walker = pedestrian.AddComponent<PedestrianWalker>();
             walker.Configure(boulevardPedestrianCrossingRoute, i == 0 ? 0 : 2);
             walker.SetCrossing(boulevardCrossing);
+            pedestrian.AddComponent<WorldDistanceLod>().Configure(player.transform);
         }
 
         var oldCityCrossingObject = new GameObject("OldCity_Pedestrian_Crossing");
@@ -745,6 +752,7 @@ public static class SrinagarGreyboxBuilder
             var walker = pedestrian.AddComponent<PedestrianWalker>();
             walker.Configure(oldCityCrossingRoute, i == 0 ? 0 : 2);
             walker.SetCrossing(oldCityCrossing);
+            pedestrian.AddComponent<WorldDistanceLod>().Configure(player.transform);
         }
 
         var policeCar = new GameObject("Police_Response_Prototype");
