@@ -12,7 +12,7 @@ An original India-inspired open-world action-adventure game. The first prototype
 - **Core loop:** explore on foot, enter and drive vehicles, interact with residents, complete objectives, shop and explore enterable interiors.
 - **Visual target:** realistic third-person 3D, developed in greybox-to-art stages.
 
-This repository contains an early gameplay-code foundation and an Editor-generated test environment. It is **not yet a finished game or a complete Unity project**.
+The repository includes a Unity 6 project manifest and editor baseline, gameplay source and an Editor-generated district workflow. It is **not yet a finished or runtime-verified game**; generated scenes and release QA still need to be run in Unity.
 
 ## Repository structure
 
@@ -68,13 +68,13 @@ Docs/
 
 ## Getting started
 
-1. Install Unity 6 with the **3D (URP)** project template.
-2. Create a new Unity project and copy this repository's `Assets/GTAIndia` folder into its `Assets` directory.
+1. Install **Unity 6.0.23f1** with the Windows Build Support module.
+2. Clone this repository and open the repository root in Unity Hub as a project. The package manifest installs the Universal Render Pipeline dependency.
 3. In **Edit → Project Settings → Player → Other Settings**, set **Active Input Handling** to **Both** or **Input Manager (Old)**. The prototype uses Unity's legacy `Input` API.
-4. Wait for Unity to compile. Choose **Tools → GTA India → Generate Srinagar Greybox**.
-5. Open `Assets/GTAIndia/Scenes/Srinagar_Greybox.unity`, run **Tools → GTA India → Validate Current Scene**, then press Play. The greybox generator is designed to create five additive district cell scenes under `Assets/GTAIndia/Scenes/Cells` and register them in Build Settings.
-6. Follow `Docs/SRINAGAR_GREYBOX_SETUP.md` for controls and the guided gameplay loop.
-7. Track implementation and pending Unity QA in `Docs/IMPLEMENTATION_STATUS.md`.
+4. Wait for Unity to resolve packages and compile scripts. Choose **Tools → GTA India → Generate Srinagar Greybox**.
+5. The generator creates the bootstrap scene, persistent materials and five additive district cell scenes, then registers the scenes in Build Settings. Open `Assets/GTAIndia/Scenes/Srinagar_Greybox.unity`.
+6. Run **Tools → GTA India → Validate Current Scene**, then run **Tools → GTA India → Run Economy & Save Self-Tests**. Record the actual Unity Console results before treating the project as verified.
+7. Follow `Docs/SRINAGAR_GREYBOX_SETUP.md` for controls and the guided gameplay loop. Track remaining QA in `Docs/IMPLEMENTATION_STATUS.md`.
 
 ## Prototype controls
 
