@@ -22,7 +22,7 @@ namespace GTAIndia.Gameplay
                 JobDefinition active = manager.GetJob(manager.ActiveJobId);
                 string activeMessage = active != null
                     ? "Active contract: " + active.title + "\n" + active.description +
-                      "\nTime limit: " + active.durationMinutes + " minutes. Complete its marked destination."
+                      "\nTime remaining: " + Mathf.CeilToInt(manager.GetRemainingSeconds(active.id) / 60f) + " minutes. Complete its marked destination."
                     : "You already have an active contract. Complete or fail it before accepting another.";
                 DialogueUI.Instance?.Show(boardName, activeMessage);
                 return;
