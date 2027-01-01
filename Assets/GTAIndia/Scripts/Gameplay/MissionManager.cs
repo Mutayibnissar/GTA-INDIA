@@ -12,6 +12,7 @@ namespace GTAIndia.Gameplay
         public string title;
         public string description;
         public string objective;
+        public string initialObjective;
         public int reward;
         public bool accepted;
         public bool completed;
@@ -136,6 +137,8 @@ namespace GTAIndia.Gameplay
         {
             MissionState mission = GetMission(id);
             if (!CanStart(mission)) return;
+            if (mission.failed && !string.IsNullOrEmpty(mission.initialObjective))
+                mission.objective = mission.initialObjective;
             mission.accepted = true;
             mission.failed = false;
             mission.failureReason = string.Empty;
@@ -264,6 +267,8 @@ namespace GTAIndia.Gameplay
                 mission.objective = mission.objective ?? string.Empty;
                 mission.reward = Mathf.Max(0, mission.reward);
                 mission.failureReason = mission.failureReason ?? string.Empty;
+                mission.initialObjective = string.IsNullOrWhiteSpace(mission.initialObjective)
+                    ? (mission.objective ?? string.Empty) : mission.initialObjective;
                 if (mission.completed) { mission.failed = false; mission.accepted = false; }
                 else if (mission.failed) mission.accepted = false;
                 if (!ids.Add(mission.id))
