@@ -64,6 +64,8 @@ namespace GTAIndia.City
             }
         }
 
+        public bool OwnsReservation(TrafficVehicleAI vehicle) => vehicle != null && owner == vehicle;
+
         public bool IsInsideConflictZone(Vector3 position)
         {
             Vector3 delta = position - Centre;
