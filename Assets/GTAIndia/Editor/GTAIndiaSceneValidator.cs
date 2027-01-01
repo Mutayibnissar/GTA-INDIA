@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using GTAIndia.City;
 using GTAIndia.Gameplay;
 using GTAIndia.Interaction;
@@ -19,6 +21,8 @@ public static class GTAIndiaSceneValidator
     public static void Validate()
     {
         var issues = new List<string>();
+        if (!(GraphicsSettings.defaultRenderPipeline is UniversalRenderPipelineAsset))
+            issues.Add("The project is not configured with an active Universal Render Pipeline asset. Run the greybox generator first.");
         int cameraCount = Object.FindObjectsByType<Camera>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int wheelCount = Object.FindObjectsByType<WheelCollider>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int pedestrianCount = Object.FindObjectsByType<PedestrianWalker>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
