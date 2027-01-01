@@ -370,6 +370,28 @@ public static class GTAIndiaEconomySelfTest
                 "Legacy save migration should preserve wallet and inventory.");
             passed += 2;
 
+            // Schema v4 migration into the unified schema v5 save format.
+            PlayerPrefs.DeleteKey(SaveKey);
+            PlayerPrefs.DeleteKey(BackupKey);
+            GameSaveData versionFour = new GameSaveData
+            {
+                schemaVersion = 4,
+                saveSignature = "GTAINDIA_SAVE_V4",
+                x = 7f, y = 2f, z = 9f,
+                rotX = 0f, rotY = 0f, rotZ = 0f, rotW = 1f,
+                cash = 654,
+                health = 90f,
+                timeOfDay = 0.4f,
+                inventory = new List<InventoryEntry>(),
+                missions = new List<MissionState>()
+            };
+            PlayerPrefs.SetString("GTAIndia_Save_v4", JsonUtility.ToJson(versionFour));
+            PlayerPrefs.Save();
+            Assert(saveSystem.Load(), "A valid schema-v4 save should migrate and load.");
+            Assert(wallet.Cash == 654 && Mathf.Abs(player.position.x - 7f) < 0.001f,
+                "Schema-v4 migration should preserve player position and cash.");
+            passed += 2;
+
             Debug.Log("[GTA-INDIA] Economy/save self-tests passed: " + passed + " assertions.");
             EditorUtility.DisplayDialog("GTA-INDIA Self-Tests", "Passed " + passed +
                 " economy and save assertions. Run this after opening the project in Unity.", "OK");
