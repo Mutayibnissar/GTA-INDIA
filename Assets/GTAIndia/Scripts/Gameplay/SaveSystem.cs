@@ -112,7 +112,7 @@ namespace GTAIndia.Gameplay
             {
                 PlayerPrefs.SetString(BackupKey, PlayerPrefs.GetString(SaveKey));
             }
-            else if (!PlayerPrefs.HasKey(BackupKey))
+            else if (!IsStoredSaveValid(BackupKey))
             {
                 string[] legacyKeys = { LegacySaveKey, LegacyBackupKey, OlderLegacySaveKey };
                 foreach (string legacyKey in legacyKeys)
@@ -219,6 +219,13 @@ namespace GTAIndia.Gameplay
             data = null;
             if (!PlayerPrefs.HasKey(key)) return false;
             return TryDeserialize(PlayerPrefs.GetString(key), out data) && IsValid(data);
+        }
+
+        private static bool IsStoredSaveValid(string key)
+        {
+            if (!PlayerPrefs.HasKey(key)) return false;
+            GameSaveData stored;
+            return TryDeserialize(PlayerPrefs.GetString(key), out stored) && IsValid(stored);
         }
 
         private static bool TryDeserialize(string json, out GameSaveData data)
