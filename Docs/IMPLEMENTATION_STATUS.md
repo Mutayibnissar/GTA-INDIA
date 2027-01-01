@@ -186,7 +186,7 @@ This checklist records code committed to `main`. **Implemented** means source co
 - Mission recovery permits only one active mission and clears invalid or duplicate accepted flags.
 - Vehicle damage settings now clamp to safe ranges; repair ignores NaN/infinite amounts and cannot raise condition above maximum health.
 - Added Editor self-test coverage for mission import sanitisation, single-active recovery, export isolation, prerequisite-cycle rejection and vehicle repair bounds.
-- The self-test now contains 65 authored assertions. They remain unexecuted until run inside Unity Editor.
+- The self-test now contains 64 authored assertions. They remain unexecuted until run inside Unity Editor.
 
 ## Vehicle and traffic scene-validation milestone
 
@@ -202,7 +202,7 @@ This checklist records code committed to `main`. **Implemented** means source co
 - Added a persistent starter job board with courier, market, garage, shop and driver contract definitions. Job acceptance, completion, failure, cooldown state and one-time cash payout are implemented; job records currently persist in a separate PlayerPrefs payload.
 - Added a job board interaction and a courier destination trigger to the generated greybox.
 - Added additive district scene streaming with load/unload hysteresis, plus an optional pedestrian Animator driver and a central ambience/music volume router.
-- Extended Editor self-tests to cover intersection reservation ordering and one-time job payouts. The source contains 65 assertion calls; none have been executed in Unity in this environment.
+- Extended Editor self-tests to cover intersection reservation ordering and one-time job payouts. The source contains 64 assertion calls; none have been executed in Unity in this environment.
 - Extended scene validation to require intersection controllers, a job board, a job completion trigger and a JobManager.
 
 ### Remaining limitations
