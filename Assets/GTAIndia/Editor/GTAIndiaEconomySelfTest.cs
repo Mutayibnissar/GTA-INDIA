@@ -227,9 +227,10 @@ public static class GTAIndiaEconomySelfTest
             Assert(jobManager.Complete("courier_dal"), "An active job should complete successfully.");
             Assert(wallet.Cash == cashBeforeJob + 300, "Completing a job should pay its configured reward.");
             Assert(jobManager.PlayerReputation == 1, "Completing the courier job should award reputation.");
+            Assert(!jobManager.CanAccept("courier_dal"), "A completed contract must respect its cooldown.");
             Assert(!jobManager.CanAccept("driver_hire"), "A reputation-locked job must remain unavailable.");
             Assert(!jobManager.Complete("courier_dal"), "A completed job must never pay twice.");
-            passed += 8;
+            passed += 9;
             Assert(jobManager.Accept("market_runner"), "A second available contract should be accepted after completion.");
             JobRecord timedRecord = jobManager.GetRecord("market_runner");
             timedRecord.acceptedUtcTicks = DateTime.UtcNow.Subtract(TimeSpan.FromHours(1)).Ticks;
