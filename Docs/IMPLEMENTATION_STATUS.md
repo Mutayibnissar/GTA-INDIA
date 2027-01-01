@@ -209,7 +209,7 @@ This checklist records code committed to `main`. **Implemented** means source co
 
 - Junction reservations currently serialize one conflict zone; they do not yet model compatible turn movements, separate stop-line geometry, lane-specific signal phases or pedestrian signal priority.
 - Job definitions are starter data and the courier destination is a single greybox contract. There is not yet a complete job UI, timed task simulation, reputation progression or integrated job state in the main schema-v4 save envelope.
-- WorldCellStreamer is a configurable runtime component; no district cell scenes are authored or assigned yet, so streaming is not active until those scenes are created and added to Build Settings.
+- WorldCellStreamer is now configured by the greybox builder. Running Generate Srinagar Greybox is designed to split static geometry into five additive district cell scenes, create persistent material assets and add the scenes to Build Settings. The generated scenes are not checked into the repository because Unity Editor has not been run here; runtime streaming remains unverified.
 - The audio router and Animator driver are integration points; no production audio clips, mixer asset, character rigs or animation controllers are included.
 - Full LOD, pooling, pathfinding, crowd schedules, vehicle lane changing, mission branches, production art and platform profiling remain future implementation work.
 
@@ -245,7 +245,7 @@ Photoreal assets, animation, audio, NavMesh and crowd avoidance, realistic traff
 - Added four business interaction points to the generated greybox and scene validation for the BusinessManager and all four locations.
 - Job contracts now enforce one active contract, UTC deadlines, automatic overdue failure, cooldowns and minimum reputation gates. Completed jobs now award reputation, which unlocks higher-tier contracts; reputation changes are persisted. A full reputation level progression UI is still pending.
 - Extended the existing world mission trigger to support intermediate objective checkpoints as well as final completion. Removed a duplicate MissionObjectiveTrigger class that would have caused ambiguous type resolution in Editor scripts.
-- WorldCellStreamer now checks whether a district scene is enabled in Build Settings before attempting additive loading. District cell scenes still need to be authored and configured.
+- WorldCellStreamer checks Build Settings before loading. The Editor builder now generates five district cell scenes (Central, Waterfront, Old City, Garden and Riverfront), assigns load/unload radii and registers them in Build Settings. The builder and streaming flow still require Unity Editor execution and Play Mode verification.
 - Editor self-tests now contain 89 assertion calls, including timed-job failure and business purchase/accrual/collection checks. These are authored, not executed.
 - All work in this milestone is committed source code. Unity compilation, scene generation, self-tests, validator and Play Mode checks remain outstanding.
 
@@ -275,3 +275,11 @@ Photoreal assets, animation, audio, NavMesh and crowd avoidance, realistic traff
 - World audio routing is now attached to the generated scene with separate ambience and music sources. No production audio clips are included.
 - Scene validator now checks crossing controllers, four mission stage/destination triggers, ambient agent LOD and the four businesses.
 - The Editor self-test contains 89 authored assertions, including schema-v4 migration, unified job/business restoration, mission retry and pedestrian signal compliance. Not executed in Unity.
+
+
+## Additive district scene generation
+
+- The greybox builder now saves its generated materials as reusable .mat assets so multiple scenes can reference them safely.
+- Static renderable geometry is partitioned into five additive cell scenes; gameplay agents, interactables, global systems and the terrain base remain in the bootstrap scene.
+- The builder configures the WorldCellStreamer, sets the bootstrap scene first in Build Settings and registers the five cell scenes.
+- The generated cell scenes are build outputs of the Editor menu, not checked-in scene assets. This workflow has not yet been executed in Unity; verify cross-scene material references, collision continuity, load/unload transitions and memory behaviour before release.
