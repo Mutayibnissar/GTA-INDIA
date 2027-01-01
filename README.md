@@ -43,6 +43,7 @@ Assets/GTAIndia/
     Gameplay/SaveSystem.cs
     Gameplay/JobManager.cs
     Gameplay/JobDestinationMarker.cs
+    Gameplay/MissionFailureTrigger.cs
     Gameplay/BusinessManager.cs
     Gameplay/ShopCounter.cs
     Gameplay/Wallet.cs
@@ -110,7 +111,7 @@ Docs/
 - Eight kinematic traffic agents across Boulevard and Old City routes, two timed signals, junction reservations, deceleration, basic vehicle spacing and distance-based LOD.
 - NPC dialogue, interaction prompts, five purchase counters across the market/commercial district, five job contract destinations, wallet and inventory.
 - Three enterable placeholder interiors with paired entry/exit interactions.
-- Three linked mission loops with progression gating, including a multi-stage waterfront supply delivery with an intermediate market checkpoint; failed missions can be retried.
+- Three linked mission loops with progression gating, including a multi-stage waterfront supply delivery with an intermediate market checkpoint; failed missions can be retried, with a restricted-depot failure condition.
 - Mission journal (J) lists locked, available, active and completed missions, current objectives, unlock requirements and rewards.
 - Mission-specific pickup and destination interactions, inventory requirements, objective updates and contextual district-map markers.
 - Live mission-stage text: the objective changes from collecting the parcel to delivering it after pickup.
