@@ -192,13 +192,16 @@ public static class GTAIndiaEconomySelfTest
             TrafficVehicleAI firstTraffic = firstTrafficObject.AddComponent<TrafficVehicleAI>();
             TrafficVehicleAI secondTraffic = secondTrafficObject.AddComponent<TrafficVehicleAI>();
             Assert(intersection.TryReserve(firstTraffic), "The first vehicle should reserve an empty intersection.");
+            Assert(intersection.OwnsReservation(firstTraffic), "The first vehicle must be recognised as the reservation owner.");
             Assert(!intersection.TryReserve(secondTraffic), "A conflicting second vehicle must wait.");
+            Assert(!intersection.OwnsReservation(secondTraffic), "A queued vehicle must not be treated as the reservation owner.");
             intersection.Release(firstTraffic);
             Assert(intersection.TryReserve(secondTraffic), "The queued vehicle should receive the junction after release.");
+            Assert(intersection.OwnsReservation(secondTraffic), "The queued vehicle must own the reservation after hand-off.");
             UnityEngine.Object.DestroyImmediate(firstTrafficObject);
             UnityEngine.Object.DestroyImmediate(secondTrafficObject);
             UnityEngine.Object.DestroyImmediate(intersectionObject);
-            passed += 3;
+            passed += 6;
 
             // Job board acceptance, one-time payout and cooldown state.
             PlayerPrefs.DeleteKey("GTAIndia_Jobs_v1");
