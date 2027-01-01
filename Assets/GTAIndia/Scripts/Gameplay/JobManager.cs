@@ -94,19 +94,20 @@ namespace GTAIndia.Gameplay
 
         private void SeedDefaults()
         {
-            AddDefault("courier_dal", "Dal Lake Courier", "Deliver a parcel to a waterfront business.", "Dal Lake", 300, 12, 0, 1);
-            AddDefault("market_runner", "Market Runner", "Collect and deliver a market order.", "Old City Market", 220, 8, 0, 1);
-            AddDefault("garage_helper", "Garage Assistant", "Help a local workshop with a service task.", "Workshop District", 400, 15, 1, 2);
-            AddDefault("shop_shift", "Shop Assistant", "Complete a short shift at a neighbourhood store.", "Commercial Street", 350, 20, 1, 1);
-            AddDefault("driver_hire", "Private Driver", "Complete a local passenger-driving contract.", "City Centre", 500, 18, 2, 3);
+            AddDefault("courier_dal", "Dal Lake Courier", "Deliver a parcel to a waterfront business.", "Dal Lake", 300, 12, 0, 1, 10);
+            AddDefault("market_runner", "Market Runner", "Collect and deliver a market order.", "Old City Market", 220, 8, 0, 1, 10);
+            AddDefault("garage_helper", "Garage Assistant", "Help a local workshop with a service task.", "Workshop District", 400, 15, 1, 2, 20);
+            AddDefault("shop_shift", "Shop Assistant", "Complete a short shift at a neighbourhood store.", "Commercial Street", 350, 20, 1, 1, 15);
+            AddDefault("driver_hire", "Private Driver", "Complete a local passenger-driving contract.", "City Centre", 500, 18, 2, 3, 30);
         }
 
-        private void AddDefault(string id, string title, string description, string location, int reward, int minutes, int requiredReputation, int reputationReward)
+        private void AddDefault(string id, string title, string description, string location, int reward, int minutes, int requiredReputation, int reputationReward, int cooldownMinutes)
         {
             if (jobs.Exists(j => j != null && j.id == id)) return;
             jobs.Add(new JobDefinition { id = id, title = title, description = description,
                 location = location, reward = reward, durationMinutes = minutes,
-                requiredReputation = requiredReputation, reputationReward = reputationReward });
+                requiredReputation = requiredReputation, reputationReward = reputationReward,
+                cooldownMinutes = Mathf.Max(0, cooldownMinutes) });
         }
 
         public JobDefinition GetJob(string id) =>
