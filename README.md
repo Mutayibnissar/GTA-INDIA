@@ -136,7 +136,7 @@ Docs/
 - Health and wanted-level systems remain prototype systems; wanted levels are not yet driven by a complete crime/event system.
 - Use only original or appropriately licensed assets. If OpenStreetMap data is incorporated, provide required attribution and comply with ODbL terms.
 - This is an original project, not affiliated with Rockstar Games. Do not use Rockstar proprietary code, maps, characters, logos, audio or assets.
-- The code and generated scene have **not been compiled or runtime-tested in Unity in this environment**. The 96 Editor self-test assertions are authored but not executed. The scene validator is an editor-side structural check, not a substitute for compiling and testing in Unity 6.
+- The code and generated scene have **not been compiled or runtime-tested in Unity in this environment**. The 97 Editor self-test assertions are authored but not executed. The scene validator is an editor-side structural check, not a substitute for compiling and testing in Unity 6.
 
 ## Roadmap
 
