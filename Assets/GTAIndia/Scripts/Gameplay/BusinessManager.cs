@@ -52,7 +52,8 @@ namespace GTAIndia.Gameplay
                     GetDefinition(source.id) == null) continue;
                 records.Add(new OwnedBusinessRecord { id = source.id, owned = source.owned,
                     lastAccrualUtcTicks = source.lastAccrualUtcTicks > 0 ? Math.Min(source.lastAccrualUtcTicks, DateTime.UtcNow.Ticks) : DateTime.UtcNow.Ticks,
-                    storedIncome = Mathf.Max(0, source.storedIncome), totalEarned = Mathf.Max(0, source.totalEarned) });
+                    storedIncome = Mathf.Clamp(source.storedIncome, 0, GetDefinition(source.id).maximumStoredIncome),
+                    totalEarned = Mathf.Max(0, source.totalEarned) });
             }
             AccrueAll(); Save();
         }
