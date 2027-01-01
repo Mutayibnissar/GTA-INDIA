@@ -26,8 +26,16 @@ namespace GTAIndia.City
 
         private void Update()
         {
-            if (owner == null || Time.time - ownerSince > reservationTimeout)
-                Release(owner);
+            if (owner == null)
+                Release(null);
+            else if (Time.time - ownerSince > reservationTimeout)
+            {
+                // Never revoke a reservation while its vehicle is physically inside the junction.
+                if (IsInsideConflictZone(owner.transform.position))
+                    ownerSince = Time.time;
+                else
+                    Release(owner);
+            }
             PruneQueue();
         }
 
