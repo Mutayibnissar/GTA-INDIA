@@ -33,6 +33,29 @@ namespace GTAIndia.Gameplay
         private const double MaximumOfflineHours = 24.0;
 
         public IReadOnlyList<BusinessDefinition> Businesses => businesses;
+        public List<OwnedBusinessRecord> ExportRecords()
+        {
+            List<OwnedBusinessRecord> copy = new List<OwnedBusinessRecord>();
+            foreach (OwnedBusinessRecord record in records)
+                if (record != null) copy.Add(new OwnedBusinessRecord { id = record.id, owned = record.owned,
+                    lastAccrualUtcTicks = record.lastAccrualUtcTicks, storedIncome = record.storedIncome,
+                    totalEarned = record.totalEarned });
+            return copy;
+        }
+        public void ImportRecords(List<OwnedBusinessRecord> saved)
+        {
+            records = new List<OwnedBusinessRecord>();
+            HashSet<string> seen = new HashSet<string>(StringComparer.Ordinal);
+            if (saved != null) foreach (OwnedBusinessRecord source in saved)
+            {
+                if (source == null || string.IsNullOrWhiteSpace(source.id) || !seen.Add(source.id) ||
+                    GetDefinition(source.id) == null) continue;
+                records.Add(new OwnedBusinessRecord { id = source.id, owned = source.owned,
+                    lastAccrualUtcTicks = source.lastAccrualUtcTicks > 0 ? Math.Min(source.lastAccrualUtcTicks, DateTime.UtcNow.Ticks) : DateTime.UtcNow.Ticks,
+                    storedIncome = Mathf.Max(0, source.storedIncome), totalEarned = Mathf.Max(0, source.totalEarned) });
+            }
+            AccrueAll(); Save();
+        }
 
         private void Awake()
         {
