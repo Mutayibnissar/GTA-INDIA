@@ -28,6 +28,7 @@ Assets/GTAIndia/
     City/TrafficVehicleAI.cs
     City/TrafficIntersection.cs
     City/PedestrianCrossing.cs
+    World/WorldDistanceLod.cs
     City/PoliceResponseAI.cs
     Core/GameSession.cs
     Gameplay/CheckpointSystem.cs
@@ -37,6 +38,8 @@ Assets/GTAIndia/
     Gameplay/NPCDialogue.cs
     Gameplay/PlayerHealth.cs
     Gameplay/SaveSystem.cs
+    Gameplay/JobManager.cs
+    Gameplay/BusinessManager.cs
     Gameplay/ShopCounter.cs
     Gameplay/Wallet.cs
     Gameplay/VehicleRepairShop.cs
@@ -55,6 +58,7 @@ Assets/GTAIndia/
     World/WorldCellStreamer.cs
     World/WorldDistanceLod.cs
     World/WorldAudioManager.cs
+    Animation/PedestrianAnimationDriver.cs
     World/TimeOfDayController.cs
     World/WeatherController.cs
     UI/GameHUD.cs
