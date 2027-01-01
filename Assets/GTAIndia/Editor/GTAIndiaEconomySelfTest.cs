@@ -1,6 +1,7 @@
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using GTAIndia.Gameplay;
 using GTAIndia.City;
 using GTAIndia.Vehicles;
@@ -211,6 +212,27 @@ public static class GTAIndiaEconomySelfTest
             Assert(!jobManager.Complete("courier_dal"), "A completed job must never pay twice.");
             passed += 6;
             PlayerPrefs.DeleteKey("GTAIndia_Jobs_v1");
+
+            // Business ownership, hourly revenue accrual and collection.
+            PlayerPrefs.DeleteKey("GTAIndia_Businesses_v1");
+            wallet.SetCash(10000);
+            BusinessManager businessManager = host.AddComponent<BusinessManager>();
+            Assert(businessManager.Purchase("kahwa_stall"), "A business should be purchasable when the wallet covers its price.");
+            Assert(businessManager.IsOwned("kahwa_stall"), "A successful purchase must persist ownership in runtime state.");
+            Assert(!businessManager.Purchase("kahwa_stall"), "An already-owned business must not be purchased twice.");
+            FieldInfo businessRecordsField = typeof(BusinessManager).GetField("records",
+                BindingFlags.Instance | BindingFlags.NonPublic);
+            List<OwnedBusinessRecord> businessRecords =
+                (List<OwnedBusinessRecord>)businessRecordsField.GetValue(businessManager);
+            OwnedBusinessRecord kahwaRecord = businessRecords.Find(x => x.id == "kahwa_stall");
+            kahwaRecord.lastAccrualUtcTicks = DateTime.UtcNow.Subtract(TimeSpan.FromHours(1)).Ticks;
+            Assert(businessManager.GetStoredIncome("kahwa_stall") == 90,
+                "One elapsed hour should accrue the configured business income.");
+            Assert(businessManager.Collect("kahwa_stall") == 90,
+                "Collecting business revenue should return the stored amount.");
+            Assert(wallet.Cash == 5590, "Business purchase and revenue collection must update wallet cash correctly.");
+            passed += 6;
+            PlayerPrefs.DeleteKey("GTAIndia_Businesses_v1");
 
             // Pedestrian route configuration filters missing waypoints and accepts an empty route.
             GameObject pedestrianObject = new GameObject("GTAIndia_Pedestrian_Test");
