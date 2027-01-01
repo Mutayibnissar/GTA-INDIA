@@ -307,6 +307,7 @@ namespace GTAIndia.Gameplay
                 title = source.title,
                 description = source.description,
                 objective = source.objective,
+                initialObjective = source.initialObjective ?? string.Empty,
                 reward = source.reward,
                 accepted = source.accepted,
                 completed = source.completed,
