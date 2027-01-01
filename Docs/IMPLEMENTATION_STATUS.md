@@ -335,3 +335,10 @@ Photoreal assets, animation, audio, NavMesh and crowd avoidance, realistic traff
 - Mission export/import now preserves the original objective separately from the current objective, so retry progress resets correctly after a save/load.
 - Unified schema-v5 saves are automatically attempted on application pause and quit, while preserving the existing rule that saving is blocked while driving.
 - The self-test verifies the original mission objective survives export/import before retry. The suite contains 96 authored assertions.
+
+
+## URP project bootstrap
+
+- The greybox generator now creates a Universal Renderer Data asset and a URP pipeline asset if missing, then assigns the pipeline to Graphics and the active Quality level.
+- The scene validator checks that an active URP asset is configured.
+- This setup code depends on the declared URP 17.0.3 package and still requires execution in the target Unity 6.0.23f1 editor.
