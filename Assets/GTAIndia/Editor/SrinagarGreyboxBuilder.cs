@@ -54,6 +54,9 @@ public static class SrinagarGreyboxBuilder
         var buildingB = MakeMaterial("Building_Cool_Plaster", new Color(0.49f, 0.57f, 0.58f));
         var roof = MakeMaterial("Roof_Dark", new Color(0.20f, 0.23f, 0.24f));
         var marking = MakeMaterial("Road_Marking", new Color(0.82f, 0.79f, 0.67f));
+        var chinarBark = MakeMaterial("Chinar_Bark", new Color(0.24f, 0.13f, 0.08f));
+        var chinarLeaves = MakeMaterial("Chinar_Leaves", new Color(0.58f, 0.24f, 0.12f));
+        var shikaraWood = MakeMaterial("Shikara_Wood", new Color(0.32f, 0.16f, 0.09f));
 
         // Compact blockout: lake to the north, promenade, Boulevard-style road,
         // and a simple street/building grid inland.
@@ -95,6 +98,11 @@ public static class SrinagarGreyboxBuilder
         for (int x = -120; x <= 120; x += 40)
             Cube("Lake_Jetty", new Vector3(x, 0.05f, 53f), new Vector3(4f, 0.35f, 22f), concrete, world.transform);
 
+        // Recognisable lake craft silhouettes in the Dal waterfront cell.
+        CreateShikara(world.transform, "Dal_Shikara_West", new Vector3(-90f, 0.15f, 78f), shikaraWood);
+        CreateShikara(world.transform, "Dal_Shikara_Centre", new Vector3(0f, 0.15f, 93f), shikaraWood);
+        CreateShikara(world.transform, "Dal_Shikara_East", new Vector3(92f, 0.15f, 75f), shikaraWood);
+
         // Inland blocks with varied heights and simple pitched-roof silhouettes.
         int index = 0;
         for (int z = -25; z >= -125; z -= 20)
@@ -125,6 +133,13 @@ public static class SrinagarGreyboxBuilder
         Cube("OLD_CITY_BAZAAR_BLOCKOUT", new Vector3(-125f, 0.03f, -94f), new Vector3(40f, 0.2f, 24f), concrete, world.transform);
         Cube("SOUTH_RESIDENTIAL_GARDEN", new Vector3(110f, 0.03f, -137f), new Vector3(44f, 0.2f, 20f), concrete, world.transform);
         Cube("RIVERFRONT_COMMERCIAL_PAD", new Vector3(145f, 0.03f, -34f), new Vector3(24f, 0.2f, 18f), concrete, world.transform);
+
+        // Chinar-inspired canopy silhouettes add a distinct Kashmir garden profile.
+        CreateChinarTree(world.transform, "Garden_Chinar_01", new Vector3(88f, 0f, -143f), chinarBark, chinarLeaves);
+        CreateChinarTree(world.transform, "Garden_Chinar_02", new Vector3(104f, 0f, -128f), chinarBark, chinarLeaves);
+        CreateChinarTree(world.transform, "Garden_Chinar_03", new Vector3(130f, 0f, -142f), chinarBark, chinarLeaves);
+        CreateChinarTree(world.transform, "Garden_Chinar_04", new Vector3(116f, 0f, -119f), chinarBark, chinarLeaves);
+        CreateChinarTree(world.transform, "Garden_Chinar_05", new Vector3(94f, 0f, -116f), chinarBark, chinarLeaves);
 
         // Spawn marker and a directional light for immediate scene readability.
         var spawn = GameObject.CreatePrimitive(PrimitiveType.Capsule);
@@ -859,6 +874,42 @@ public static class SrinagarGreyboxBuilder
         EditorSceneManager.SaveScene(scene, ScenePath);
         Selection.activeGameObject = world;
         Debug.Log("Srinagar greybox generated at " + ScenePath + ". Replace placeholder geometry with licensed, optimized assets as the project matures.");
+    }
+
+    private static void CreateShikara(Transform parent, string name, Vector3 position, Material wood)
+    {
+        GameObject hull = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        hull.name = name;
+        hull.transform.SetParent(parent);
+        hull.transform.position = position;
+        hull.transform.localScale = new Vector3(2.2f, 0.55f, 10f);
+        hull.GetComponent<Renderer>().sharedMaterial = wood;
+
+        GameObject seat = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        seat.name = name + "_Seat";
+        seat.transform.SetParent(hull.transform);
+        seat.transform.localPosition = new Vector3(0f, 0.85f, 0f);
+        seat.transform.localScale = new Vector3(0.65f, 0.4f, 0.8f);
+        seat.GetComponent<Renderer>().sharedMaterial = wood;
+    }
+
+    private static void CreateChinarTree(Transform parent, string name, Vector3 position,
+        Material bark, Material leaves)
+    {
+        GameObject trunk = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        trunk.name = name;
+        trunk.transform.SetParent(parent);
+        trunk.transform.position = position + Vector3.up * 2.2f;
+        trunk.transform.localScale = new Vector3(0.55f, 2.2f, 0.55f);
+        trunk.GetComponent<Renderer>().sharedMaterial = bark;
+
+        GameObject canopy = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        canopy.name = name + "_Canopy";
+        canopy.transform.SetParent(trunk.transform);
+        canopy.transform.localPosition = new Vector3(0f, 1.65f, 0f);
+        canopy.transform.localScale = new Vector3(6.5f, 2.8f, 6.5f);
+        canopy.GetComponent<Renderer>().sharedMaterial = leaves;
+        Object.DestroyImmediate(canopy.GetComponent<Collider>());
     }
 
     private static void CreateJobDestination(Transform parent, string objectName, string jobId,
