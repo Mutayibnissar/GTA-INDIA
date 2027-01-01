@@ -103,6 +103,19 @@ public static class GTAIndiaEconomySelfTest
             missionManager.AcceptMission("market_run");
             missionManager.CompleteMission("market_run");
             Assert(wallet.Cash == 175, "The follow-up mission should award its configured reward.");
+            missionManager.RegisterMission("retry_test", "Retry Test", "", "Reach the marker.", 0);
+            missionManager.AcceptMission("retry_test");
+            Assert(missionManager.FailActiveMission("Test failure."),
+                "An active mission should be fail-able.");
+            Assert(missionManager.GetMission("retry_test").failed &&
+                !missionManager.GetMission("retry_test").accepted,
+                "A failed mission should retain its failure state.");
+            Assert(missionManager.RetryMission("retry_test") &&
+                missionManager.ActiveMission != null && missionManager.ActiveMission.id == "retry_test",
+                "A failed mission should be retryable when prerequisites are complete.");
+            missionManager.FailActiveMission("Clean up test state.");
+            passed += 3;
+
             passed += 9;
 
             // Mission graph and save-state sanitisation.
