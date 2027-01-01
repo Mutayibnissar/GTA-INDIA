@@ -14,6 +14,7 @@ using GTAIndia.Interaction;
 using GTAIndia.Gameplay;
 using GTAIndia.World;
 using GTAIndia.UI;
+using GTAIndia.Animation;
 
 /// <summary>
 /// Creates a lightweight, original Srinagar-inspired greybox for gameplay prototyping.
@@ -405,6 +406,7 @@ public static class SrinagarGreyboxBuilder
             npc.GetComponent<Renderer>().sharedMaterial = (i % 2 == 0) ? buildingA : buildingB;
             var walker = npc.AddComponent<PedestrianWalker>();
             walker.Configure(promenadeRoute, i % promenadeRoute.Length);
+            npc.AddComponent<PedestrianProceduralAnimator>();
             npc.AddComponent<WorldDistanceLod>().Configure(player.transform);
         }
 
@@ -435,6 +437,7 @@ public static class SrinagarGreyboxBuilder
             npc.GetComponent<Renderer>().sharedMaterial = (i % 2 == 0) ? buildingB : buildingA;
             var walker = npc.AddComponent<PedestrianWalker>();
             walker.Configure(marketRoute, i);
+            npc.AddComponent<PedestrianProceduralAnimator>();
             npc.AddComponent<WorldDistanceLod>().Configure(player.transform);
         }
 
@@ -504,6 +507,7 @@ public static class SrinagarGreyboxBuilder
             npc.transform.localScale = new Vector3(0.48f, 0.9f, 0.48f);
             npc.GetComponent<Renderer>().sharedMaterial = (i % 2 == 0) ? buildingA : buildingB;
             npc.AddComponent<PedestrianWalker>().Configure(oldCityPedestrianRoute, i);
+            npc.AddComponent<PedestrianProceduralAnimator>();
             npc.AddComponent<WorldDistanceLod>().Configure(player.transform);
         }
 
@@ -529,6 +533,7 @@ public static class SrinagarGreyboxBuilder
             npc.transform.localScale = new Vector3(0.48f, 0.9f, 0.48f);
             npc.GetComponent<Renderer>().sharedMaterial = (i % 2 == 0) ? buildingB : buildingA;
             npc.AddComponent<PedestrianWalker>().Configure(gardenPedestrianRoute, i);
+            npc.AddComponent<PedestrianProceduralAnimator>();
             npc.AddComponent<WorldDistanceLod>().Configure(player.transform);
         }
 
@@ -816,6 +821,7 @@ public static class SrinagarGreyboxBuilder
             var walker = pedestrian.AddComponent<PedestrianWalker>();
             walker.Configure(boulevardPedestrianCrossingRoute, i == 0 ? 0 : 2);
             walker.SetCrossing(boulevardCrossing);
+            pedestrian.AddComponent<PedestrianProceduralAnimator>();
             pedestrian.AddComponent<WorldDistanceLod>().Configure(player.transform);
         }
 
@@ -848,6 +854,7 @@ public static class SrinagarGreyboxBuilder
             var walker = pedestrian.AddComponent<PedestrianWalker>();
             walker.Configure(oldCityCrossingRoute, i == 0 ? 0 : 2);
             walker.SetCrossing(oldCityCrossing);
+            pedestrian.AddComponent<PedestrianProceduralAnimator>();
             pedestrian.AddComponent<WorldDistanceLod>().Configure(player.transform);
         }
 
