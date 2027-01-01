@@ -100,10 +100,10 @@ Docs/
 
 - Third-person player movement and orbit camera.
 - WheelCollider test vehicle with speed-sensitive steering, reverse, service braking, handbrake, traction scaling, downforce and anti-roll stability.
-- Expanded 360 × 300 m fictionalized Srinagar district blockout with Dal Lake waterfront, Boulevard corridor, Old City bazaar, southern residential garden and riverfront commercial area.
+- Expanded 360 × 300 m fictionalized Srinagar district blockout with Dal Lake waterfront, Boulevard corridor, Old City bazaar, southern residential garden and riverfront commercial area, including shikara boat silhouettes and Chinar-inspired garden trees.
 - Ambient pedestrian routes across the promenade, market, Old City and garden, including pauses, personal-space separation, threat reactions, signal-aware crossings and distance-based LOD.
-- Kinematic traffic agents across Boulevard and Old City routes, two timed signals, junction reservations, deceleration, basic vehicle spacing and distance-based LOD.
-- NPC dialogue, interaction prompts, five purchase counters across the market/commercial district, wallet and inventory.
+- Eight kinematic traffic agents across Boulevard and Old City routes, two timed signals, junction reservations, deceleration, basic vehicle spacing and distance-based LOD.
+- NPC dialogue, interaction prompts, five purchase counters across the market/commercial district, five job contract destinations, wallet and inventory.
 - Three enterable placeholder interiors with paired entry/exit interactions.
 - Three linked mission loops with progression gating, including a multi-stage waterfront supply delivery with an intermediate market checkpoint; failed missions can be retried.
 - Mission journal (J) lists locked, available, active and completed missions, current objectives, unlock requirements and rewards.
