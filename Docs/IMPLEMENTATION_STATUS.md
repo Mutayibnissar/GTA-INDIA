@@ -202,7 +202,7 @@ This checklist records code committed to `main`. **Implemented** means source co
 - Added a persistent starter job board with courier, market, garage, shop and driver contract definitions. Job acceptance, completion, failure, cooldown state and one-time cash payout are implemented; job records currently persist in a separate PlayerPrefs payload.
 - Added a job board interaction and a courier destination trigger to the generated greybox.
 - Added additive district scene streaming with load/unload hysteresis, plus an optional pedestrian Animator driver and a central ambience/music volume router.
-- Extended Editor self-tests to cover intersection reservation ordering and one-time job payouts. The source contains 94 assertion calls; none have been executed in Unity in this environment.
+- Extended Editor self-tests to cover intersection reservation ordering and one-time job payouts. The source contains 95 assertion calls; none have been executed in Unity in this environment.
 - Extended scene validation to require intersection controllers, a job board, a job completion trigger and a JobManager.
 
 ### Remaining limitations
@@ -246,7 +246,7 @@ Photoreal assets, animation, audio, NavMesh and crowd avoidance, realistic traff
 - Job contracts now enforce one active contract, UTC deadlines, automatic overdue failure, cooldowns and minimum reputation gates. Completed jobs now award reputation, which unlocks higher-tier contracts; reputation changes are persisted. A full reputation level progression UI is still pending.
 - Extended the existing world mission trigger to support intermediate objective checkpoints as well as final completion. Removed a duplicate MissionObjectiveTrigger class that would have caused ambiguous type resolution in Editor scripts.
 - WorldCellStreamer checks Build Settings before loading. The Editor builder now generates five district cell scenes (Central, Waterfront, Old City, Garden and Riverfront), assigns load/unload radii and registers them in Build Settings. The builder and streaming flow still require Unity Editor execution and Play Mode verification.
-- Editor self-tests now contain 94 assertion calls, including timed-job failure and business purchase/accrual/collection checks. These are authored, not executed.
+- Editor self-tests now contain 95 assertion calls, including timed-job failure and business purchase/accrual/collection checks. These are authored, not executed.
 - All work in this milestone is committed source code. Unity compilation, scene generation, self-tests, validator and Play Mode checks remain outstanding.
 
 
@@ -262,7 +262,7 @@ Photoreal assets, animation, audio, NavMesh and crowd avoidance, realistic traff
 
 - Traffic agents now verify that the intersection controller still recognises them as the reservation owner before entering.
 - A reservation timeout no longer revokes ownership while a vehicle is physically inside the conflict zone; the timeout is extended until the vehicle clears the junction.
-- Editor self-tests now check reservation ownership before and after FIFO hand-off. The source contains 94 assertions, not executed.
+- Editor self-tests now check reservation ownership before and after FIFO hand-off. The source contains 95 assertions, not executed.
 
 
 ## Latest connected-world milestone
@@ -289,7 +289,7 @@ Photoreal assets, animation, audio, NavMesh and crowd avoidance, realistic traff
 
 - Added a distinct completion trigger for each of the five starter jobs: Dal Lake Courier, Old City Market Runner, Garage Assistant, Shop Assistant and Private Driver.
 - Starter contracts now use individual cooldowns so the board naturally rotates through unlocked contracts rather than offering the same completed task repeatedly.
-- Scene validation now requires all five job destinations. The contract cooldown assertion is included in the 94-call Editor self-test suite.
+- Scene validation now requires all five job destinations. The contract cooldown assertion is included in the 95-call Editor self-test suite.
 
 
 ## District identity and traffic population
@@ -313,4 +313,11 @@ Photoreal assets, animation, audio, NavMesh and crowd avoidance, realistic traff
 
 - Schema-v5 migration now checks both the old schema-v4 primary and its backup before falling back to the schema-v3 key.
 - If no v5 backup exists, Save also preserves the first valid legacy v4 primary, v4 backup or v3 payload as the new backup.
-- The Editor self-test now covers a corrupt v4 primary with a valid v4 backup. The suite contains 94 assertions, authored but not executed.
+- The Editor self-test now covers a corrupt v4 primary with a valid v4 backup. The suite contains 95 assertions, authored but not executed.
+
+
+## Mission failure in the generated world
+
+- The waterfront supply mission now has a restricted-depot failure zone. Entering it during that mission records a failure reason and ends the active attempt.
+- The mission journal exposes retry; retry resets the objective to its original stage so the player must collect the supply crate again.
+- The Editor self-test verifies mission retry restores the original objective. The suite now contains 95 assertions.
