@@ -39,6 +39,7 @@ Assets/GTAIndia/
     Gameplay/PlayerHealth.cs
     Gameplay/SaveSystem.cs
     Gameplay/JobManager.cs
+    Gameplay/JobDestinationMarker.cs
     Gameplay/BusinessManager.cs
     Gameplay/ShopCounter.cs
     Gameplay/Wallet.cs
