@@ -996,14 +996,16 @@ public static class SrinagarGreyboxBuilder
             };
         }
 
-        List<EditorBuildSettingsScene> buildScenes = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
         string[] paths = new string[names.Length + 1];
         paths[0] = ScenePath;
         for (int i = 0; i < names.Length; i++)
             paths[i + 1] = SceneFolder + "/Cells/" + names[i] + ".unity";
+        List<EditorBuildSettingsScene> buildScenes = new List<EditorBuildSettingsScene>();
         foreach (string path in paths)
-            if (!buildScenes.Exists(x => x.path == path))
-                buildScenes.Add(new EditorBuildSettingsScene(path, true));
+            buildScenes.Add(new EditorBuildSettingsScene(path, true));
+        foreach (EditorBuildSettingsScene existing in EditorBuildSettings.scenes)
+            if (!buildScenes.Exists(x => x.path == existing.path))
+                buildScenes.Add(existing);
         EditorBuildSettings.scenes = buildScenes.ToArray();
         AssetDatabase.SaveAssets();
         return definitions;
