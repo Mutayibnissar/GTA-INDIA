@@ -47,7 +47,7 @@ Committed foundations include:
 - [ ] Police pursuit, arrest range and wanted-level clearing work without physics or navigation failures.
 
 ### Missions, economy and persistence
-- [ ] Both missions can be offered, accepted, completed and rewarded in the intended order.
+- [ ] All three linked missions can be offered, accepted, completed and rewarded in the intended order, including the waterfront checkpoint sequence.
 - [ ] Required items are collected and consumed exactly once.
 - [ ] Shops reject unaffordable purchases and update wallet/inventory correctly.
 - [ ] Save/load restores position, rotation, cash, inventory, missions, wanted level, checkpoint, time, weather and health.
@@ -66,7 +66,7 @@ Committed foundations include:
 - The city is a compact fictionalized blockout, not a detailed or surveyed Srinagar world.
 - Characters, vehicles, buildings, roads, signals and UI are placeholders.
 - Traffic and pedestrian behaviours are lightweight waypoint prototypes, not production navigation or traffic simulation.
-- The project still lacks a complete crime/combat loop, broad mission campaign, rich NPC schedules, interiors, complete economy, production audio/animation pipeline, configured district world streaming, multiplayer and Android optimisation.
+- The project still lacks a complete crime/combat loop, broad mission campaign, rich NPC schedules, interiors, complete economy, production audio/animation pipeline, district cell scene generation and additive streaming, multiplayer and Android optimisation.
 - No Unity Editor is available in this execution environment. Compilation, scene generation, self-tests, Play Mode, profiling and Windows builds therefore remain unverified.
 
 ## Definition of done
@@ -80,3 +80,11 @@ Do not label the project finished until all minimum acceptance checks pass in Un
 - Third three-stage mission chain, retryable failed missions, signal-aware pedestrian crossings, and distance LOD for ambient agents.
 - Generated world includes audio routing sources but no production audio assets.
 - 89 Editor assertion calls are authored, not executed. Unity compilation, scene generation, validator, Play Mode and build remain release gates.
+
+
+## District streaming acceptance
+
+- [ ] Generate the greybox and confirm five additive district scenes are created under Assets/GTAIndia/Scenes/Cells.
+- [ ] Confirm the bootstrap scene is first in Build Settings and all five cell scenes are enabled.
+- [ ] Confirm cell scenes load near the player and unload beyond the hysteresis radius without losing player references or breaking collision.
+- [ ] Walk/drive across every district boundary repeatedly and profile scene memory and frame time.
