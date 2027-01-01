@@ -92,6 +92,18 @@ public static class SrinagarGreyboxBuilder
                     new Vector3(0.65f, 0.05f, 7.5f), marking, world.transform);
         }
 
+        // Old City's crossroad receives its own two-lane markings and zebra crossing.
+        for (int x = -170; x <= 170; x += 20)
+            Cube("OldCity_Dashed_Lane_Marking", new Vector3(x, 0.245f, -70f),
+                new Vector3(7f, 0.04f, 0.18f), marking, world.transform);
+        Cube("OldCity_North_Edge_Line", new Vector3(0f, 0.245f, -65f),
+            new Vector3(350f, 0.04f, 0.16f), marking, world.transform);
+        Cube("OldCity_South_Edge_Line", new Vector3(0f, 0.245f, -75f),
+            new Vector3(350f, 0.04f, 0.16f), marking, world.transform);
+        for (int stripe = -3; stripe <= 3; stripe++)
+            Cube("OldCity_Crosswalk_Stripe", new Vector3(-95f, 0.27f, -70f + stripe * 1.25f),
+                new Vector3(7.5f, 0.05f, 0.65f), marking, world.transform);
+
         // Promenade edge markers and simple jetty/pier placeholders.
         for (int x = -172; x <= 172; x += 16)
             Cube("Promenade_Lamp_Post", new Vector3(x, 2.2f, 35.5f), new Vector3(0.22f, 4.4f, 0.22f), roof, world.transform);
