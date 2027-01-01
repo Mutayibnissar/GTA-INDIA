@@ -186,7 +186,7 @@ This checklist records code committed to `main`. **Implemented** means source co
 - Mission recovery permits only one active mission and clears invalid or duplicate accepted flags.
 - Vehicle damage settings now clamp to safe ranges; repair ignores NaN/infinite amounts and cannot raise condition above maximum health.
 - Added Editor self-test coverage for mission import sanitisation, single-active recovery, export isolation, prerequisite-cycle rejection and vehicle repair bounds.
-- The self-test now contains 79 authored assertions. They remain unexecuted until run inside Unity Editor.
+- The self-test has since expanded to 90 authored assertions. They remain unexecuted until run inside Unity Editor.
 
 ## Vehicle and traffic scene-validation milestone
 
@@ -274,7 +274,7 @@ Photoreal assets, animation, audio, NavMesh and crowd avoidance, realistic traff
 - Added distance-based CPU/renderer LOD to generated ambient pedestrians and traffic vehicles.
 - World audio routing is now attached to the generated scene with separate ambience and music sources. No production audio clips are included.
 - Scene validator now checks crossing controllers, four mission stage/destination triggers, ambient agent LOD and the four businesses.
-- The Editor self-test contains 89 authored assertions, including schema-v4 migration, unified job/business restoration, mission retry and pedestrian signal compliance. Not executed in Unity.
+- The Editor self-test contains 90 authored assertions, including schema-v4 migration, unified job/business restoration, mission retry, pedestrian signal compliance and job cooldown enforcement. Not executed in Unity.
 
 
 ## Additive district scene generation
