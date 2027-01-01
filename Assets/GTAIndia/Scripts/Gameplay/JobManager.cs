@@ -36,6 +36,7 @@ namespace GTAIndia.Gameplay
         [SerializeField] private List<JobRecord> records = new List<JobRecord>();
         [SerializeField] private int playerReputation;
         private const string SaveKey = "GTAIndia_Jobs_v2";
+        private const string LegacySaveKey = "GTAIndia_Jobs_v1";
         public IReadOnlyList<JobDefinition> Jobs => jobs;
         public int PlayerReputation => playerReputation;
         public string ActiveJobId
@@ -176,10 +177,11 @@ namespace GTAIndia.Gameplay
 
         public void Load()
         {
-            if (!PlayerPrefs.HasKey(SaveKey)) return;
+            if (!PlayerPrefs.HasKey(SaveKey) && !PlayerPrefs.HasKey(LegacySaveKey)) return;
+            string sourceKey = PlayerPrefs.HasKey(SaveKey) ? SaveKey : LegacySaveKey;
             try
             {
-                JobSaveData data = JsonUtility.FromJson<JobSaveData>(PlayerPrefs.GetString(SaveKey));
+                JobSaveData data = JsonUtility.FromJson<JobSaveData>(PlayerPrefs.GetString(sourceKey));
                 if (data == null || data.records == null) return;
                 records = new List<JobRecord>();
                 HashSet<string> seen = new HashSet<string>(StringComparer.Ordinal);
@@ -200,6 +202,7 @@ namespace GTAIndia.Gameplay
                     if (!keptActive) keptActive = true;
                     else { record.status = JobStatus.Failed; record.acceptedUtcTicks = 0; }
                 }
+                if (sourceKey == LegacySaveKey) Save();
             }
             catch (Exception ex) { Debug.LogWarning("[GTA-INDIA] Job save could not be loaded: " + ex.Message); }
         }
