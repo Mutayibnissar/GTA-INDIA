@@ -23,16 +23,20 @@ namespace GTAIndia.Gameplay
         public float checkpointRotX, checkpointRotY, checkpointRotZ, checkpointRotW;
         public List<InventoryEntry> inventory = new List<InventoryEntry>();
         public List<MissionState> missions = new List<MissionState>();
+        public List<JobRecord> jobs = new List<JobRecord>();
+        public int jobReputation;
+        public List<OwnedBusinessRecord> businesses = new List<OwnedBusinessRecord>();
     }
 
     public class SaveSystem : MonoBehaviour
     {
         [SerializeField] private Transform player;
 
-        private const int CurrentSchemaVersion = 4;
-        private const string SaveKey = "GTAIndia_Save_v4";
-        private const string BackupKey = "GTAIndia_Save_v4_Backup";
-        private const string LegacySaveKey = "GTAIndia_Save_v3";
+        private const int CurrentSchemaVersion = 5;
+        private const string SaveKey = "GTAIndia_Save_v5";
+        private const string BackupKey = "GTAIndia_Save_v5_Backup";
+        private const string LegacySaveKey = "GTAIndia_Save_v4";
+        private const string OlderLegacySaveKey = "GTAIndia_Save_v3";
 
         public void Configure(Transform playerTransform) { player = playerTransform; }
 
@@ -46,6 +50,8 @@ namespace GTAIndia.Gameplay
             Wallet wallet = GetComponent<Wallet>();
             Inventory inventory = GetComponent<Inventory>();
             MissionManager missions = GetComponent<MissionManager>();
+            JobManager jobs = GetComponent<JobManager>();
+            BusinessManager businesses = GetComponent<BusinessManager>();
             WantedSystem wanted = GetComponent<WantedSystem>();
             PlayerHealth playerHealth = GetComponent<PlayerHealth>();
             CheckpointSystem checkpoints = GetComponent<CheckpointSystem>();
@@ -56,7 +62,7 @@ namespace GTAIndia.Gameplay
             GameSaveData data = new GameSaveData
             {
                 schemaVersion = CurrentSchemaVersion,
-                saveSignature = "GTAINDIA_SAVE_V4",
+                saveSignature = "GTAINDIA_SAVE_V5",
                 x = player.position.x, y = player.position.y, z = player.position.z,
                 rotX = rotation.x, rotY = rotation.y, rotZ = rotation.z, rotW = rotation.w,
                 cash = wallet != null ? wallet.Cash : 0,
@@ -66,7 +72,10 @@ namespace GTAIndia.Gameplay
                 raining = weather != null && weather.IsRaining,
                 hasCheckpoint = checkpoints != null && checkpoints.HasCheckpoint,
                 inventory = CopyInventory(inventory),
-                missions = missions != null ? missions.ExportStates() : new List<MissionState>()
+                missions = missions != null ? missions.ExportStates() : new List<MissionState>(),
+                jobs = jobs != null ? jobs.ExportRecords() : new List<JobRecord>(),
+                jobReputation = jobs != null ? jobs.PlayerReputation : 0,
+                businesses = businesses != null ? businesses.ExportRecords() : new List<OwnedBusinessRecord>()
             };
 
             if (data.hasCheckpoint)
@@ -99,11 +108,15 @@ namespace GTAIndia.Gameplay
             {
                 PlayerPrefs.SetString(BackupKey, PlayerPrefs.GetString(SaveKey));
             }
-            else if (!PlayerPrefs.HasKey(BackupKey) && PlayerPrefs.HasKey(LegacySaveKey))
+            else if (!PlayerPrefs.HasKey(BackupKey))
             {
-                GameSaveData legacy;
-                if (TryDeserialize(PlayerPrefs.GetString(LegacySaveKey), out legacy) && IsValid(legacy))
-                    PlayerPrefs.SetString(BackupKey, PlayerPrefs.GetString(LegacySaveKey));
+                string legacyKey = PlayerPrefs.HasKey(LegacySaveKey) ? LegacySaveKey : OlderLegacySaveKey;
+                if (PlayerPrefs.HasKey(legacyKey))
+                {
+                    GameSaveData legacy;
+                    if (TryDeserialize(PlayerPrefs.GetString(legacyKey), out legacy) && IsValid(legacy))
+                        PlayerPrefs.SetString(BackupKey, PlayerPrefs.GetString(legacyKey));
+                }
             }
 
             PlayerPrefs.SetString(SaveKey, json);
@@ -151,6 +164,10 @@ namespace GTAIndia.Gameplay
 
             MissionManager missions = GetComponent<MissionManager>();
             if (missions != null) missions.ImportStates(data.missions);
+            JobManager jobs = GetComponent<JobManager>();
+            if (jobs != null && data.jobs != null) jobs.ImportRecords(data.jobs, data.jobReputation);
+            BusinessManager businesses = GetComponent<BusinessManager>();
+            if (businesses != null && data.businesses != null) businesses.ImportRecords(data.businesses);
 
             PlayerHealth playerHealth = GetComponent<PlayerHealth>();
             if (playerHealth != null) playerHealth.SetHealth(data.health);
@@ -183,6 +200,7 @@ namespace GTAIndia.Gameplay
             if (TryReadKey(SaveKey, out data)) { sourceKey = SaveKey; return true; }
             if (TryReadKey(BackupKey, out data)) { sourceKey = BackupKey; return true; }
             if (TryReadKey(LegacySaveKey, out data)) { sourceKey = LegacySaveKey; return true; }
+            if (TryReadKey(OlderLegacySaveKey, out data)) { sourceKey = OlderLegacySaveKey; return true; }
             data = null;
             sourceKey = string.Empty;
             return false;
@@ -217,8 +235,9 @@ namespace GTAIndia.Gameplay
         private static bool IsValid(GameSaveData data)
         {
             if (data == null) return false;
-            if (data.schemaVersion != 0 && data.schemaVersion != CurrentSchemaVersion) return false;
-            if (data.schemaVersion == CurrentSchemaVersion && data.saveSignature != "GTAINDIA_SAVE_V4") return false;
+            if (data.schemaVersion != 0 && data.schemaVersion != 4 && data.schemaVersion != CurrentSchemaVersion) return false;
+            if (data.schemaVersion == 4 && data.saveSignature != "GTAINDIA_SAVE_V4") return false;
+            if (data.schemaVersion == CurrentSchemaVersion && data.saveSignature != "GTAINDIA_SAVE_V5") return false;
 
             if (!IsFinite(data.x) || !IsFinite(data.y) || !IsFinite(data.z) ||
                 !IsFinite(data.rotX) || !IsFinite(data.rotY) || !IsFinite(data.rotZ) || !IsFinite(data.rotW) ||
@@ -236,7 +255,12 @@ namespace GTAIndia.Gameplay
 
         private static void Normalize(GameSaveData data)
         {
+            if (data.inventory == null) data.inventory = new List<InventoryEntry>();
+            if (data.missions == null) data.missions = new List<MissionState>();
+            if (data.jobs == null) data.jobs = new List<JobRecord>();
+            if (data.businesses == null) data.businesses = new List<OwnedBusinessRecord>();
             data.schemaVersion = CurrentSchemaVersion;
+            data.saveSignature = "GTAINDIA_SAVE_V5";
             data.cash = Mathf.Max(0, data.cash);
             data.health = Mathf.Max(0f, data.health);
             data.timeOfDay = Mathf.Clamp01(data.timeOfDay);
