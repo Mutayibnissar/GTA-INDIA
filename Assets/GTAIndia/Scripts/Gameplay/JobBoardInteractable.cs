@@ -16,12 +16,30 @@ namespace GTAIndia.Gameplay
                 DialogueUI.Instance?.Show(boardName, "No job board service is available.");
                 return;
             }
+            if (!string.IsNullOrEmpty(manager.ActiveJobId))
+            {
+                JobDefinition active = manager.GetJob(manager.ActiveJobId);
+                DialogueUI.Instance?.Show(boardName, active != null
+                    ? "Active contract: " + active.title + "\\n" + active.description +
+                      "\\nTime limit: " + active.durationMinutes + " minutes. Complete its marked destination."
+                    : "You already have an active contract. Complete or fail it before accepting another.");
+                return;
+            }
+
             JobDefinition next = null;
+            int lowestLockedReputation = int.MaxValue;
             foreach (JobDefinition job in manager.Jobs)
-                if (job != null && manager.CanAccept(job.id)) { next = job; break; }
+                if (job == null) continue;
+                if (manager.CanAccept(job.id)) { next = job; break; }
+                if (job.requiredReputation > manager.PlayerReputation)
+                    lowestLockedReputation = Mathf.Min(lowestLockedReputation, job.requiredReputation);
             if (next == null)
             {
-                DialogueUI.Instance?.Show(boardName, "There are no available contracts right now.");
+                string message = "There are no available contracts right now.";
+                if (lowestLockedReputation != int.MaxValue)
+                    message += "\\nYour reputation: " + manager.PlayerReputation +
+                        ". Earn more reputation to unlock contracts requiring " + lowestLockedReputation + ".";
+                DialogueUI.Instance?.Show(boardName, message);
                 return;
             }
             JobDefinition selected = next;
