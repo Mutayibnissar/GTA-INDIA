@@ -43,6 +43,9 @@ namespace GTAIndia.Gameplay
 
         private bool IsDriving => GameSession.Instance != null && GameSession.Instance.IsInVehicle;
 
+        private void OnApplicationPause(bool paused) { if (paused) Save(); }
+        private void OnApplicationQuit() { Save(); }
+
         public void Save()
         {
             if (IsDriving) { Debug.LogWarning("[GTA-INDIA] Exit the vehicle before saving."); return; }
