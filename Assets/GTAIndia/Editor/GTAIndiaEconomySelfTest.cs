@@ -105,6 +105,7 @@ public static class GTAIndiaEconomySelfTest
             Assert(wallet.Cash == 175, "The follow-up mission should award its configured reward.");
             missionManager.RegisterMission("retry_test", "Retry Test", "", "Reach the marker.", 0);
             missionManager.AcceptMission("retry_test");
+            missionManager.SetActiveObjective("retry_test", "A changed stage.");
             Assert(missionManager.FailActiveMission("Test failure."),
                 "An active mission should be fail-able.");
             Assert(missionManager.GetMission("retry_test").failed &&
@@ -113,8 +114,10 @@ public static class GTAIndiaEconomySelfTest
             Assert(missionManager.RetryMission("retry_test") &&
                 missionManager.ActiveMission != null && missionManager.ActiveMission.id == "retry_test",
                 "A failed mission should be retryable when prerequisites are complete.");
+            Assert(missionManager.ActiveMission.objective == "Reach the marker.",
+                "Retrying a mission should reset its objective to the original stage.");
             missionManager.FailActiveMission("Clean up test state.");
-            passed += 3;
+            passed += 4;
 
             passed += 9;
 
