@@ -116,6 +116,25 @@ namespace GTAIndia.Gameplay
         public JobRecord GetRecord(string id) =>
             string.IsNullOrWhiteSpace(id) ? null : records.Find(r => r != null && r.id == id);
 
+        public float GetRemainingSeconds(string id)
+        {
+            JobDefinition job = GetJob(id);
+            JobRecord record = GetRecord(id);
+            if (job == null || record == null || record.status != JobStatus.Active ||
+                record.acceptedUtcTicks <= 0) return 0f;
+            double elapsed = (DateTime.UtcNow.Ticks - record.acceptedUtcTicks) /
+                (double)TimeSpan.TicksPerSecond;
+            return Mathf.Max(0f, job.durationMinutes * 60f - (float)elapsed);
+        }
+
+        public float GetCooldownRemainingSeconds(string id)
+        {
+            JobRecord record = GetRecord(id);
+            if (record == null || record.nextAvailableUtcTicks <= 0) return 0f;
+            return Mathf.Max(0f, (float)((record.nextAvailableUtcTicks - DateTime.UtcNow.Ticks) /
+                (double)TimeSpan.TicksPerSecond));
+        }
+
         public bool CanAccept(string id)
         {
             JobDefinition job = GetJob(id);
