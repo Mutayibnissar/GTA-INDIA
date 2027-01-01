@@ -684,6 +684,69 @@ public static class SrinagarGreyboxBuilder
                 trafficAgent.SetIntersection(oldCityIntersection);
             }
 
+        // Signal-aware pedestrian crossings at the two major junctions.
+        var boulevardCrossingObject = new GameObject("Boulevard_Pedestrian_Crossing");
+        boulevardCrossingObject.transform.SetParent(world.transform);
+        boulevardCrossingObject.transform.position = new Vector3(8f, 0f, 27f);
+        var boulevardCrossing = boulevardCrossingObject.AddComponent<PedestrianCrossing>();
+        boulevardCrossing.Configure(signal, 5.5f);
+        Transform[] boulevardPedestrianCrossingRoute = new Transform[4];
+        Vector3[] boulevardPedestrianCrossingPoints =
+        {
+            new Vector3(8f, 1.03f, 40f), new Vector3(8f, 1.03f, 27f),
+            new Vector3(8f, 1.03f, 14f), new Vector3(8f, 1.03f, 27f)
+        };
+        for (int i = 0; i < boulevardPedestrianCrossingPoints.Length; i++)
+        {
+            var point = new GameObject("Boulevard_Crossing_Waypoint_" + i);
+            point.transform.SetParent(world.transform);
+            point.transform.position = boulevardPedestrianCrossingPoints[i];
+            boulevardPedestrianCrossingRoute[i] = point.transform;
+        }
+        for (int i = 0; i < 2; i++)
+        {
+            var pedestrian = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            pedestrian.name = "Boulevard_Crossing_Pedestrian_" + (i + 1);
+            pedestrian.transform.SetParent(world.transform);
+            pedestrian.transform.position = boulevardPedestrianCrossingPoints[i * 2];
+            pedestrian.transform.localScale = new Vector3(0.48f, 0.9f, 0.48f);
+            pedestrian.GetComponent<Renderer>().sharedMaterial = buildingA;
+            var walker = pedestrian.AddComponent<PedestrianWalker>();
+            walker.Configure(boulevardPedestrianCrossingRoute, i == 0 ? 0 : 2);
+            walker.SetCrossing(boulevardCrossing);
+        }
+
+        var oldCityCrossingObject = new GameObject("OldCity_Pedestrian_Crossing");
+        oldCityCrossingObject.transform.SetParent(world.transform);
+        oldCityCrossingObject.transform.position = new Vector3(-95f, 0f, -70f);
+        var oldCityCrossing = oldCityCrossingObject.AddComponent<PedestrianCrossing>();
+        oldCityCrossing.Configure(oldCitySignal, 5.5f);
+        Transform[] oldCityCrossingRoute = new Transform[4];
+        Vector3[] oldCityCrossingPoints =
+        {
+            new Vector3(-95f, 1.03f, -55f), new Vector3(-95f, 1.03f, -70f),
+            new Vector3(-95f, 1.03f, -85f), new Vector3(-95f, 1.03f, -70f)
+        };
+        for (int i = 0; i < oldCityCrossingPoints.Length; i++)
+        {
+            var point = new GameObject("OldCity_Crossing_Waypoint_" + i);
+            point.transform.SetParent(world.transform);
+            point.transform.position = oldCityCrossingPoints[i];
+            oldCityCrossingRoute[i] = point.transform;
+        }
+        for (int i = 0; i < 2; i++)
+        {
+            var pedestrian = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            pedestrian.name = "OldCity_Crossing_Pedestrian_" + (i + 1);
+            pedestrian.transform.SetParent(world.transform);
+            pedestrian.transform.position = oldCityCrossingPoints[i * 2];
+            pedestrian.transform.localScale = new Vector3(0.48f, 0.9f, 0.48f);
+            pedestrian.GetComponent<Renderer>().sharedMaterial = buildingB;
+            var walker = pedestrian.AddComponent<PedestrianWalker>();
+            walker.Configure(oldCityCrossingRoute, i == 0 ? 0 : 2);
+            walker.SetCrossing(oldCityCrossing);
+        }
+
         var policeCar = new GameObject("Police_Response_Prototype");
         policeCar.transform.SetParent(world.transform);
         policeCar.transform.position = new Vector3(100f, 0.325f, 27f);
