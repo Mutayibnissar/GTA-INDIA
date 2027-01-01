@@ -82,7 +82,7 @@ Docs/
 2. Clone this repository and open the repository root in Unity Hub as a project. The package manifest installs the Universal Render Pipeline dependency.
 3. In **Edit → Project Settings → Player → Other Settings**, set **Active Input Handling** to **Both** or **Input Manager (Old)**. The prototype uses Unity's legacy `Input` API.
 4. Wait for Unity to resolve packages and compile scripts. Choose **Tools → GTA India → Generate Srinagar Greybox**.
-5. The generator creates the bootstrap scene, persistent materials and five additive district cell scenes, then registers the scenes in Build Settings. Open `Assets/GTAIndia/Scenes/Srinagar_Greybox.unity`.
+5. The generator configures the URP asset, creates the bootstrap scene, persistent materials and five additive district cell scenes, then registers the scenes in Build Settings. Open `Assets/GTAIndia/Scenes/Srinagar_Greybox.unity`.
 6. Run **Tools → GTA India → Validate Current Scene**, then run **Tools → GTA India → Run Economy & Save Self-Tests**. Record the actual Unity Console results before treating the project as verified.
 7. Follow `Docs/SRINAGAR_GREYBOX_SETUP.md` for controls and the guided gameplay loop. Track remaining QA in `Docs/IMPLEMENTATION_STATUS.md`.
 
