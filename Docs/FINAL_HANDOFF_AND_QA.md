@@ -88,3 +88,10 @@ Do not label the project finished until all minimum acceptance checks pass in Un
 - [ ] Confirm the bootstrap scene is first in Build Settings and all five cell scenes are enabled.
 - [ ] Confirm cell scenes load near the player and unload beyond the hysteresis radius without losing player references or breaking collision.
 - [ ] Walk/drive across every district boundary repeatedly and profile scene memory and frame time.
+
+
+## Windows build
+
+- After the generated bootstrap and five cell scenes pass validation, use Tools → GTA India → Build Windows Player.
+- The build tool checks that all enabled Build Settings scene files exist and writes Builds/GTA-INDIA.exe.
+- The Windows player build has not been run in this environment.
