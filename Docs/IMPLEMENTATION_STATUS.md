@@ -143,6 +143,11 @@ This checklist records code committed to `main`. **Implemented** means source co
 | 82 | Add Editor self-tests for traffic signal and route configuration | Committed; 46 assertions authored, not yet executed |
 | 83 | Validate all four vehicle wheel references and wheel physics dimensions | Committed; Editor validation pending |
 | 84 | Validate traffic agents have complete waypoint routes | Committed; Editor validation pending |
+| 85 | Sanitise mission records and reject duplicate or invalid mission IDs | Committed; self-test pending |
+| 86 | Reject cyclic mission prerequisite dependencies | Committed; self-test pending |
+| 87 | Clone mission state on save export/import and recover one active mission | Committed; self-test pending |
+| 88 | Clamp vehicle condition settings and repair inputs | Committed; self-test pending |
+| 89 | Expand Editor self-test coverage to 54 assertions | Committed; not yet executed |
 
 ## Economy and save-data reliability milestone
 
@@ -159,6 +164,16 @@ This checklist records code committed to `main`. **Implemented** means source co
 - Traffic route configuration now filters null waypoints, safely accepts empty routes, clamps movement settings and begins newly configured routes from rest.
 - The Editor self-test now includes traffic signal phase/countdown and route-configuration assertions (46 assertions authored in total).
 - These changes are committed. Unity Editor compilation and Play Mode testing remain pending; no traffic-driving behaviour is marked verified.
+
+## Mission and vehicle-condition hardening milestone
+
+- Mission registration, lookup and import now sanitize null/blank records, duplicate IDs, missing text and negative rewards.
+- Mission prerequisite setup now ignores invalid references and rejects dependency cycles instead of creating permanently locked mission chains.
+- Mission save export/import now clones mission records, avoiding shared mutable state between runtime and save payloads.
+- Mission recovery permits only one active mission and clears invalid or duplicate accepted flags.
+- Vehicle damage settings now clamp to safe ranges; repair ignores NaN/infinite amounts and cannot raise condition above maximum health.
+- Added Editor self-test coverage for mission import sanitisation, single-active recovery, export isolation, prerequisite-cycle rejection and vehicle repair bounds.
+- The self-test now contains 54 authored assertions. They remain unexecuted until run inside Unity Editor.
 
 ## Vehicle and traffic scene-validation milestone
 
