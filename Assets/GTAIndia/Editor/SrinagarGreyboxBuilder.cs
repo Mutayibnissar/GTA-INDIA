@@ -3,6 +3,8 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using System.IO;
 using System.Collections.Generic;
 using GTAIndia.Player;
@@ -30,6 +32,7 @@ public static class SrinagarGreyboxBuilder
     public static void Generate()
     {
         EnsureFolder(Root, "Scenes");
+        EnsureUrpSetup();
         Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
         var world = new GameObject("SRINAGAR_GREYBOX");
@@ -1015,6 +1018,35 @@ public static class SrinagarGreyboxBuilder
         string path = parent + "/" + child;
         if (!AssetDatabase.IsValidFolder(path))
             AssetDatabase.CreateFolder(parent, child);
+    }
+
+    private static void EnsureUrpSetup()
+    {
+        EnsureFolder(Root, "Settings");
+        const string rendererPath = Root + "/Settings/GTAIndia_UniversalRenderer.asset";
+        const string pipelinePath = Root + "/Settings/GTAIndia_URP.asset";
+
+        UniversalRendererData rendererData = AssetDatabase.LoadAssetAtPath<UniversalRendererData>(rendererPath);
+        if (rendererData == null)
+        {
+            rendererData = ScriptableObject.CreateInstance<UniversalRendererData>();
+            rendererData.name = "GTAIndia_UniversalRenderer";
+            AssetDatabase.CreateAsset(rendererData, rendererPath);
+        }
+
+        UniversalRenderPipelineAsset pipeline = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(pipelinePath);
+        if (pipeline == null)
+        {
+            pipeline = UniversalRenderPipelineAsset.Create(rendererData);
+            pipeline.name = "GTAIndia_URP";
+            AssetDatabase.CreateAsset(pipeline, pipelinePath);
+        }
+
+        GraphicsSettings.defaultRenderPipeline = pipeline;
+        QualitySettings.renderPipeline = pipeline;
+        EditorUtility.SetDirty(rendererData);
+        EditorUtility.SetDirty(pipeline);
+        AssetDatabase.SaveAssets();
     }
 
     private static Material MakeMaterial(string name, Color color)
