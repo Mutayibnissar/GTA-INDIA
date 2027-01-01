@@ -58,6 +58,13 @@ public static class GTAIndiaSceneValidator
         if (Object.FindFirstObjectByType<Wallet>() == null) issues.Add("No Wallet found.");
         if (Object.FindFirstObjectByType<JobManager>() == null) issues.Add("No JobManager found.");
         if (Object.FindFirstObjectByType<BusinessManager>() == null) issues.Add("No BusinessManager found.");
+        WorldCellStreamer streamer = Object.FindFirstObjectByType<WorldCellStreamer>();
+        if (streamer == null) issues.Add("No WorldCellStreamer found.");
+        else
+        {
+            if (streamer.ConfiguredCellCount < 5) issues.Add("Expected five configured district cells; found " + streamer.ConfiguredCellCount + ".");
+            if (!streamer.AllCellsAvailableInBuild) issues.Add("One or more district cell scenes are missing from Build Settings.");
+        }
         if (Object.FindFirstObjectByType<Inventory>() == null) issues.Add("No Inventory found.");
         if (Object.FindFirstObjectByType<SaveSystem>() == null) issues.Add("No SaveSystem found.");
         if (Object.FindFirstObjectByType<TrafficSignal>() == null) issues.Add("No TrafficSignal found.");
@@ -101,7 +108,7 @@ public static class GTAIndiaSceneValidator
         {
             Debug.Log("[GTA-INDIA] Scene validation passed. Cameras: " + cameraCount +
                       ", WheelColliders: " + wheelCount + ", pedestrians: " + pedestrianCount +
-                      ", traffic agents: " + trafficCount + ", intersections: " + intersectionCount + ", crossings: " + crossingCount + ", distance LOD: " + distanceLodCount + ", job boards: " + jobBoardCount + ", shops: " + shopCount + ", businesses: " + businessCount + ", doors: " + doorCount + ", mission givers: " + missionNpcCount + ", pickups: " + pickupCount + ".");
+                      ", traffic agents: " + trafficCount + ", intersections: " + intersectionCount + ", crossings: " + crossingCount + ", distance LOD: " + distanceLodCount + ", job boards: " + jobBoardCount + ", shops: " + shopCount + ", businesses: " + businessCount + ", world cells: " + (streamer != null ? streamer.ConfiguredCellCount : 0) + ", doors: " + doorCount + ", mission givers: " + missionNpcCount + ", pickups: " + pickupCount + ".");
         }
         else
         {
