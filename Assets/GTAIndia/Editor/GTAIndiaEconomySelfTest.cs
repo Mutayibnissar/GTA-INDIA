@@ -139,12 +139,13 @@ public static class GTAIndiaEconomySelfTest
             GameObject damagedVehicleObject = new GameObject("GTAIndia_VehicleDamage_Test");
             damagedVehicleObject.AddComponent<Rigidbody>();
             VehicleDamage vehicleDamage = damagedVehicleObject.AddComponent<VehicleDamage>();
-            vehicleDamage.Repair(float.NaN);
-            Assert(vehicleDamage.Health == vehicleDamage.MaxHealth,
-                "Non-finite repair amounts must be ignored.");
             vehicleDamage.Repair(100000f);
-            Assert(vehicleDamage.Health <= vehicleDamage.MaxHealth,
+            float repairedHealth = vehicleDamage.Health;
+            Assert(repairedHealth <= vehicleDamage.MaxHealth,
                 "Vehicle repair must never exceed maximum condition.");
+            vehicleDamage.Repair(float.NaN);
+            Assert(vehicleDamage.Health == repairedHealth,
+                "Non-finite repair amounts must be ignored.");
             UnityEngine.Object.DestroyImmediate(damagedVehicleObject);
             passed += 2;
 
