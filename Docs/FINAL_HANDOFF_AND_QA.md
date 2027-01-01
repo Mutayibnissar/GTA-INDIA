@@ -56,7 +56,7 @@ Committed foundations include:
 ### Performance and release
 - [ ] Profile CPU, GPU, memory, physics and draw calls on the target PC.
 - [ ] Test long sessions, repeated save/load, scene reload and edge-of-world movement.
-- [ ] Replace primitive blockout geometry, capsule pedestrians, placeholder vehicles, materials and UI with original or properly licensed production assets.
+- [ ] Replace primitive blockout geometry, procedural capsule pedestrians, placeholder vehicles, materials and UI with original or properly licensed production assets.
 - [ ] Add production audio/animation assets, accessibility, settings, controller support, NavMesh navigation, movement-compatible traffic phases and performance-verified streaming.
 - [ ] Create and test a Windows build on a clean machine.
 
