@@ -66,6 +66,7 @@ public static class GTAIndiaSceneValidator
         if (Object.FindFirstObjectByType<VehicleController>() == null) issues.Add("No VehicleController found.");
         ValidateVehicleSetup(issues);
         ValidateTrafficRoutes(issues);
+        ValidatePedestrianRoutes(issues);
         if (Object.FindFirstObjectByType<VehicleDamage>() == null) issues.Add("No VehicleDamage found.");
         if (Object.FindFirstObjectByType<VehicleRepairShop>() == null) issues.Add("No VehicleRepairShop found.");
         if (Object.FindFirstObjectByType<WantedLevelTrigger>() == null) issues.Add("No WantedLevelTrigger found.");
@@ -154,6 +155,29 @@ public static class GTAIndiaSceneValidator
             {
                 if (route.GetArrayElementAtIndex(i).objectReferenceValue == null)
                     issues.Add(traffic.name + ": traffic route contains a missing waypoint at index " + i + ".");
+            }
+        }
+    }
+
+    private static void ValidatePedestrianRoutes(List<string> issues)
+    {
+        PedestrianWalker[] pedestrians = Object.FindObjectsByType<PedestrianWalker>(
+            FindObjectsInactive.Include, FindObjectsSortMode.None);
+
+        foreach (PedestrianWalker pedestrian in pedestrians)
+        {
+            SerializedObject serialized = new SerializedObject(pedestrian);
+            SerializedProperty route = serialized.FindProperty("waypoints");
+            if (route == null || !route.isArray || route.arraySize == 0)
+            {
+                issues.Add(pedestrian.name + ": pedestrian route has no waypoints.");
+                continue;
+            }
+
+            for (int i = 0; i < route.arraySize; i++)
+            {
+                if (route.GetArrayElementAtIndex(i).objectReferenceValue == null)
+                    issues.Add(pedestrian.name + ": pedestrian route contains a missing waypoint at index " + i + ".");
             }
         }
     }
