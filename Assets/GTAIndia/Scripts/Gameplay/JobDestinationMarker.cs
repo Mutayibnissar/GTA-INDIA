@@ -9,6 +9,7 @@ namespace GTAIndia.Gameplay
         [SerializeField] private GameObject markerVisual;
         private JobManager manager;
         private bool markerVisible;
+        private bool initialized;
 
         public void Configure(string id, GameObject visual)
         {
@@ -31,7 +32,8 @@ namespace GTAIndia.Gameplay
         {
             bool shouldShow = manager != null && !string.IsNullOrEmpty(jobId) &&
                 string.Equals(manager.ActiveJobId, jobId, System.StringComparison.Ordinal);
-            if (markerVisible == shouldShow) return;
+            if (initialized && markerVisible == shouldShow) return;
+            initialized = true;
             markerVisible = shouldShow;
             if (markerVisual != null) markerVisual.SetActive(shouldShow);
         }
