@@ -36,6 +36,7 @@ namespace GTAIndia.Gameplay
         private const string SaveKey = "GTAIndia_Save_v5";
         private const string BackupKey = "GTAIndia_Save_v5_Backup";
         private const string LegacySaveKey = "GTAIndia_Save_v4";
+        private const string LegacyBackupKey = "GTAIndia_Save_v4_Backup";
         private const string OlderLegacySaveKey = "GTAIndia_Save_v3";
 
         public void Configure(Transform playerTransform) { player = playerTransform; }
@@ -110,12 +111,15 @@ namespace GTAIndia.Gameplay
             }
             else if (!PlayerPrefs.HasKey(BackupKey))
             {
-                string legacyKey = PlayerPrefs.HasKey(LegacySaveKey) ? LegacySaveKey : OlderLegacySaveKey;
-                if (PlayerPrefs.HasKey(legacyKey))
+                string[] legacyKeys = { LegacySaveKey, LegacyBackupKey, OlderLegacySaveKey };
+                foreach (string legacyKey in legacyKeys)
                 {
+                    if (!PlayerPrefs.HasKey(legacyKey)) continue;
                     GameSaveData legacy;
-                    if (TryDeserialize(PlayerPrefs.GetString(legacyKey), out legacy) && IsValid(legacy))
-                        PlayerPrefs.SetString(BackupKey, PlayerPrefs.GetString(legacyKey));
+                    if (!TryDeserialize(PlayerPrefs.GetString(legacyKey), out legacy) || !IsValid(legacy))
+                        continue;
+                    PlayerPrefs.SetString(BackupKey, PlayerPrefs.GetString(legacyKey));
+                    break;
                 }
             }
 
@@ -200,6 +204,7 @@ namespace GTAIndia.Gameplay
             if (TryReadKey(SaveKey, out data)) { sourceKey = SaveKey; return true; }
             if (TryReadKey(BackupKey, out data)) { sourceKey = BackupKey; return true; }
             if (TryReadKey(LegacySaveKey, out data)) { sourceKey = LegacySaveKey; return true; }
+            if (TryReadKey(LegacyBackupKey, out data)) { sourceKey = LegacyBackupKey; return true; }
             if (TryReadKey(OlderLegacySaveKey, out data)) { sourceKey = OlderLegacySaveKey; return true; }
             data = null;
             sourceKey = string.Empty;
