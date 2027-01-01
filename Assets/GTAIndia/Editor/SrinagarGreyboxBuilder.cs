@@ -653,6 +653,15 @@ public static class SrinagarGreyboxBuilder
             "The supply crate reached the waterfront. The tea house is ready for business.", "WaterfrontSupplies", true,
             "Collect the supply crate from Noor Bakery first.");
 
+        var depotFailureZone = new GameObject("Waterfront_Supply_Restricted_Depot_Failure_Zone");
+        depotFailureZone.transform.SetParent(world.transform);
+        depotFailureZone.transform.position = new Vector3(-145f, 1f, -130f);
+        var depotFailureCollider = depotFailureZone.AddComponent<BoxCollider>();
+        depotFailureCollider.size = new Vector3(12f, 4f, 12f);
+        depotFailureCollider.isTrigger = true;
+        depotFailureZone.AddComponent<MissionFailureTrigger>().Configure("waterfront_supply_run",
+            "You entered the secured depot route. The supply contract was cancelled; return to Zara to retry.");
+
         var shop = GameObject.CreatePrimitive(PrimitiveType.Cube);
         shop.name = "Market_Tea_Stall";
         shop.transform.SetParent(world.transform);
