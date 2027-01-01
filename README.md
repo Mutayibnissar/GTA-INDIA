@@ -130,3 +130,7 @@ Docs/
 3. Expand mission authoring, NPC schedules, traffic behaviour, police response and city activities.
 4. Add combat, safehouses, garages, economy, map and production save slots.
 5. Profile and optimise the PC build; then design a separate Android control/performance pass.
+
+## Prototype handoff and QA
+
+See [Docs/FINAL_HANDOFF_AND_QA.md](Docs/FINAL_HANDOFF_AND_QA.md) for the Unity setup sequence, minimum acceptance checks, known release blockers and definition of done. Do not treat committed source code as a verified playable build until the Unity checks have actually passed.
