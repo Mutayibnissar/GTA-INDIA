@@ -398,6 +398,19 @@ public static class GTAIndiaEconomySelfTest
                 "Schema-v4 migration should preserve player position and cash.");
             passed += 2;
 
+            // A damaged v4 primary must still recover its v4 backup.
+            PlayerPrefs.DeleteKey(SaveKey);
+            PlayerPrefs.DeleteKey(BackupKey);
+            versionFour.x = 17f;
+            versionFour.cash = 987;
+            PlayerPrefs.SetString("GTAIndia_Save_v4", "corrupted-v4-primary");
+            PlayerPrefs.SetString("GTAIndia_Save_v4_Backup", JsonUtility.ToJson(versionFour));
+            PlayerPrefs.Save();
+            Assert(saveSystem.Load(), "A valid schema-v4 backup should load when its primary is corrupt.");
+            Assert(wallet.Cash == 987 && Mathf.Abs(player.position.x - 17f) < 0.001f,
+                "Schema-v4 backup recovery should preserve its saved position and cash.");
+            passed += 2;
+
             Debug.Log("[GTA-INDIA] Economy/save self-tests passed: " + passed + " assertions.");
             EditorUtility.DisplayDialog("GTA-INDIA Self-Tests", "Passed " + passed +
                 " economy and save assertions. Run this after opening the project in Unity.", "OK");
@@ -419,6 +432,7 @@ public static class GTAIndiaEconomySelfTest
             PlayerPrefs.DeleteKey("GTAIndia_Save_v5");
             PlayerPrefs.DeleteKey("GTAIndia_Save_v5_Backup");
             PlayerPrefs.DeleteKey("GTAIndia_Save_v4");
+            PlayerPrefs.DeleteKey("GTAIndia_Save_v4_Backup");
             PlayerPrefs.DeleteKey("GTAIndia_Save_v3");
             PlayerPrefs.Save();
             UnityEngine.Object.DestroyImmediate(playerObject);
