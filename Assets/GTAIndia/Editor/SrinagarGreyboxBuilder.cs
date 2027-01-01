@@ -889,7 +889,7 @@ public static class SrinagarGreyboxBuilder
         seat.name = name + "_Seat";
         seat.transform.SetParent(hull.transform);
         seat.transform.localPosition = new Vector3(0f, 0.85f, 0f);
-        seat.transform.localScale = new Vector3(0.65f, 0.4f, 0.8f);
+        seat.transform.localScale = new Vector3(0.65f, 0.4f, 0.12f);
         seat.GetComponent<Renderer>().sharedMaterial = wood;
     }
 
