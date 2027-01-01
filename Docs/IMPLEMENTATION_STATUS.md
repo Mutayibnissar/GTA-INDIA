@@ -321,3 +321,10 @@ Photoreal assets, animation, audio, NavMesh and crowd avoidance, realistic traff
 - The waterfront supply mission now has a restricted-depot failure zone. Entering it during that mission records a failure reason and ends the active attempt.
 - The mission journal exposes retry; retry resets the objective to its original stage so the player must collect the supply crate again.
 - The Editor self-test verifies mission retry restores the original objective. The suite now contains 95 assertions.
+
+
+## Procedural pedestrian animation
+
+- Generated pedestrians now receive a lightweight procedural walk cycle with arm and leg swing driven by actual movement speed.
+- Agent LOD recaches renderers and colliders after procedural limbs are created, then disables distant animation, rendering and collision work together.
+- These are greybox animation primitives, not production character rigs or motion-capture animation.
