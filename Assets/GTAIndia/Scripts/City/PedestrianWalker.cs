@@ -19,6 +19,7 @@ namespace GTAIndia.City
         [SerializeField, Min(0f)] private float vehicleFearRadius = 7f;
         [SerializeField, Min(1f)] private float fleeSpeedMultiplier = 1.45f;
         [SerializeField] private int startIndex;
+        [SerializeField] private PedestrianCrossing crossing;
 
         private int targetIndex;
         private Collider[] ownColliders;
@@ -54,6 +55,7 @@ namespace GTAIndia.City
         private void Update()
         {
             if (!HasRoute || !CleanRoute()) return;
+            if (crossing != null && crossing.ShouldWait(transform.position)) return;
 
             if (reactionTimer > 0f && reactionDirection.sqrMagnitude > 0.01f)
             {
@@ -231,6 +233,8 @@ namespace GTAIndia.City
         {
             if (HasRoute) targetIndex = (targetIndex + 1) % waypoints.Length;
         }
+
+        public void SetCrossing(PedestrianCrossing controller) { crossing = controller; }
 
         public void Configure(Transform[] route, int initialIndex)
         {
