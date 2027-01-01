@@ -25,6 +25,9 @@ public static class GTAIndiaSceneValidator
         int shopCount = Object.FindObjectsByType<ShopCounter>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int doorCount = Object.FindObjectsByType<BuildingDoor>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int signalCount = Object.FindObjectsByType<TrafficSignal>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
+        int intersectionCount = Object.FindObjectsByType<TrafficIntersection>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
+        int jobBoardCount = Object.FindObjectsByType<JobBoardInteractable>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
+        int jobTriggerCount = Object.FindObjectsByType<JobCompletionTrigger>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int missionNpcCount = Object.FindObjectsByType<NPCDialogue>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int pickupCount = Object.FindObjectsByType<ParcelPickup>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int objectiveTriggerCount = Object.FindObjectsByType<MissionObjectiveTrigger>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
@@ -38,6 +41,9 @@ public static class GTAIndiaSceneValidator
         if (shopCount < 5) issues.Add("Expected at least five interactive shops; found " + shopCount + ".");
         if (doorCount < 6) issues.Add("Expected at least six enter/exit doors; found " + doorCount + ".");
         if (signalCount < 2) issues.Add("Expected two traffic signals; found " + signalCount + ".");
+        if (intersectionCount < 2) issues.Add("Expected two traffic intersection controllers; found " + intersectionCount + ".");
+        if (jobBoardCount < 1) issues.Add("No interactive job board found.");
+        if (jobTriggerCount < 1) issues.Add("No job completion trigger found.");
         if (missionNpcCount < 2) issues.Add("Expected at least two mission-giver NPCs; found " + missionNpcCount + ".");
         if (pickupCount < 2) issues.Add("Expected at least two mission pickup objects; found " + pickupCount + ".");
         if (objectiveTriggerCount < 2) issues.Add("Expected at least two mission destination triggers; found " + objectiveTriggerCount + ".");
@@ -46,6 +52,7 @@ public static class GTAIndiaSceneValidator
         if (Object.FindFirstObjectByType<DialogueUI>() == null) issues.Add("No DialogueUI found.");
         if (Object.FindFirstObjectByType<MissionManager>() == null) issues.Add("No MissionManager found.");
         if (Object.FindFirstObjectByType<Wallet>() == null) issues.Add("No Wallet found.");
+        if (Object.FindFirstObjectByType<JobManager>() == null) issues.Add("No JobManager found.");
         if (Object.FindFirstObjectByType<Inventory>() == null) issues.Add("No Inventory found.");
         if (Object.FindFirstObjectByType<SaveSystem>() == null) issues.Add("No SaveSystem found.");
         if (Object.FindFirstObjectByType<TrafficSignal>() == null) issues.Add("No TrafficSignal found.");
@@ -89,7 +96,7 @@ public static class GTAIndiaSceneValidator
         {
             Debug.Log("[GTA-INDIA] Scene validation passed. Cameras: " + cameraCount +
                       ", WheelColliders: " + wheelCount + ", pedestrians: " + pedestrianCount +
-                      ", traffic agents: " + trafficCount + ", shops: " + shopCount + ", doors: " + doorCount + ", mission givers: " + missionNpcCount + ", pickups: " + pickupCount + ".");
+                      ", traffic agents: " + trafficCount + ", intersections: " + intersectionCount + ", job boards: " + jobBoardCount + ", shops: " + shopCount + ", doors: " + doorCount + ", mission givers: " + missionNpcCount + ", pickups: " + pickupCount + ".");
         }
         else
         {
