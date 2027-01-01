@@ -178,6 +178,7 @@ public static class SrinagarGreyboxBuilder
         var wallet = player.AddComponent<Wallet>();
         var inventory = player.AddComponent<Inventory>();
         var missionManager = player.AddComponent<MissionManager>();
+        player.AddComponent<JobManager>();
         player.AddComponent<WantedSystem>();
         player.AddComponent<PlayerHealth>();
         var checkpoints = player.AddComponent<CheckpointSystem>();
@@ -577,6 +578,14 @@ public static class SrinagarGreyboxBuilder
         CreateShopCounter("Jhelum Tea House", "KahwaTin", "Kahwa gift tin", 120,
             new Vector3(145f, 1.1f, -34f), new Vector3(2.8f, 2.2f, 2f), buildingB, world.transform);
 
+        var jobBoard = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        jobBoard.name = "Srinagar_Local_Job_Board";
+        jobBoard.transform.SetParent(world.transform);
+        jobBoard.transform.position = new Vector3(-46f, 1.25f, -8f);
+        jobBoard.transform.localScale = new Vector3(1.5f, 2.5f, 0.35f);
+        jobBoard.GetComponent<Renderer>().sharedMaterial = roof;
+        jobBoard.AddComponent<JobBoardInteractable>();
+
         // A simple enterable shop interior with paired entry/exit interaction points.
         var interior = new GameObject("Shop_Interior_Anchor");
         interior.transform.SetParent(world.transform);
@@ -623,6 +632,16 @@ public static class SrinagarGreyboxBuilder
         restrictedTrigger.isTrigger = true;
         restrictedZone.AddComponent<WantedLevelTrigger>().Configure(1,
             "Restricted depot entered. Police units are responding.");
+
+        // Starter courier contract destination.
+        var courierDestination = new GameObject("Dal_Lake_Courier_Job_Destination");
+        courierDestination.transform.SetParent(world.transform);
+        courierDestination.transform.position = new Vector3(40f, 1.2f, 42f);
+        var courierCollider = courierDestination.AddComponent<BoxCollider>();
+        courierCollider.size = new Vector3(5f, 2.5f, 5f);
+        courierCollider.isTrigger = true;
+        courierDestination.AddComponent<JobCompletionTrigger>().Configure("courier_dal",
+            "The waterfront delivery is complete. Your payment has been transferred.");
 
         // Mission destination trigger at the residential courtyard.
         var objective = new GameObject("Market_Delivery_Destination");
