@@ -21,7 +21,6 @@ namespace GTAIndia.World
         [SerializeField] private Transform player;
         [SerializeField] private WorldCellDefinition[] cells = new WorldCellDefinition[0];
         [SerializeField, Min(0.1f)] private float pollInterval = 1f;
-        [SerializeField] private bool useSceneNameOnly = true;
         private readonly HashSet<string> loading = new HashSet<string>();
         private readonly HashSet<string> unloading = new HashSet<string>();
         private readonly HashSet<string> loadedByStreamer = new HashSet<string>();
@@ -51,10 +50,13 @@ namespace GTAIndia.World
         private IEnumerator LoadCell(string sceneName)
         {
             loading.Add(sceneName);
-            LoadSceneMode mode = LoadSceneMode.Additive;
-            AsyncOperation operation = useSceneNameOnly
-                ? SceneManager.LoadSceneAsync(sceneName, mode)
-                : SceneManager.LoadSceneAsync(sceneName, mode);
+            if (!Application.CanStreamedLevelBeLoaded(sceneName))
+            {
+                Debug.LogError("[GTA-INDIA] World cell is not enabled in Build Settings: " + sceneName, this);
+                loading.Remove(sceneName);
+                yield break;
+            }
+            AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
             if (operation == null)
             {
                 Debug.LogError("[GTA-INDIA] Could not start loading world cell: " + sceneName, this);
@@ -83,6 +85,21 @@ namespace GTAIndia.World
         {
             player = playerRoot;
             cells = definitions ?? new WorldCellDefinition[0];
+        }
+
+        private void OnValidate()
+        {
+            pollInterval = Mathf.Max(0.1f, pollInterval);
+            if (cells == null) return;
+            HashSet<string> seen = new HashSet<string>(StringComparer.Ordinal);
+            foreach (WorldCellDefinition cell in cells)
+            {
+                if (cell == null) continue;
+                cell.loadRadius = Mathf.Max(10f, cell.loadRadius);
+                cell.unloadRadius = Mathf.Max(cell.loadRadius + 10f, cell.unloadRadius);
+                if (!string.IsNullOrWhiteSpace(cell.sceneName) && !seen.Add(cell.sceneName.Trim()))
+                    Debug.LogWarning("[GTA-INDIA] Duplicate world cell scene configured: " + cell.sceneName, this);
+            }
         }
 
         private void OnDisable()
