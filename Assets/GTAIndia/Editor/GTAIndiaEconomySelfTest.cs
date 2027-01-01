@@ -10,8 +10,8 @@ using UnityEngine;
 
 public static class GTAIndiaEconomySelfTest
 {
-    private const string SaveKey = "GTAIndia_Save_v4";
-    private const string BackupKey = "GTAIndia_Save_v4_Backup";
+    private const string SaveKey = "GTAIndia_Save_v5";
+    private const string BackupKey = "GTAIndia_Save_v5_Backup";
     private const string LegacyKey = "GTAIndia_Save_v3";
 
     [MenuItem("Tools/GTA India/Run Economy & Save Self-Tests")]
@@ -285,12 +285,18 @@ public static class GTAIndiaEconomySelfTest
             player.position = new Vector3(99f, 99f, 99f);
             wallet.SetCash(5);
             inventory.ReplaceContents(null);
+            jobManager.ImportRecords(new List<JobRecord>(), 0);
+            businessManager.ImportRecords(new List<OwnedBusinessRecord>());
             Assert(saveSystem.Load(), "A newly written save should load.");
             Assert(Vector3.Distance(player.position, new Vector3(12f, 3f, -8f)) < 0.001f,
                 "Save/load must restore player position.");
             Assert(wallet.Cash == 1234, "Save/load must restore wallet cash.");
             Assert(inventory.Count("parcel") == 7, "Save/load must restore inventory.");
-            passed += 4;
+            Assert(jobManager.PlayerReputation == 1, "Unified save must restore job reputation.");
+            Assert(jobManager.GetRecord("courier_dal") != null && jobManager.GetRecord("courier_dal").status == JobStatus.Completed,
+                "Unified save must restore completed job records.");
+            Assert(businessManager.IsOwned("kahwa_stall"), "Unified save must restore business ownership.");
+            passed += 7;
 
             // A second save should retain the first valid save as backup.
             wallet.SetCash(2222);
@@ -355,6 +361,10 @@ public static class GTAIndiaEconomySelfTest
             PlayerPrefs.DeleteKey("GTAIndia_Jobs_v1");
             PlayerPrefs.DeleteKey("GTAIndia_Jobs_v2");
             PlayerPrefs.DeleteKey("GTAIndia_Businesses_v1");
+            PlayerPrefs.DeleteKey("GTAIndia_Save_v5");
+            PlayerPrefs.DeleteKey("GTAIndia_Save_v5_Backup");
+            PlayerPrefs.DeleteKey("GTAIndia_Save_v4");
+            PlayerPrefs.DeleteKey("GTAIndia_Save_v3");
             PlayerPrefs.Save();
             UnityEngine.Object.DestroyImmediate(playerObject);
             UnityEngine.Object.DestroyImmediate(host);
