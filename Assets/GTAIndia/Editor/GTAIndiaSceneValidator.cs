@@ -27,6 +27,7 @@ public static class GTAIndiaSceneValidator
         int signalCount = Object.FindObjectsByType<TrafficSignal>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int intersectionCount = Object.FindObjectsByType<TrafficIntersection>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int crossingCount = Object.FindObjectsByType<PedestrianCrossing>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
+        int distanceLodCount = Object.FindObjectsByType<WorldDistanceLod>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int jobBoardCount = Object.FindObjectsByType<JobBoardInteractable>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int jobTriggerCount = Object.FindObjectsByType<JobCompletionTrigger>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int businessCount = Object.FindObjectsByType<BusinessInteractable>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
@@ -48,8 +49,8 @@ public static class GTAIndiaSceneValidator
         if (jobTriggerCount < 1) issues.Add("No job completion trigger found.");
         if (businessCount < 4) issues.Add("Expected four purchasable business locations; found " + businessCount + ".");
         if (missionNpcCount < 2) issues.Add("Expected at least two mission-giver NPCs; found " + missionNpcCount + ".");
-        if (pickupCount < 2) issues.Add("Expected at least two mission pickup objects; found " + pickupCount + ".");
-        if (objectiveTriggerCount < 2) issues.Add("Expected at least two mission destination triggers; found " + objectiveTriggerCount + ".");
+        if (pickupCount < 3) issues.Add("Expected at least three mission pickup objects; found " + pickupCount + ".");
+        if (objectiveTriggerCount < 4) issues.Add("Expected four mission stage/destination triggers; found " + objectiveTriggerCount + ".");
         if (pedestrianCount < 12) issues.Add("Expected at least twelve pedestrian agents across the district; found " + pedestrianCount + ".");
         if (Object.FindFirstObjectByType<PlayerInteractor>() == null) issues.Add("No PlayerInteractor found.");
         if (Object.FindFirstObjectByType<DialogueUI>() == null) issues.Add("No DialogueUI found.");
@@ -100,7 +101,7 @@ public static class GTAIndiaSceneValidator
         {
             Debug.Log("[GTA-INDIA] Scene validation passed. Cameras: " + cameraCount +
                       ", WheelColliders: " + wheelCount + ", pedestrians: " + pedestrianCount +
-                      ", traffic agents: " + trafficCount + ", intersections: " + intersectionCount + ", crossings: " + crossingCount + ", job boards: " + jobBoardCount + ", shops: " + shopCount + ", businesses: " + businessCount + ", doors: " + doorCount + ", mission givers: " + missionNpcCount + ", pickups: " + pickupCount + ".");
+                      ", traffic agents: " + trafficCount + ", intersections: " + intersectionCount + ", crossings: " + crossingCount + ", distance LOD: " + distanceLodCount + ", job boards: " + jobBoardCount + ", shops: " + shopCount + ", businesses: " + businessCount + ", doors: " + doorCount + ", mission givers: " + missionNpcCount + ", pickups: " + pickupCount + ".");
         }
         else
         {
