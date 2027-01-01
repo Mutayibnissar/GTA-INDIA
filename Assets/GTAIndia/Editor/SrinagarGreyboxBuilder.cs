@@ -31,6 +31,20 @@ public static class SrinagarGreyboxBuilder
         Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
         var world = new GameObject("SRINAGAR_GREYBOX");
+        var audioManager = world.AddComponent<WorldAudioManager>();
+        var ambienceObject = new GameObject("World_Ambience_AudioSource");
+        ambienceObject.transform.SetParent(world.transform);
+        var ambienceSource = ambienceObject.AddComponent<AudioSource>();
+        ambienceSource.playOnAwake = false;
+        ambienceSource.loop = true;
+        ambienceSource.spatialBlend = 0f;
+        var musicObject = new GameObject("World_Music_AudioSource");
+        musicObject.transform.SetParent(world.transform);
+        var musicSource = musicObject.AddComponent<AudioSource>();
+        musicSource.playOnAwake = false;
+        musicSource.loop = true;
+        musicSource.spatialBlend = 0f;
+        audioManager.Configure(ambienceSource, musicSource);
         var ground = MakeMaterial("Ground", new Color(0.34f, 0.39f, 0.31f));
         var asphalt = MakeMaterial("Road_Asphalt", new Color(0.16f, 0.17f, 0.18f));
         var concrete = MakeMaterial("Promenade_Stone", new Color(0.58f, 0.55f, 0.48f));
