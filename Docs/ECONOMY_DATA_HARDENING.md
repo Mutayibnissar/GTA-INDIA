@@ -81,3 +81,13 @@ Runtime source changes and the Editor self-test are committed to GitHub. They ha
 4. Test checkpoint restoration and wanted-state transitions.
 5. Add explicit migrations when a future save-format version is introduced.
 6. Add save-slot UI and platform-specific storage only after local reliability is verified.
+
+
+## Job contracts and small-business economy
+
+- Starter jobs use UTC deadlines, automatically fail when overdue, apply cooldowns, and allow only one active contract at a time.
+- Completed jobs award configured cash and reputation rewards. Reputation gates higher-tier contracts and is persisted with job records.
+- Job save v2 migrates v1 records and sanitizes malformed timestamps and duplicate active contracts.
+- Four business locations can be purchased using wallet cash. Each owned business accrues capped hourly income, including a maximum 24-hour offline window; revenue is collected through the business interaction.
+- Business records use a separate PlayerPrefs payload. They are not yet part of the main schema-v4 save envelope.
+- The Editor self-test includes timed contract failure, reputation rewards, business purchase, hourly accrual and revenue collection. The current source contains 76 assertions, none executed in this environment.
