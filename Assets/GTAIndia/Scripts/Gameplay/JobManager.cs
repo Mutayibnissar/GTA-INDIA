@@ -63,7 +63,9 @@ namespace GTAIndia.Gameplay
                 }
                 records.Add(new JobRecord { id = source.id, status = status,
                     completions = Mathf.Max(0, source.completions),
-                    acceptedUtcTicks = status == JobStatus.Active && source.acceptedUtcTicks > 0 && source.acceptedUtcTicks <= DateTime.UtcNow.Ticks ? source.acceptedUtcTicks : 0,
+                    acceptedUtcTicks = status == JobStatus.Active
+                        ? (source.acceptedUtcTicks > 0 && source.acceptedUtcTicks <= DateTime.UtcNow.Ticks
+                            ? source.acceptedUtcTicks : DateTime.UtcNow.Ticks) : 0,
                     nextAvailableUtcTicks = Math.Max(0, source.nextAvailableUtcTicks) });
             }
             playerReputation = Mathf.Max(0, reputation);
