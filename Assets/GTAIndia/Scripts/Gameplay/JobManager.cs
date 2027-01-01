@@ -25,16 +25,27 @@ namespace GTAIndia.Gameplay
         public string id;
         public JobStatus status;
         public int completions;
+        public long acceptedUtcTicks;
         public long nextAvailableUtcTicks;
     }
 
-    /// <summary>Data-driven starter job board. Rewards are issued once per active job run.</summary>
+    /// <summary>Single-contract job board with persisted deadlines and exactly-once payouts.</summary>
     public class JobManager : MonoBehaviour
     {
         [SerializeField] private List<JobDefinition> jobs = new List<JobDefinition>();
         [SerializeField] private List<JobRecord> records = new List<JobRecord>();
-        private const string SaveKey = "GTAIndia_Jobs_v1";
+        [SerializeField] private int playerReputation;
+        private const string SaveKey = "GTAIndia_Jobs_v2";
         public IReadOnlyList<JobDefinition> Jobs => jobs;
+        public int PlayerReputation => playerReputation;
+        public string ActiveJobId
+        {
+            get
+            {
+                JobRecord active = records.Find(r => r != null && r.status == JobStatus.Active);
+                return active != null ? active.id : string.Empty;
+            }
+        }
 
         private void Awake()
         {
@@ -42,7 +53,10 @@ namespace GTAIndia.Gameplay
             if (records == null) records = new List<JobRecord>();
             SeedDefaults();
             Load();
+            ExpireOverdueJobs();
         }
+
+        private void Update() => ExpireOverdueJobs();
 
         private void SeedDefaults()
         {
@@ -60,19 +74,19 @@ namespace GTAIndia.Gameplay
                 location = location, reward = reward, durationMinutes = minutes });
         }
 
-        public JobRecord GetRecord(string id)
-        {
-            if (string.IsNullOrWhiteSpace(id)) return null;
-            return records.Find(r => r != null && r.id == id);
-        }
+        public JobDefinition GetJob(string id) =>
+            string.IsNullOrWhiteSpace(id) ? null : jobs.Find(j => j != null && j.id == id);
+
+        public JobRecord GetRecord(string id) =>
+            string.IsNullOrWhiteSpace(id) ? null : records.Find(r => r != null && r.id == id);
 
         public bool CanAccept(string id)
         {
-            JobDefinition job = jobs.Find(j => j != null && j.id == id);
+            JobDefinition job = GetJob(id);
             JobRecord record = GetRecord(id);
-            if (job == null || (record != null && record.status == JobStatus.Active)) return false;
+            if (job == null || !string.IsNullOrEmpty(ActiveJobId)) return false;
             if (record != null && record.nextAvailableUtcTicks > DateTime.UtcNow.Ticks) return false;
-            return true;
+            return playerReputation >= Mathf.Max(0, job.requiredReputation);
         }
 
         public bool Accept(string id)
@@ -81,6 +95,7 @@ namespace GTAIndia.Gameplay
             JobRecord record = GetRecord(id);
             if (record == null) { record = new JobRecord { id = id }; records.Add(record); }
             record.status = JobStatus.Active;
+            record.acceptedUtcTicks = DateTime.UtcNow.Ticks;
             Save();
             return true;
         }
@@ -88,12 +103,19 @@ namespace GTAIndia.Gameplay
         public bool Complete(string id)
         {
             JobRecord record = GetRecord(id);
-            JobDefinition job = jobs.Find(j => j != null && j.id == id);
-            if (record == null || job == null || record.status != JobStatus.Active) return false;
+            JobDefinition job = GetJob(id);
+            if (record == null || job == null || record.status != JobStatus.Active ||
+                !string.Equals(ActiveJobId, id, StringComparison.Ordinal)) return false;
+            if (IsOverdue(job, record))
+            {
+                Fail(id);
+                return false;
+            }
+
             record.status = JobStatus.Completed;
+            record.acceptedUtcTicks = 0;
             if (record.completions < int.MaxValue) record.completions++;
-            int cooldown = Mathf.Max(0, job.cooldownMinutes);
-            record.nextAvailableUtcTicks = DateTime.UtcNow.AddMinutes(cooldown).Ticks;
+            record.nextAvailableUtcTicks = SafeFutureTicks(Mathf.Max(0, job.cooldownMinutes));
             Wallet wallet = GetComponent<Wallet>();
             if (wallet != null) wallet.AddCash(Mathf.Max(0, job.reward));
             Save();
@@ -103,15 +125,52 @@ namespace GTAIndia.Gameplay
         public bool Fail(string id)
         {
             JobRecord record = GetRecord(id);
-            if (record == null || record.status != JobStatus.Active) return false;
+            if (record == null || record.status != JobStatus.Active ||
+                !string.Equals(ActiveJobId, id, StringComparison.Ordinal)) return false;
             record.status = JobStatus.Failed;
+            record.acceptedUtcTicks = 0;
+            JobDefinition job = GetJob(id);
+            record.nextAvailableUtcTicks = SafeFutureTicks(job != null ? Mathf.Max(0, job.cooldownMinutes) : 0);
             Save();
             return true;
         }
 
+        public void SetReputation(int value)
+        {
+            playerReputation = Mathf.Max(0, value);
+        }
+
+        private void ExpireOverdueJobs()
+        {
+            string activeId = ActiveJobId;
+            if (string.IsNullOrEmpty(activeId)) return;
+            JobDefinition job = GetJob(activeId);
+            JobRecord record = GetRecord(activeId);
+            if (job != null && record != null && IsOverdue(job, record)) Fail(activeId);
+        }
+
+        private static bool IsOverdue(JobDefinition job, JobRecord record)
+        {
+            if (job == null || record == null || record.acceptedUtcTicks <= 0) return false;
+            long durationTicks = TimeSpan.FromMinutes(Mathf.Max(1, job.durationMinutes)).Ticks;
+            long deadline = record.acceptedUtcTicks > long.MaxValue - durationTicks
+                ? long.MaxValue : record.acceptedUtcTicks + durationTicks;
+            return DateTime.UtcNow.Ticks > deadline;
+        }
+
+        private static long SafeFutureTicks(int minutes)
+        {
+            long delta = TimeSpan.FromMinutes(minutes).Ticks;
+            long now = DateTime.UtcNow.Ticks;
+            return now > long.MaxValue - delta ? long.MaxValue : now + delta;
+        }
+
         public void Save()
         {
-            PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(new JobSaveData { records = records }));
+            PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(new JobSaveData
+            {
+                records = records, reputation = playerReputation
+            }));
             PlayerPrefs.Save();
         }
 
@@ -123,15 +182,33 @@ namespace GTAIndia.Gameplay
                 JobSaveData data = JsonUtility.FromJson<JobSaveData>(PlayerPrefs.GetString(SaveKey));
                 if (data == null || data.records == null) return;
                 records = new List<JobRecord>();
-                HashSet<string> seen = new HashSet<string>();
+                HashSet<string> seen = new HashSet<string>(StringComparer.Ordinal);
                 foreach (JobRecord record in data.records)
-                    if (record != null && !string.IsNullOrWhiteSpace(record.id) && seen.Add(record.id) &&
-                        jobs.Exists(j => j != null && j.id == record.id))
-                        records.Add(record);
+                {
+                    if (record == null || string.IsNullOrWhiteSpace(record.id) ||
+                        !seen.Add(record.id) || GetJob(record.id) == null) continue;
+                    record.completions = Mathf.Max(0, record.completions);
+                    if (!Enum.IsDefined(typeof(JobStatus), record.status)) record.status = JobStatus.Available;
+                    records.Add(record);
+                }
+                playerReputation = Mathf.Max(0, data.reputation);
+                // Recover at most one active contract from persisted data.
+                bool keptActive = false;
+                foreach (JobRecord record in records)
+                {
+                    if (record.status != JobStatus.Active) continue;
+                    if (!keptActive) keptActive = true;
+                    else { record.status = JobStatus.Failed; record.acceptedUtcTicks = 0; }
+                }
             }
             catch (Exception ex) { Debug.LogWarning("[GTA-INDIA] Job save could not be loaded: " + ex.Message); }
         }
 
-        [Serializable] private class JobSaveData { public List<JobRecord> records = new List<JobRecord>(); }
+        [Serializable]
+        private class JobSaveData
+        {
+            public List<JobRecord> records = new List<JobRecord>();
+            public int reputation;
+        }
     }
 }
