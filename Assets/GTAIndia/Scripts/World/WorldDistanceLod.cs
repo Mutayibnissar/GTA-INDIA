@@ -12,8 +12,10 @@ namespace GTAIndia.World
 
         private Behaviour[] behaviours;
         private Renderer[] renderers;
+        private Collider[] colliders;
         private bool[] originalBehaviourStates;
         private bool[] originalRendererStates;
+        private bool[] originalColliderStates;
         private bool farState;
         private float timer;
 
@@ -21,12 +23,16 @@ namespace GTAIndia.World
         {
             behaviours = GetComponents<Behaviour>();
             renderers = GetComponentsInChildren<Renderer>(true);
+            colliders = GetComponentsInChildren<Collider>(true);
             originalBehaviourStates = new bool[behaviours.Length];
             originalRendererStates = new bool[renderers.Length];
+            originalColliderStates = new bool[colliders.Length];
             for (int i = 0; i < behaviours.Length; i++)
                 originalBehaviourStates[i] = behaviours[i] != null && behaviours[i].enabled;
             for (int i = 0; i < renderers.Length; i++)
                 originalRendererStates[i] = renderers[i] != null && renderers[i].enabled;
+            for (int i = 0; i < colliders.Length; i++)
+                originalColliderStates[i] = colliders[i] != null && colliders[i].enabled;
             ClampSettings();
         }
 
@@ -70,6 +76,8 @@ namespace GTAIndia.World
             }
             for (int i = 0; i < renderers.Length; i++)
                 if (renderers[i] != null) renderers[i].enabled = far ? false : originalRendererStates[i];
+            for (int i = 0; i < colliders.Length; i++)
+                if (colliders[i] != null) colliders[i].enabled = far ? false : originalColliderStates[i];
         }
 
         private void ClampSettings()
