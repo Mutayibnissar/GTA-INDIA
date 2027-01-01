@@ -345,3 +345,9 @@ Photoreal assets, animation, audio, NavMesh and crowd avoidance, realistic traff
 
 
 - The Editor suite also invokes the configured mission failure trigger and verifies that it fails only the matching active mission. The authored assertion count is now 97.
+
+
+## Windows build automation
+
+- Added Tools → GTA India → Build Windows Player. It validates enabled Build Settings scene paths and invokes the Standalone Windows 64-bit build pipeline.
+- Output target: Builds/GTA-INDIA.exe. This command is authored but has not been executed.
