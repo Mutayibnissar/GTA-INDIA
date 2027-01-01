@@ -22,7 +22,7 @@ Committed foundations include:
 6. Run Tools → GTA India → Generate Srinagar Greybox.
 7. Open `Assets/GTAIndia/Scenes/Srinagar_Greybox.unity`.
 8. Run Tools → GTA India → Validate Current Scene and resolve all reported errors.
-9. Run Tools → GTA India → Run Economy & Save Self-Tests. Record the actual pass/fail result and Unity version; the source currently contains 76 assertions, but these assertions have not been executed in this environment.
+9. Run Tools → GTA India → Run Economy & Save Self-Tests. Record the actual pass/fail result and Unity version; the source currently contains 79 assertions, but these assertions have not been executed in this environment.
 10. Enter Play Mode and complete the acceptance checks below.
 
 ## Minimum acceptance checks
