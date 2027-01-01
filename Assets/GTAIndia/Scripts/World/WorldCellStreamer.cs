@@ -26,6 +26,19 @@ namespace GTAIndia.World
         private readonly HashSet<string> loadedByStreamer = new HashSet<string>();
         private float pollTimer;
 
+        public int ConfiguredCellCount => cells == null ? 0 : cells.Length;
+        public bool AllCellsAvailableInBuild
+        {
+            get
+            {
+                if (cells == null || cells.Length == 0) return false;
+                foreach (WorldCellDefinition cell in cells)
+                    if (cell == null || string.IsNullOrWhiteSpace(cell.sceneName) ||
+                        !Application.CanStreamedLevelBeLoaded(cell.sceneName)) return false;
+                return true;
+            }
+        }
+
         private void Update()
         {
             if (player == null || cells == null) return;
