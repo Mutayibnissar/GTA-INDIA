@@ -71,7 +71,7 @@ The test creates temporary GameObjects and PlayerPrefs test keys and cleans them
 
 ## Verification status
 
-Runtime source changes and the Editor self-test are committed to GitHub. They have NOT been compiled or executed in Unity in this environment. The 95 assertion calls are authored, not yet passed. Do not mark this milestone as verified until the menu test runs successfully in Unity 6.
+Runtime source changes and the Editor self-test are committed to GitHub. They have NOT been compiled or executed in Unity in this environment. The 96 assertion calls are authored, not yet passed. Do not mark this milestone as verified until the menu test runs successfully in Unity 6.
 
 ## Next QA gates
 
@@ -90,7 +90,7 @@ Runtime source changes and the Editor self-test are committed to GitHub. They ha
 - Job save v2 migrates v1 records and sanitizes malformed timestamps and duplicate active contracts.
 - Four business locations can be purchased using wallet cash. Each owned business accrues capped hourly income, including a maximum 24-hour offline window; revenue is collected through the business interaction.
 - Business records are mirrored in their local payload and included in the unified schema-v5 save envelope.
-- The Editor self-test includes timed contract failure, reputation rewards, business purchase, hourly accrual and revenue collection. The current source contains 95 assertions, none executed in this environment.
+- The Editor self-test includes timed contract failure, reputation rewards, business purchase, hourly accrual and revenue collection. The current source contains 96 assertions, none executed in this environment.
 
 
 ## Unified save schema v5
@@ -107,6 +107,6 @@ Runtime source changes and the Editor self-test are committed to GitHub. They ha
 
 ## Mission retries and streaming project setup
 
-- Mission states now persist a failed flag and failure reason; the mission journal shows failed state and exposes a retry action.
+- Mission states now persist a failed flag, failure reason and original objective; export/import preserves retry state, and the mission journal shows failed state and exposes a retry action.
 - The Editor builder generates five additive cell scenes, writes shared materials as assets and registers the bootstrap and cell scenes in Build Settings. Scene generation and runtime transitions are still unverified.
 - The repository now includes a Unity 6.0.23f1 ProjectVersion declaration and URP package manifest.
