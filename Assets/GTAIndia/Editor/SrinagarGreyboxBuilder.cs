@@ -179,6 +179,7 @@ public static class SrinagarGreyboxBuilder
         var inventory = player.AddComponent<Inventory>();
         var missionManager = player.AddComponent<MissionManager>();
         player.AddComponent<JobManager>();
+        player.AddComponent<BusinessManager>();
         player.AddComponent<WantedSystem>();
         player.AddComponent<PlayerHealth>();
         var checkpoints = player.AddComponent<CheckpointSystem>();
@@ -568,6 +569,7 @@ public static class SrinagarGreyboxBuilder
         shop.transform.localScale = new Vector3(2.2f, 2.2f, 1.8f);
         shop.GetComponent<Renderer>().sharedMaterial = buildingA;
         shop.AddComponent<ShopCounter>().Configure("Chai & Kahwa Stall", "KashmiriTea", "Kashmiri kahwa", 40);
+        shop.AddComponent<BusinessInteractable>().Configure("kahwa_stall");
 
         CreateShopCounter("Old City Saffron & Dry Fruit", "SaffronPacket", "Kashmiri saffron packet", 180,
             new Vector3(-64f, 1.1f, -27f), new Vector3(2.8f, 2.2f, 2f), buildingA, world.transform);
@@ -726,6 +728,12 @@ public static class SrinagarGreyboxBuilder
         shop.transform.localScale = scale;
         shop.GetComponent<Renderer>().sharedMaterial = material;
         shop.AddComponent<ShopCounter>().Configure(shopName, itemId, itemName, price);
+        string businessId = string.Empty;
+        if (shopName.Contains("Craft")) businessId = "craft_kiosk";
+        else if (shopName.Contains("Bakery")) businessId = "bakery_counter";
+        else if (shopName.Contains("Jhelum")) businessId = "boat_supply";
+        if (!string.IsNullOrEmpty(businessId))
+            shop.AddComponent<BusinessInteractable>().Configure(businessId);
     }
 
     private static void CreateInteriorSpace(string name, Vector3 exteriorDoorPosition, Vector3 interiorCentre,
