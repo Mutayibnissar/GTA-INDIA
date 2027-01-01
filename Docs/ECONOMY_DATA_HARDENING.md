@@ -71,7 +71,7 @@ The test creates temporary GameObjects and PlayerPrefs test keys and cleans them
 
 ## Verification status
 
-Runtime source changes and the Editor self-test are committed to GitHub. They have NOT been compiled or executed in Unity in this environment. The 79 assertion calls are authored, not yet passed. Do not mark this milestone as verified until the menu test runs successfully in Unity 6.
+Runtime source changes and the Editor self-test are committed to GitHub. They have NOT been compiled or executed in Unity in this environment. The 90 assertion calls are authored, not yet passed. Do not mark this milestone as verified until the menu test runs successfully in Unity 6.
 
 ## Next QA gates
 
@@ -89,8 +89,8 @@ Runtime source changes and the Editor self-test are committed to GitHub. They ha
 - Completed jobs award configured cash and reputation rewards. Reputation gates higher-tier contracts and is persisted with job records.
 - Job save v2 migrates v1 records and sanitizes malformed timestamps and duplicate active contracts.
 - Four business locations can be purchased using wallet cash. Each owned business accrues capped hourly income, including a maximum 24-hour offline window; revenue is collected through the business interaction.
-- Business records use a separate PlayerPrefs payload. They are not yet part of the main schema-v4 save envelope.
-- The Editor self-test includes timed contract failure, reputation rewards, business purchase, hourly accrual and revenue collection. The current source contains 79 assertions, none executed in this environment.
+- Business records are mirrored in their local payload and included in the unified schema-v5 save envelope.
+- The Editor self-test includes timed contract failure, reputation rewards, business purchase, hourly accrual and revenue collection. The current source contains 90 assertions, none executed in this environment.
 
 
 ## Unified save schema v5
@@ -103,3 +103,10 @@ Runtime source changes and the Editor self-test are committed to GitHub. They ha
 
 - All five starter job types now have configured destination triggers. Job completion remains ID-specific and cannot pay out when the player enters a different contract destination.
 - Starter job cooldowns prevent immediate repetition and let the job board offer the next available contract.
+
+
+## Mission retries and streaming project setup
+
+- Mission states now persist a failed flag and failure reason; the mission journal shows failed state and exposes a retry action.
+- The Editor builder generates five additive cell scenes, writes shared materials as assets and registers the bootstrap and cell scenes in Build Settings. Scene generation and runtime transitions are still unverified.
+- The repository now includes a Unity 6.0.23f1 ProjectVersion declaration and URP package manifest.
