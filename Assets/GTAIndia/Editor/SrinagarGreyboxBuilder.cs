@@ -709,6 +709,15 @@ public static class SrinagarGreyboxBuilder
         courierDestination.AddComponent<JobCompletionTrigger>().Configure("courier_dal",
             "The waterfront delivery is complete. Your payment has been transferred.");
 
+        CreateJobDestination(world.transform, "OldCity_Market_Runner_Destination", "market_runner",
+            new Vector3(-125f, 1.2f, -94f), "The Old City market order has been delivered.");
+        CreateJobDestination(world.transform, "Workshop_Garage_Helper_Destination", "garage_helper",
+            new Vector3(145f, 1.2f, -90f), "The workshop shift is complete. Your wage and reputation have been credited.");
+        CreateJobDestination(world.transform, "Commercial_Street_Shop_Shift_Destination", "shop_shift",
+            new Vector3(-26f, 1.2f, -8f), "Your shop shift is complete. Thank you for helping the neighbourhood store.");
+        CreateJobDestination(world.transform, "City_Centre_Private_Driver_Destination", "driver_hire",
+            new Vector3(8f, 1.2f, 27f), "The passenger trip is complete. Your fare and reputation have been credited.");
+
         // Mission destination trigger at the residential courtyard.
         var objective = new GameObject("Market_Delivery_Destination");
         objective.transform.SetParent(world.transform);
@@ -850,6 +859,18 @@ public static class SrinagarGreyboxBuilder
         EditorSceneManager.SaveScene(scene, ScenePath);
         Selection.activeGameObject = world;
         Debug.Log("Srinagar greybox generated at " + ScenePath + ". Replace placeholder geometry with licensed, optimized assets as the project matures.");
+    }
+
+    private static void CreateJobDestination(Transform parent, string objectName, string jobId,
+        Vector3 position, string message)
+    {
+        GameObject destination = new GameObject(objectName);
+        destination.transform.SetParent(parent);
+        destination.transform.position = position;
+        BoxCollider trigger = destination.AddComponent<BoxCollider>();
+        trigger.size = new Vector3(6f, 2.5f, 6f);
+        trigger.isTrigger = true;
+        destination.AddComponent<JobCompletionTrigger>().Configure(jobId, message);
     }
 
     private static void CreateShopCounter(string shopName, string itemId, string itemName, int price,
