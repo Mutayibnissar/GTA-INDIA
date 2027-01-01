@@ -19,6 +19,9 @@ namespace GTAIndia.City
         private Rigidbody body;
         private int targetIndex;
         private TrafficSignal trafficSignal;
+        private TrafficIntersection intersection;
+        private bool hasIntersectionReservation;
+        private bool enteredIntersection;
         private float currentSpeed;
         private readonly RaycastHit[] trafficHits = new RaycastHit[8];
 
@@ -60,7 +63,7 @@ namespace GTAIndia.City
             }
 
             Vector3 direction = offset.normalized;
-            bool mustStop = IsSignalStopRequired(direction) || IsVehicleAhead(direction);
+            bool mustStop = IsSignalStopRequired(direction) || IsIntersectionStopRequired() || IsVehicleAhead(direction);
             float targetSpeed = mustStop ? 0f : cruiseSpeed;
             currentSpeed = Mathf.MoveTowards(currentSpeed, targetSpeed, acceleration * Time.fixedDeltaTime);
 
@@ -85,6 +88,32 @@ namespace GTAIndia.City
             if (distance > signalStopDistance || distance < 0.1f) return false;
 
             return Vector3.Dot(direction, toSignal.normalized) > 0.35f;
+        }
+
+        private bool IsIntersectionStopRequired()
+        {
+            if (intersection == null) return false;
+            bool inside = intersection.IsInsideConflictZone(body.position);
+            if (hasIntersectionReservation && inside) enteredIntersection = true;
+            if (hasIntersectionReservation && enteredIntersection && !inside)
+            {
+                intersection.Release(this);
+                hasIntersectionReservation = false;
+                enteredIntersection = false;
+            }
+            if (hasIntersectionReservation) return false;
+            if (!intersection.IsInApproachRange(body.position)) return false;
+            hasIntersectionReservation = intersection.TryReserve(this);
+            return !hasIntersectionReservation;
+        }
+
+        public void SetIntersection(TrafficIntersection controller)
+        {
+            if (intersection != null && hasIntersectionReservation)
+                intersection.Release(this);
+            intersection = controller;
+            hasIntersectionReservation = false;
+            enteredIntersection = false;
         }
 
         private bool IsVehicleAhead(Vector3 direction)
@@ -132,6 +161,15 @@ namespace GTAIndia.City
         {
             trafficSignal = signal;
         }
+
+        private void OnDisable()
+        {
+            if (intersection != null && hasIntersectionReservation)
+                intersection.Release(this);
+            hasIntersectionReservation = false;
+            enteredIntersection = false;
+        }
+
 
         public void Configure(Transform[] route, int initialIndex, float speed)
         {
