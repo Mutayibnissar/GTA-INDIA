@@ -93,6 +93,11 @@ namespace GTAIndia.City
         private bool IsIntersectionStopRequired()
         {
             if (intersection == null) return false;
+            if (hasIntersectionReservation && !intersection.OwnsReservation(this))
+            {
+                hasIntersectionReservation = false;
+                enteredIntersection = false;
+            }
             bool inside = intersection.IsInsideConflictZone(body.position);
             if (hasIntersectionReservation && inside) enteredIntersection = true;
             if (hasIntersectionReservation && enteredIntersection && !inside)
