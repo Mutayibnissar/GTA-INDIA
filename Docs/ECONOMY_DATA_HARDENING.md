@@ -47,7 +47,7 @@ File: `Assets/GTAIndia/Editor/GTAIndiaEconomySelfTest.cs`
 After opening the repository in Unity 6 and allowing it to compile:
 
 1. Open **Tools → GTA India → Run Economy & Save Self-Tests**.
-2. Check the Console for the pass message (currently 74 assertion calls) or inspect the failure stack trace.
+2. Check the Console for the pass message (currently 76 assertion calls) or inspect the failure stack trace.
 3. Run **Tools → GTA India → Validate Current Scene** separately.
 
 The self-test checks:
@@ -55,7 +55,7 @@ The self-test checks:
 - Traffic route filtering, empty-route handling and safe initial speed.
 - Pedestrian route filtering and safe empty-route handling.
 - Intersection reservation ordering and queued vehicle hand-off.
-- Job acceptance, timed failure, completion, reward payout and duplicate-completion rejection.
+- Job acceptance, timed failure, completion, cash/reputation rewards, reputation-gated contracts and duplicate-completion rejection.
 - Business purchase, ownership protection, hourly revenue accrual and collection.
 - Wallet spending rules, non-negative balance and overflow protection.
 - Inventory add/remove, invalid data filtering, duplicate merge and overflow protection.
@@ -71,7 +71,7 @@ The test creates temporary GameObjects and PlayerPrefs test keys and cleans them
 
 ## Verification status
 
-Runtime source changes and the Editor self-test are committed to GitHub. They have NOT been compiled or executed in Unity in this environment. The 74 assertion calls are authored, not yet passed. Do not mark this milestone as verified until the menu test runs successfully in Unity 6.
+Runtime source changes and the Editor self-test are committed to GitHub. They have NOT been compiled or executed in Unity in this environment. The 76 assertion calls are authored, not yet passed. Do not mark this milestone as verified until the menu test runs successfully in Unity 6.
 
 ## Next QA gates
 
