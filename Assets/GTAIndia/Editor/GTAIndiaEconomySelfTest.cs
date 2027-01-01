@@ -229,6 +229,20 @@ public static class GTAIndiaEconomySelfTest
             passed += 3;
             PlayerPrefs.DeleteKey("GTAIndia_Jobs_v1");
 
+            // Pedestrian crossing gates must follow the vehicle signal.
+            GameObject crossingSignalObject = new GameObject("SelfTest_CrossingSignal");
+            TrafficSignal crossingSignal = crossingSignalObject.AddComponent<TrafficSignal>();
+            GameObject crossingObject = new GameObject("SelfTest_PedestrianCrossing");
+            PedestrianCrossing crossing = crossingObject.AddComponent<PedestrianCrossing>();
+            crossing.Configure(crossingSignal, 5f);
+            crossingSignal.SetState(TrafficSignal.SignalState.Green);
+            Assert(crossing.ShouldWait(Vector3.zero), "Pedestrians must wait while vehicles have a green signal.");
+            crossingSignal.SetState(TrafficSignal.SignalState.Red);
+            Assert(!crossing.ShouldWait(Vector3.zero), "Pedestrians may cross while the vehicle signal is red.");
+            UnityEngine.Object.DestroyImmediate(crossingObject);
+            UnityEngine.Object.DestroyImmediate(crossingSignalObject);
+            passed += 2;
+
             // Business ownership, hourly revenue accrual and collection.
             PlayerPrefs.DeleteKey("GTAIndia_Businesses_v1");
             wallet.SetCash(10000);
