@@ -26,6 +26,7 @@ public static class GTAIndiaSceneValidator
         int doorCount = Object.FindObjectsByType<BuildingDoor>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int signalCount = Object.FindObjectsByType<TrafficSignal>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int intersectionCount = Object.FindObjectsByType<TrafficIntersection>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
+        int crossingCount = Object.FindObjectsByType<PedestrianCrossing>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int jobBoardCount = Object.FindObjectsByType<JobBoardInteractable>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int jobTriggerCount = Object.FindObjectsByType<JobCompletionTrigger>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int businessCount = Object.FindObjectsByType<BusinessInteractable>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
@@ -99,7 +100,7 @@ public static class GTAIndiaSceneValidator
         {
             Debug.Log("[GTA-INDIA] Scene validation passed. Cameras: " + cameraCount +
                       ", WheelColliders: " + wheelCount + ", pedestrians: " + pedestrianCount +
-                      ", traffic agents: " + trafficCount + ", intersections: " + intersectionCount + ", job boards: " + jobBoardCount + ", shops: " + shopCount + ", businesses: " + businessCount + ", doors: " + doorCount + ", mission givers: " + missionNpcCount + ", pickups: " + pickupCount + ".");
+                      ", traffic agents: " + trafficCount + ", intersections: " + intersectionCount + ", crossings: " + crossingCount + ", job boards: " + jobBoardCount + ", shops: " + shopCount + ", businesses: " + businessCount + ", doors: " + doorCount + ", mission givers: " + missionNpcCount + ", pickups: " + pickupCount + ".");
         }
         else
         {
