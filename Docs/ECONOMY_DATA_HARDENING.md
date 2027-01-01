@@ -99,3 +99,7 @@ Runtime source changes and the Editor self-test are committed to GitHub. They ha
 - Save v5 uses a signature and retains the v4 and legacy v3 key fallback path.
 - Import paths sanitize duplicate/unknown job and business IDs, invalid timestamps, reputation and stored-income caps.
 - Schema-v4 migration and unified job/business restoration are covered by Editor assertions. The assertions remain unexecuted.
+
+
+- All five starter job types now have configured destination triggers. Job completion remains ID-specific and cannot pay out when the player enters a different contract destination.
+- Starter job cooldowns prevent immediate repetition and let the job board offer the next available contract.
