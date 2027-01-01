@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using GTAIndia.Gameplay;
 using GTAIndia.City;
+using GTAIndia.Vehicles;
 using UnityEditor;
 using UnityEngine;
 
@@ -102,6 +103,50 @@ public static class GTAIndiaEconomySelfTest
             missionManager.CompleteMission("market_run");
             Assert(wallet.Cash == 175, "The follow-up mission should award its configured reward.");
             passed += 9;
+
+            // Mission graph and save-state sanitisation.
+            missionManager.RegisterMission("cycle_a", "Cycle A", "", "", 0);
+            missionManager.RegisterMission("cycle_b", "Cycle B", "", "", 0);
+            missionManager.SetPrerequisites("cycle_a", "cycle_b");
+            missionManager.SetPrerequisites("cycle_b", "cycle_a");
+            Assert(missionManager.GetMission("cycle_b").prerequisites.Count == 0,
+                "Mission manager must reject prerequisite cycles.");
+            Assert(missionManager.GetMission("cycle_a").prerequisites.Count == 1,
+                "Rejecting a cycle must preserve the previously valid dependency.");
+
+            missionManager.ImportStates(new List<MissionState>
+            {
+                null,
+                new MissionState { id = " " },
+                new MissionState { id = "restore_a", title = "Restore A", accepted = true },
+                new MissionState { id = "restore_a", title = "Duplicate", completed = true },
+                new MissionState { id = "restore_b", title = "Restore B", accepted = true }
+            });
+            Assert(missionManager.Missions.Count == 2,
+                "Mission import must discard null, blank and duplicate mission records.");
+            Assert(missionManager.ActiveMission != null && missionManager.ActiveMission.id == "restore_a",
+                "Mission import must recover only the first valid active mission.");
+            Assert(!missionManager.GetMission("restore_b").accepted,
+                "Mission import must clear additional active mission flags.");
+            List<MissionState> exportedMissions = missionManager.ExportStates();
+            exportedMissions[0].title = "External mutation";
+            Assert(missionManager.GetMission("restore_a").title == "Restore A",
+                "Exported mission states must not share mutable mission objects.");
+
+            passed += 6;
+
+            // Vehicle condition and repair inputs remain within safe bounds.
+            GameObject damagedVehicleObject = new GameObject("GTAIndia_VehicleDamage_Test");
+            damagedVehicleObject.AddComponent<Rigidbody>();
+            VehicleDamage vehicleDamage = damagedVehicleObject.AddComponent<VehicleDamage>();
+            vehicleDamage.Repair(float.NaN);
+            Assert(vehicleDamage.Health == vehicleDamage.MaxHealth,
+                "Non-finite repair amounts must be ignored.");
+            vehicleDamage.Repair(100000f);
+            Assert(vehicleDamage.Health <= vehicleDamage.MaxHealth,
+                "Vehicle repair must never exceed maximum condition.");
+            UnityEngine.Object.DestroyImmediate(damagedVehicleObject);
+            passed += 2;
 
             // Traffic configuration: phase durations are clamped and phase transitions are deterministic.
             GameObject signalObject = new GameObject("GTAIndia_TrafficSignal_Test");
