@@ -91,7 +91,7 @@ namespace GTAIndia.Gameplay
             JobDefinition job = jobs.Find(j => j != null && j.id == id);
             if (record == null || job == null || record.status != JobStatus.Active) return false;
             record.status = JobStatus.Completed;
-            record.completions = Mathf.Min(int.MaxValue, record.completions + 1);
+            if (record.completions < int.MaxValue) record.completions++;
             int cooldown = Mathf.Max(0, job.cooldownMinutes);
             record.nextAvailableUtcTicks = DateTime.UtcNow.AddMinutes(cooldown).Ticks;
             Wallet wallet = GetComponent<Wallet>();
