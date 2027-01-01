@@ -119,8 +119,18 @@ public static class GTAIndiaEconomySelfTest
                 "A failed mission should be retryable when prerequisites are complete.");
             Assert(missionManager.ActiveMission.objective == "Reach the marker.",
                 "Retrying a mission should reset its objective to the original stage.");
-            missionManager.FailActiveMission("Clean up test state.");
-            passed += 5;
+            GameObject missionFailureZone = new GameObject("SelfTest_MissionFailureZone");
+            missionFailureZone.AddComponent<BoxCollider>();
+            MissionFailureTrigger failureTrigger = missionFailureZone.AddComponent<MissionFailureTrigger>();
+            failureTrigger.Configure("retry_test", "Restricted zone entered.");
+            SphereCollider actorCollider = host.AddComponent<SphereCollider>();
+            typeof(MissionFailureTrigger).GetMethod("OnTriggerEnter", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(failureTrigger, new object[] { actorCollider });
+            Assert(missionManager.ActiveMission == null && missionManager.GetMission("retry_test").failed,
+                "Entering a configured failure zone should fail only its matching active mission.");
+            UnityEngine.Object.DestroyImmediate(missionFailureZone);
+            UnityEngine.Object.DestroyImmediate(actorCollider);
+            passed += 6;
 
             passed += 9;
 
