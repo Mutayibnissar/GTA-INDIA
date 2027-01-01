@@ -35,6 +35,7 @@ public static class GTAIndiaSceneValidator
         int missionNpcCount = Object.FindObjectsByType<NPCDialogue>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int pickupCount = Object.FindObjectsByType<ParcelPickup>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         int objectiveTriggerCount = Object.FindObjectsByType<MissionObjectiveTrigger>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
+        int missionFailureCount = Object.FindObjectsByType<MissionFailureTrigger>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
 
         if (cameraCount != 1) issues.Add("Expected exactly one Camera; found " + cameraCount + ".");
         if (Object.FindFirstObjectByType<PlayerMotor>() == null) issues.Add("No PlayerMotor found.");
@@ -53,6 +54,7 @@ public static class GTAIndiaSceneValidator
         if (missionNpcCount < 2) issues.Add("Expected at least two mission-giver NPCs; found " + missionNpcCount + ".");
         if (pickupCount < 3) issues.Add("Expected at least three mission pickup objects; found " + pickupCount + ".");
         if (objectiveTriggerCount < 4) issues.Add("Expected four mission stage/destination triggers; found " + objectiveTriggerCount + ".");
+        if (missionFailureCount < 1) issues.Add("Expected at least one mission failure zone; found none.");
         if (pedestrianCount < 12) issues.Add("Expected at least twelve pedestrian agents across the district; found " + pedestrianCount + ".");
         if (Object.FindFirstObjectByType<PlayerInteractor>() == null) issues.Add("No PlayerInteractor found.");
         if (Object.FindFirstObjectByType<DialogueUI>() == null) issues.Add("No DialogueUI found.");
