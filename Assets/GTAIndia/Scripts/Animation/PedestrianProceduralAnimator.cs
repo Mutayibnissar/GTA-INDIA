@@ -68,7 +68,11 @@ namespace GTAIndia.Animation
             limb.transform.localScale = limbScale;
             if (material != null) limb.GetComponent<Renderer>().sharedMaterial = material;
             Collider collider = limb.GetComponent<Collider>();
-            if (collider != null) Destroy(collider);
+            if (collider != null)
+            {
+                collider.enabled = false;
+                Destroy(collider);
+            }
             return pivot.transform;
         }
 
