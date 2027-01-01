@@ -16,37 +16,44 @@ namespace GTAIndia.Gameplay
                 DialogueUI.Instance?.Show(boardName, "No job board service is available.");
                 return;
             }
+
             if (!string.IsNullOrEmpty(manager.ActiveJobId))
             {
                 JobDefinition active = manager.GetJob(manager.ActiveJobId);
-                DialogueUI.Instance?.Show(boardName, active != null
-                    ? "Active contract: " + active.title + "\\n" + active.description +
-                      "\\nTime limit: " + active.durationMinutes + " minutes. Complete its marked destination."
-                    : "You already have an active contract. Complete or fail it before accepting another.");
+                string activeMessage = active != null
+                    ? "Active contract: " + active.title + "\n" + active.description +
+                      "\nTime limit: " + active.durationMinutes + " minutes. Complete its marked destination."
+                    : "You already have an active contract. Complete or fail it before accepting another.";
+                DialogueUI.Instance?.Show(boardName, activeMessage);
                 return;
             }
 
             JobDefinition next = null;
             int lowestLockedReputation = int.MaxValue;
             foreach (JobDefinition job in manager.Jobs)
+            {
                 if (job == null) continue;
                 if (manager.CanAccept(job.id)) { next = job; break; }
                 if (job.requiredReputation > manager.PlayerReputation)
                     lowestLockedReputation = Mathf.Min(lowestLockedReputation, job.requiredReputation);
+            }
+
             if (next == null)
             {
                 string message = "There are no available contracts right now.";
                 if (lowestLockedReputation != int.MaxValue)
-                    message += "\\nYour reputation: " + manager.PlayerReputation +
+                    message += "\nYour reputation: " + manager.PlayerReputation +
                         ". Earn more reputation to unlock contracts requiring " + lowestLockedReputation + ".";
                 DialogueUI.Instance?.Show(boardName, message);
                 return;
             }
+
             JobDefinition selected = next;
             DialogueUI.Instance?.Show(selected.title,
                 selected.description + "\nLocation: " + selected.location +
                 "\nEstimated time: " + selected.durationMinutes + " minutes" +
-                "\nPayout: ₹" + selected.reward,
+                "\nPayout: ₹" + selected.reward +
+                "\nReputation reward: +" + selected.reputationReward,
                 "Accept contract", () =>
                 {
                     bool accepted = manager.Accept(selected.id);
