@@ -428,9 +428,9 @@ public static class SrinagarGreyboxBuilder
             trafficRoute[i] = point.transform;
         }
 
-        for (int i = 0; i < 2; i++)
+        for (int i = 0; i < 4; i++)
         {
-            int start = i * 2;
+            int start = i;
             var trafficCar = new GameObject("Boulevard_Traffic_Car_" + (i + 1));
             trafficCar.transform.SetParent(world.transform);
             trafficCar.transform.position = trafficPoints[start];
@@ -450,7 +450,7 @@ public static class SrinagarGreyboxBuilder
             trafficCabin.transform.localScale = new Vector3(1.45f, 0.55f, 1.7f);
             trafficCabin.GetComponent<Renderer>().sharedMaterial = roof;
             var trafficAI = trafficCar.AddComponent<TrafficVehicleAI>();
-            trafficAI.Configure(trafficRoute, start, 6.5f + i * 1.2f);
+            trafficAI.Configure(trafficRoute, start, 6.5f + i * 0.35f);
             trafficCar.AddComponent<WorldDistanceLod>().Configure(player.transform, 260f, 220f);
         }
 
@@ -519,9 +519,9 @@ public static class SrinagarGreyboxBuilder
             point.transform.position = oldCityTrafficPoints[i];
             oldCityTrafficRoute[i] = point.transform;
         }
-        for (int i = 0; i < 2; i++)
+        for (int i = 0; i < 4; i++)
         {
-            int start = i * 2;
+            int start = i;
             var trafficCar = new GameObject("OldCity_Traffic_Car_" + (i + 1));
             trafficCar.transform.SetParent(world.transform);
             trafficCar.transform.position = oldCityTrafficPoints[start];
@@ -534,7 +534,7 @@ public static class SrinagarGreyboxBuilder
             trafficChassis.transform.localPosition = new Vector3(0f, 0.15f, 0f);
             trafficChassis.transform.localScale = new Vector3(1.8f, 0.55f, 3.5f);
             trafficChassis.GetComponent<Renderer>().sharedMaterial = i == 0 ? buildingB : buildingA;
-            trafficCar.AddComponent<TrafficVehicleAI>().Configure(oldCityTrafficRoute, start, 5.2f + i * 0.8f);
+            trafficCar.AddComponent<TrafficVehicleAI>().Configure(oldCityTrafficRoute, start, 5.2f + i * 0.3f);
             trafficCar.AddComponent<WorldDistanceLod>().Configure(player.transform, 260f, 220f);
         }
 
