@@ -248,3 +248,11 @@ Photoreal assets, animation, audio, NavMesh and crowd avoidance, realistic traff
 - WorldCellStreamer now checks whether a district scene is enabled in Build Settings before attempting additive loading. District cell scenes still need to be authored and configured.
 - Editor self-tests now contain 76 assertion calls, including timed-job failure and business purchase/accrual/collection checks. These are authored, not executed.
 - All work in this milestone is committed source code. Unity compilation, scene generation, self-tests, validator and Play Mode checks remain outstanding.
+
+
+## Reputation HUD and contract-board usability
+
+- Completed starter contracts now award both cash and reputation points. Higher-tier garage, shop and driver contracts require reputation thresholds; reputation is stored in the job-board save payload.
+- The job board explains when another contract is already active and displays reputation requirements when higher-tier contracts remain locked.
+- The gameplay HUD now displays the current reputation score and active contract alongside cash, health, time and wanted status.
+- These additions are committed but remain subject to Unity compilation and Play Mode testing.
