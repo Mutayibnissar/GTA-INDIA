@@ -17,9 +17,12 @@ The repository includes a Unity 6 project manifest and editor baseline, gameplay
 ## Repository structure
 
 ```text
+Packages/manifest.json
+ProjectSettings/ProjectVersion.txt
 Assets/GTAIndia/
   Editor/
     GTAIndiaSceneValidator.cs
+    GTAIndiaEconomySelfTest.cs
     SrinagarGreyboxBuilder.cs
   Scripts/
     Camera/ThirdPersonCamera.cs
@@ -66,6 +69,7 @@ Assets/GTAIndia/
     UI/PauseMenu.cs
 Docs/
   DEVELOPMENT_PLAN.md
+  FINAL_HANDOFF_AND_QA.md
   SRINAGAR_GREYBOX_SETUP.md
   IMPLEMENTATION_STATUS.md
 ```
