@@ -47,7 +47,7 @@ File: `Assets/GTAIndia/Editor/GTAIndiaEconomySelfTest.cs`
 After opening the repository in Unity 6 and allowing it to compile:
 
 1. Open **Tools → GTA India → Run Economy & Save Self-Tests**.
-2. Check the Console for the pass message (currently 76 assertion calls) or inspect the failure stack trace.
+2. Check the Console for the pass message (currently 79 assertion calls) or inspect the failure stack trace.
 3. Run **Tools → GTA India → Validate Current Scene** separately.
 
 The self-test checks:
@@ -71,7 +71,7 @@ The test creates temporary GameObjects and PlayerPrefs test keys and cleans them
 
 ## Verification status
 
-Runtime source changes and the Editor self-test are committed to GitHub. They have NOT been compiled or executed in Unity in this environment. The 76 assertion calls are authored, not yet passed. Do not mark this milestone as verified until the menu test runs successfully in Unity 6.
+Runtime source changes and the Editor self-test are committed to GitHub. They have NOT been compiled or executed in Unity in this environment. The 79 assertion calls are authored, not yet passed. Do not mark this milestone as verified until the menu test runs successfully in Unity 6.
 
 ## Next QA gates
 
@@ -90,4 +90,4 @@ Runtime source changes and the Editor self-test are committed to GitHub. They ha
 - Job save v2 migrates v1 records and sanitizes malformed timestamps and duplicate active contracts.
 - Four business locations can be purchased using wallet cash. Each owned business accrues capped hourly income, including a maximum 24-hour offline window; revenue is collected through the business interaction.
 - Business records use a separate PlayerPrefs payload. They are not yet part of the main schema-v4 save envelope.
-- The Editor self-test includes timed contract failure, reputation rewards, business purchase, hourly accrual and revenue collection. The current source contains 76 assertions, none executed in this environment.
+- The Editor self-test includes timed contract failure, reputation rewards, business purchase, hourly accrual and revenue collection. The current source contains 79 assertions, none executed in this environment.
