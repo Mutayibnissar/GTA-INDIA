@@ -14,6 +14,12 @@ namespace GTAIndia.World
         [SerializeField, Range(0f, 1f)] private float musicVolume = 0.35f;
 
         private void Awake() { ApplyVolumes(); }
+        public void Configure(AudioSource ambienceSource, AudioSource musicSource)
+        {
+            ambience = ambienceSource;
+            music = musicSource;
+            ApplyVolumes();
+        }
         public void SetVolumes(float master, float ambient, float musicLevel)
         {
             masterVolume = Mathf.Clamp01(master);
