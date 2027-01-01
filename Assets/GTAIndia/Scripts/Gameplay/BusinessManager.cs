@@ -141,16 +141,40 @@ namespace GTAIndia.Gameplay
                 return;
             }
 
-            long elapsed = Math.Min(now - record.lastAccrualUtcTicks,
-                TimeSpan.FromHours(MaximumOfflineHours).Ticks);
-            long elapsedWholeMinutes = elapsed / TimeSpan.TicksPerMinute;
-            long incomeLong = elapsedWholeMinutes * Mathf.Max(0, definition.incomePerHour) / 60L;
+            int rate = Mathf.Max(0, definition.incomePerHour);
             int cap = Mathf.Max(0, definition.maximumStoredIncome);
             int room = Mathf.Max(0, cap - record.storedIncome);
-            int income = (int)Math.Min(room, Math.Min(int.MaxValue, incomeLong));
-            record.storedIncome += income;
-            record.lastAccrualUtcTicks = now;
+            if (room == 0 || rate == 0)
+            {
+                record.lastAccrualUtcTicks = now;
+                return;
+            }
+
+            long rawElapsed = now - record.lastAccrualUtcTicks;
+            long maximumElapsed = TimeSpan.FromHours(MaximumOfflineHours).Ticks;
+            long elapsed = Math.Min(rawElapsed, maximumElapsed);
+            double exactIncome = elapsed / (double)TimeSpan.TicksPerHour * rate;
+            int income = (int)Math.Min(room, Math.Floor(exactIncome));
+            if (income > 0)
+            {
+                record.storedIncome += income;
+                if (record.storedIncome >= cap || rawElapsed > maximumElapsed)
+                    record.lastAccrualUtcTicks = now;
+                else
+                {
+                    long consumedTicks = (long)(income / (double)rate * TimeSpan.TicksPerHour);
+                    record.lastAccrualUtcTicks += Math.Max(1L, consumedTicks);
+                }
+            }
+            else if (rawElapsed > maximumElapsed)
+            {
+                // Enforce the offline accrual cap even when the hourly rate is very low.
+                record.lastAccrualUtcTicks = now;
+            }
         }
+
+        private void OnApplicationPause(bool paused) { if (paused) Save(); }
+        private void OnApplicationQuit() { Save(); }
 
         public void Save()
         {
