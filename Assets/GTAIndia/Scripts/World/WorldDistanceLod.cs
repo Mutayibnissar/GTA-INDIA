@@ -21,6 +21,18 @@ namespace GTAIndia.World
 
         private void Awake()
         {
+            CacheComponents();
+            ClampSettings();
+        }
+
+        private void Start()
+        {
+            // Re-cache after every other component's Awake has built procedural limbs.
+            CacheComponents();
+        }
+
+        private void CacheComponents()
+        {
             behaviours = GetComponents<Behaviour>();
             renderers = GetComponentsInChildren<Renderer>(true);
             colliders = GetComponentsInChildren<Collider>(true);
@@ -33,7 +45,6 @@ namespace GTAIndia.World
                 originalRendererStates[i] = renderers[i] != null && renderers[i].enabled;
             for (int i = 0; i < colliders.Length; i++)
                 originalColliderStates[i] = colliders[i] != null && colliders[i].enabled;
-            ClampSettings();
         }
 
         private void OnValidate() => ClampSettings();
