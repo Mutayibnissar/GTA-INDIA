@@ -1,3 +1,4 @@
+using GTAIndia.Interaction;
 using UnityEngine;
 
 namespace GTAIndia.Gameplay
