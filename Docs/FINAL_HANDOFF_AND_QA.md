@@ -21,7 +21,7 @@ Committed foundations include:
 5. Run Tools → GTA India → Generate Srinagar Greybox. The builder creates the bootstrap scene, persistent materials and five additive district cell scenes, then registers them in Build Settings.
 6. Open `Assets/GTAIndia/Scenes/Srinagar_Greybox.unity`.
 7. Run Tools → GTA India → Validate Current Scene and resolve all reported errors.
-8. Run Tools → GTA India → Run Economy & Save Self-Tests. Record the actual pass/fail result and Unity version; the source currently contains 94 assertions, but these assertions have not been executed in this environment.
+8. Run Tools → GTA India → Run Economy & Save Self-Tests. Record the actual pass/fail result and Unity version; the source currently contains 95 assertions, but these assertions have not been executed in this environment.
 9. Enter Play Mode and complete the acceptance checks below.
 
 ## Minimum acceptance checks
@@ -46,7 +46,7 @@ Committed foundations include:
 - [ ] Police pursuit, arrest range and wanted-level clearing work without physics or navigation failures.
 
 ### Missions, economy and persistence
-- [ ] All three linked missions can be offered, accepted, completed and rewarded in the intended order, including the waterfront checkpoint sequence.
+- [ ] All three linked missions can be offered, accepted, completed and rewarded in the intended order, including the waterfront checkpoint sequence. Verify the restricted-depot failure condition and retry reset.
 - [ ] Required items are collected and consumed exactly once.
 - [ ] Shops reject unaffordable purchases and update wallet/inventory correctly.
 - [ ] Each active job shows only its matching destination marker; markers hide after completion or failure.
@@ -79,7 +79,7 @@ Do not label the project finished until all minimum acceptance checks pass in Un
 - Save schema v5 unifies jobs, reputation and business ownership with the player save. Schema-v4 migration remains supported.
 - Third three-stage mission chain, retryable failed missions, signal-aware pedestrian crossings, and distance LOD for ambient agents.
 - Generated world includes audio routing sources but no production audio assets.
-- 94 Editor assertion calls are authored, not executed. Unity compilation, scene generation, validator, Play Mode and build remain release gates.
+- 95 Editor assertion calls are authored, not executed. Unity compilation, scene generation, validator, Play Mode and build remain release gates.
 
 
 ## District streaming acceptance
