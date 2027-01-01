@@ -9,11 +9,11 @@ namespace GTAIndia.Vehicles
     [RequireComponent(typeof(Rigidbody))]
     public class VehicleDamage : MonoBehaviour
     {
-        [SerializeField] private float maxHealth = 500f;
-        [SerializeField] private float impactThreshold = 5f;
-        [SerializeField] private float damagePerSpeedUnit = 2.4f;
-        [SerializeField] private float impactCooldown = 0.65f;
-        [SerializeField] private float playerImpactThreshold = 9f;
+        [SerializeField, Min(1f)] private float maxHealth = 500f;
+        [SerializeField, Min(0f)] private float impactThreshold = 5f;
+        [SerializeField, Min(0f)] private float damagePerSpeedUnit = 2.4f;
+        [SerializeField, Min(0f)] private float impactCooldown = 0.65f;
+        [SerializeField, Min(0f)] private float playerImpactThreshold = 9f;
 
         private float health;
         private float lastImpactTime = -10f;
@@ -21,57 +21,79 @@ namespace GTAIndia.Vehicles
 
         public float Health => health;
         public float MaxHealth => maxHealth;
-        public float Condition => maxHealth <= 0f ? 0f : health / maxHealth;
+        public float Condition => maxHealth <= 0f ? 0f : Mathf.Clamp01(health / maxHealth);
 
         private void Awake()
         {
+            ClampSettings();
             health = maxHealth;
             controller = GetComponent<VehicleController>();
+            RefreshVehiclePerformance();
+        }
+
+        private void OnValidate() { ClampSettings(); }
+
+        private void ClampSettings()
+        {
+            maxHealth = Mathf.Max(1f, maxHealth);
+            impactThreshold = Mathf.Max(0f, impactThreshold);
+            damagePerSpeedUnit = Mathf.Max(0f, damagePerSpeedUnit);
+            impactCooldown = Mathf.Max(0f, impactCooldown);
+            playerImpactThreshold = Mathf.Max(impactThreshold, playerImpactThreshold);
         }
 
         private void OnCollisionEnter(Collision collision)
         {
-            if (Time.time - lastImpactTime < impactCooldown || collision == null) return;
+            if (collision == null || Time.time - lastImpactTime < impactCooldown) return;
             float impactSpeed = collision.relativeVelocity.magnitude;
             if (impactSpeed < impactThreshold) return;
             lastImpactTime = Time.time;
 
-            float damage = (impactSpeed - impactThreshold) * damagePerSpeedUnit;
-            health = Mathf.Max(0f, health - damage);
-            if (controller != null) controller.SetDamageMultiplier(Mathf.Lerp(0.2f, 1f, Condition));
+            float damage = Mathf.Max(0f, impactSpeed - impactThreshold) * damagePerSpeedUnit;
+            health = Mathf.Clamp(health - damage, 0f, maxHealth);
+            RefreshVehiclePerformance();
 
-            PedestrianWalker pedestrian = collision.collider != null
-                ? collision.collider.GetComponentInParent<PedestrianWalker>() : null;
+            Collider hitCollider = collision.collider;
+            PedestrianWalker pedestrian = hitCollider != null
+                ? hitCollider.GetComponentInParent<PedestrianWalker>() : null;
             if (pedestrian != null) pedestrian.ReactToVehicleImpact(transform.position);
 
-            PlayerHealth hitPlayer = collision.collider != null
-                ? collision.collider.GetComponentInParent<PlayerHealth>() : null;
-            if (hitPlayer != null && impactSpeed >= impactThreshold)
+            PlayerHealth hitPlayer = hitCollider != null
+                ? hitCollider.GetComponentInParent<PlayerHealth>() : null;
+            if (hitPlayer != null && impactSpeed >= playerImpactThreshold)
             {
-                hitPlayer.TakeDamage(Mathf.Clamp((impactSpeed - impactThreshold) * 1.6f, 1f, 35f));
+                hitPlayer.TakeDamage(Mathf.Clamp(
+                    (impactSpeed - playerImpactThreshold) * 1.6f, 1f, 35f));
             }
             else if (GameSession.Instance != null && GameSession.Instance.IsInVehicle &&
-                GameSession.Instance.CurrentVehicleController == controller &&
+                controller != null && GameSession.Instance.CurrentVehicleController == controller &&
                 impactSpeed >= playerImpactThreshold)
             {
                 GameObject player = GameObject.FindGameObjectWithTag("Player");
                 PlayerHealth playerHealth = player != null ? player.GetComponent<PlayerHealth>() : null;
                 if (playerHealth != null)
-                    playerHealth.TakeDamage(Mathf.Clamp((impactSpeed - playerImpactThreshold) * 1.6f, 1f, 35f));
+                    playerHealth.TakeDamage(Mathf.Clamp(
+                        (impactSpeed - playerImpactThreshold) * 1.6f, 1f, 35f));
             }
+        }
+
+        private void RefreshVehiclePerformance()
+        {
+            if (controller != null)
+                controller.SetDamageMultiplier(Mathf.Lerp(0.2f, 1f, Condition));
         }
 
         public void Repair(float amount)
         {
-            if (amount <= 0f) return;
-            health = Mathf.Min(maxHealth, health + amount);
-            if (controller != null) controller.SetDamageMultiplier(Mathf.Lerp(0.2f, 1f, Condition));
+            if (amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount)) return;
+            health = Mathf.Clamp(health + amount, 0f, maxHealth);
+            RefreshVehiclePerformance();
         }
 
         public void RepairFully()
         {
             health = maxHealth;
-            if (controller != null) controller.SetDamageMultiplier(1f);
+            RefreshVehiclePerformance();
         }
     }
 }
