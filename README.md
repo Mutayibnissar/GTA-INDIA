@@ -63,6 +63,7 @@ Assets/GTAIndia/
     World/WorldCellStreamer.cs
     World/WorldAudioManager.cs
     Animation/PedestrianAnimationDriver.cs
+    Animation/PedestrianProceduralAnimator.cs
     World/TimeOfDayController.cs
     World/WeatherController.cs
     UI/GameHUD.cs
