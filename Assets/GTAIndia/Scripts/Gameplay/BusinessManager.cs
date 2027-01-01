@@ -54,7 +54,7 @@ namespace GTAIndia.Gameplay
             AddDefinition("kahwa_stall", "Dal Waterfront Kahwa Stall", 4500, 90, 1800);
             AddDefinition("craft_kiosk", "Old City Craft Kiosk", 9000, 160, 3200);
             AddDefinition("bakery_counter", "Neighbourhood Bakery Counter", 6500, 115, 2300);
-            AddDefinition("boat_supply", "Lake Boat Supply Shop", 12000, 210, 4200);
+            AddDefinition("tea_house", "Jhelum Tea House", 12000, 210, 4200);
         }
 
         private void AddDefinition(string id, string name, int price, int hourlyIncome, int cap)
