@@ -186,7 +186,7 @@ This checklist records code committed to `main`. **Implemented** means source co
 - Mission recovery permits only one active mission and clears invalid or duplicate accepted flags.
 - Vehicle damage settings now clamp to safe ranges; repair ignores NaN/infinite amounts and cannot raise condition above maximum health.
 - Added Editor self-test coverage for mission import sanitisation, single-active recovery, export isolation, prerequisite-cycle rejection and vehicle repair bounds.
-- The self-test now contains 76 authored assertions. They remain unexecuted until run inside Unity Editor.
+- The self-test now contains 79 authored assertions. They remain unexecuted until run inside Unity Editor.
 
 ## Vehicle and traffic scene-validation milestone
 
@@ -202,7 +202,7 @@ This checklist records code committed to `main`. **Implemented** means source co
 - Added a persistent starter job board with courier, market, garage, shop and driver contract definitions. Job acceptance, completion, failure, cooldown state and one-time cash payout are implemented; job records currently persist in a separate PlayerPrefs payload.
 - Added a job board interaction and a courier destination trigger to the generated greybox.
 - Added additive district scene streaming with load/unload hysteresis, plus an optional pedestrian Animator driver and a central ambience/music volume router.
-- Extended Editor self-tests to cover intersection reservation ordering and one-time job payouts. The source contains 76 assertion calls; none have been executed in Unity in this environment.
+- Extended Editor self-tests to cover intersection reservation ordering and one-time job payouts. The source contains 79 assertion calls; none have been executed in Unity in this environment.
 - Extended scene validation to require intersection controllers, a job board, a job completion trigger and a JobManager.
 
 ### Remaining limitations
@@ -246,7 +246,7 @@ Photoreal assets, animation, audio, NavMesh and crowd avoidance, realistic traff
 - Job contracts now enforce one active contract, UTC deadlines, automatic overdue failure, cooldowns and minimum reputation gates. Completed jobs now award reputation, which unlocks higher-tier contracts; reputation changes are persisted. A full reputation level progression UI is still pending.
 - Extended the existing world mission trigger to support intermediate objective checkpoints as well as final completion. Removed a duplicate MissionObjectiveTrigger class that would have caused ambiguous type resolution in Editor scripts.
 - WorldCellStreamer now checks whether a district scene is enabled in Build Settings before attempting additive loading. District cell scenes still need to be authored and configured.
-- Editor self-tests now contain 76 assertion calls, including timed-job failure and business purchase/accrual/collection checks. These are authored, not executed.
+- Editor self-tests now contain 79 assertion calls, including timed-job failure and business purchase/accrual/collection checks. These are authored, not executed.
 - All work in this milestone is committed source code. Unity compilation, scene generation, self-tests, validator and Play Mode checks remain outstanding.
 
 
@@ -256,3 +256,10 @@ Photoreal assets, animation, audio, NavMesh and crowd avoidance, realistic traff
 - The job board explains when another contract is already active and displays reputation requirements when higher-tier contracts remain locked.
 - The gameplay HUD now displays the current reputation score and active contract alongside cash, health, time and wanted status.
 - These additions are committed but remain subject to Unity compilation and Play Mode testing.
+
+
+## Junction reservation ownership hardening
+
+- Traffic agents now verify that the intersection controller still recognises them as the reservation owner before entering.
+- A reservation timeout no longer revokes ownership while a vehicle is physically inside the conflict zone; the timeout is extended until the vehicle clears the junction.
+- Editor self-tests now check reservation ownership before and after FIFO hand-off. The source contains 79 assertions, not executed.
