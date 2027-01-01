@@ -64,6 +64,16 @@ public static class SrinagarGreyboxBuilder
         for (int x = -170; x <= 170; x += 20)
             Cube("Boulevard_Dashed_Marking", new Vector3(x, 0.245f, 27f), new Vector3(7f, 0.04f, 0.18f), marking, world.transform);
 
+        // Lane-edge guides and pedestrian crossing blockout markings.
+        Cube("Boulevard_North_Edge_Line", new Vector3(0f, 0.245f, 20.7f), new Vector3(350f, 0.04f, 0.16f), marking, world.transform);
+        Cube("Boulevard_South_Edge_Line", new Vector3(0f, 0.245f, 33.3f), new Vector3(350f, 0.04f, 0.16f), marking, world.transform);
+        foreach (float crossX in new float[] { -82f, 8f, 92f })
+        {
+            for (int stripe = -3; stripe <= 3; stripe++)
+                Cube("Boulevard_Crosswalk_Stripe", new Vector3(crossX + stripe * 1.25f, 0.27f, 27f),
+                    new Vector3(0.65f, 0.05f, 7.5f), marking, world.transform);
+        }
+
         // Promenade edge markers and simple jetty/pier placeholders.
         for (int x = -172; x <= 172; x += 16)
             Cube("Promenade_Lamp_Post", new Vector3(x, 2.2f, 35.5f), new Vector3(0.22f, 4.4f, 0.22f), roof, world.transform);
@@ -631,8 +641,12 @@ public static class SrinagarGreyboxBuilder
         signalObject.transform.localScale = new Vector3(0.35f, 5f, 0.35f);
         signalObject.GetComponent<Renderer>().sharedMaterial = marking;
         var signal = signalObject.AddComponent<TrafficSignal>();
+        var boulevardIntersection = signalObject.AddComponent<TrafficIntersection>();
         foreach (TrafficVehicleAI trafficAgent in Object.FindObjectsByType<TrafficVehicleAI>(FindObjectsSortMode.None))
+        {
             trafficAgent.SetTrafficSignal(signal);
+            trafficAgent.SetIntersection(boulevardIntersection);
+        }
 
         var oldCitySignalObject = GameObject.CreatePrimitive(PrimitiveType.Cube);
         oldCitySignalObject.name = "OldCity_Traffic_Signal";
@@ -641,8 +655,13 @@ public static class SrinagarGreyboxBuilder
         oldCitySignalObject.transform.localScale = new Vector3(0.35f, 5f, 0.35f);
         oldCitySignalObject.GetComponent<Renderer>().sharedMaterial = marking;
         var oldCitySignal = oldCitySignalObject.AddComponent<TrafficSignal>();
+        var oldCityIntersection = oldCitySignalObject.AddComponent<TrafficIntersection>();
         foreach (TrafficVehicleAI trafficAgent in Object.FindObjectsByType<TrafficVehicleAI>(FindObjectsSortMode.None))
-            if (trafficAgent.name.StartsWith("OldCity_")) trafficAgent.SetTrafficSignal(oldCitySignal);
+            if (trafficAgent.name.StartsWith("OldCity_"))
+            {
+                trafficAgent.SetTrafficSignal(oldCitySignal);
+                trafficAgent.SetIntersection(oldCityIntersection);
+            }
 
         var policeCar = new GameObject("Police_Response_Prototype");
         policeCar.transform.SetParent(world.transform);
