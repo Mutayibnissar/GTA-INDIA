@@ -18,6 +18,7 @@ namespace GTAIndia.UI
         private PlayerHealth health;
         private WantedSystem wanted;
         private Inventory inventory;
+        private JobManager jobs;
         private TimeOfDayController timeOfDay;
         private WeatherController weather;
 
@@ -28,6 +29,7 @@ namespace GTAIndia.UI
             health = GetComponent<PlayerHealth>();
             wanted = GetComponent<WantedSystem>();
             inventory = GetComponent<Inventory>();
+            jobs = GetComponent<JobManager>();
             timeOfDay = FindFirstObjectByType<TimeOfDayController>();
             weather = FindFirstObjectByType<WeatherController>();
         }
@@ -47,7 +49,7 @@ namespace GTAIndia.UI
         private void DrawStatus()
         {
             float width = Mathf.Min(340f, Screen.width - 32f);
-            GUI.Box(new Rect(16f, 16f, width, 152f), "GTA-INDIA  |  SRINAGAR");
+            GUI.Box(new Rect(16f, 16f, width, 190f), "GTA-INDIA  |  SRINAGAR");
             int cash = wallet != null ? wallet.Cash : 0;
             int hp = health != null ? Mathf.CeilToInt(health.Health) : 100;
             int stars = wanted != null ? wanted.WantedLevel : 0;
@@ -65,11 +67,18 @@ namespace GTAIndia.UI
                 if (damage != null)
                     GUI.Label(new Rect(30f, 130f, width - 28f, 20f), "VEHICLE CONDITION  " + Mathf.RoundToInt(damage.Condition * 100f) + "%");
             }
+            if (jobs != null)
+            {
+                GUI.Label(new Rect(30f, 152f, width - 28f, 20f), "REPUTATION  " + jobs.PlayerReputation);
+                JobDefinition activeJob = jobs.GetJob(jobs.ActiveJobId);
+                GUI.Label(new Rect(30f, 174f, width - 28f, 20f),
+                    activeJob != null ? "CONTRACT  " + activeJob.title : "CONTRACT  None");
+            }
             if (missions != null && missions.ActiveMission != null)
             {
-                GUI.Box(new Rect(16f, 158f, width, 84f), "CURRENT OBJECTIVE");
-                GUI.Label(new Rect(30f, 183f, width - 28f, 22f), missions.ActiveMission.title);
-                GUI.Label(new Rect(30f, 205f, width - 28f, 30f), missions.ActiveMission.objective);
+                GUI.Box(new Rect(16f, 212f, width, 84f), "CURRENT OBJECTIVE");
+                GUI.Label(new Rect(30f, 237f, width - 28f, 22f), missions.ActiveMission.title);
+                GUI.Label(new Rect(30f, 259f, width - 28f, 30f), missions.ActiveMission.objective);
             }
             if (inventory != null && inventory.Entries.Count > 0)
             {
