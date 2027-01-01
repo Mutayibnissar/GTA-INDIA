@@ -71,7 +71,7 @@ The test creates temporary GameObjects and PlayerPrefs test keys and cleans them
 
 ## Verification status
 
-Runtime source changes and the Editor self-test are committed to GitHub. They have NOT been compiled or executed in Unity in this environment. The 92 assertion calls are authored, not yet passed. Do not mark this milestone as verified until the menu test runs successfully in Unity 6.
+Runtime source changes and the Editor self-test are committed to GitHub. They have NOT been compiled or executed in Unity in this environment. The 94 assertion calls are authored, not yet passed. Do not mark this milestone as verified until the menu test runs successfully in Unity 6.
 
 ## Next QA gates
 
@@ -90,7 +90,7 @@ Runtime source changes and the Editor self-test are committed to GitHub. They ha
 - Job save v2 migrates v1 records and sanitizes malformed timestamps and duplicate active contracts.
 - Four business locations can be purchased using wallet cash. Each owned business accrues capped hourly income, including a maximum 24-hour offline window; revenue is collected through the business interaction.
 - Business records are mirrored in their local payload and included in the unified schema-v5 save envelope.
-- The Editor self-test includes timed contract failure, reputation rewards, business purchase, hourly accrual and revenue collection. The current source contains 92 assertions, none executed in this environment.
+- The Editor self-test includes timed contract failure, reputation rewards, business purchase, hourly accrual and revenue collection. The current source contains 94 assertions, none executed in this environment.
 
 
 ## Unified save schema v5
@@ -98,7 +98,7 @@ Runtime source changes and the Editor self-test are committed to GitHub. They ha
 - Main local save payload now includes job records, reputation and owned-business records alongside player, inventory and mission state.
 - Save v5 uses a signature and retains the v4 and legacy v3 key fallback path.
 - Import paths sanitize duplicate/unknown job and business IDs, invalid timestamps, reputation and stored-income caps.
-- Schema-v4 migration and unified job/business restoration are covered by Editor assertions. The assertions remain unexecuted.
+- Schema-v4 primary migration, v4 backup recovery and unified job/business restoration are covered by Editor assertions. The assertions remain unexecuted.
 
 
 - All five starter job types now have configured destination triggers. Job completion remains ID-specific and cannot pay out when the player enters a different contract destination.
