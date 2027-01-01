@@ -967,7 +967,12 @@ public static class SrinagarGreyboxBuilder
         {
             GameObject child = worldRoot.GetChild(i).gameObject;
             if (child.name == "Terrain_Base" || child.name == "Rain_Particles") continue;
-            if (child.GetComponent<Renderer>() == null || child.GetComponents<MonoBehaviour>().Length > 0) continue;
+            Renderer renderer = child.GetComponent<Renderer>();
+            if (renderer == null || child.GetComponents<MonoBehaviour>().Length > 0) continue;
+            // Keep city-spanning terrain, water and arterial roads in the bootstrap scene
+            // so a player never crosses an unloaded road seam.
+            Vector3 boundsSize = renderer.bounds.size;
+            if (boundsSize.x > 80f || boundsSize.z > 80f) continue;
             candidates.Add(child);
         }
 
