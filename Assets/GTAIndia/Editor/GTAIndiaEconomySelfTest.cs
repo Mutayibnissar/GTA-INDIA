@@ -111,13 +111,16 @@ public static class GTAIndiaEconomySelfTest
             Assert(missionManager.GetMission("retry_test").failed &&
                 !missionManager.GetMission("retry_test").accepted,
                 "A failed mission should retain its failure state.");
+            missionManager.ImportStates(missionManager.ExportStates());
+            Assert(missionManager.GetMission("retry_test").initialObjective == "Reach the marker.",
+                "Mission export/import must preserve the original objective for retry.");
             Assert(missionManager.RetryMission("retry_test") &&
                 missionManager.ActiveMission != null && missionManager.ActiveMission.id == "retry_test",
                 "A failed mission should be retryable when prerequisites are complete.");
             Assert(missionManager.ActiveMission.objective == "Reach the marker.",
                 "Retrying a mission should reset its objective to the original stage.");
             missionManager.FailActiveMission("Clean up test state.");
-            passed += 4;
+            passed += 5;
 
             passed += 9;
 
