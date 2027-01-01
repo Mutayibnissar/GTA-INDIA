@@ -139,6 +139,7 @@ namespace GTAIndia.Gameplay
         public void SetReputation(int value)
         {
             playerReputation = Mathf.Max(0, value);
+            Save();
         }
 
         private void ExpireOverdueJobs()
