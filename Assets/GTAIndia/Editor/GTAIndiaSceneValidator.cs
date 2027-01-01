@@ -53,6 +53,8 @@ public static class GTAIndiaSceneValidator
         if (doorCount < 6) issues.Add("Expected at least six enter/exit doors; found " + doorCount + ".");
         if (signalCount < 2) issues.Add("Expected two traffic signals; found " + signalCount + ".");
         if (intersectionCount < 2) issues.Add("Expected two traffic intersection controllers; found " + intersectionCount + ".");
+        if (crossingCount < 2) issues.Add("Expected two signal-aware pedestrian crossings; found " + crossingCount + ".");
+        if (distanceLodCount < pedestrianCount + trafficCount) issues.Add("Every ambient pedestrian and traffic vehicle must have distance LOD; found " + distanceLodCount + " for " + (pedestrianCount + trafficCount) + " agents.");
         if (jobBoardCount < 1) issues.Add("No interactive job board found.");
         if (jobTriggerCount < 5) issues.Add("Expected five job contract destinations; found " + jobTriggerCount + ".");
         if (jobMarkerCount < 5) issues.Add("Expected five active-contract destination markers; found " + jobMarkerCount + ".");
