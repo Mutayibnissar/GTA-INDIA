@@ -731,7 +731,7 @@ public static class SrinagarGreyboxBuilder
         string businessId = string.Empty;
         if (shopName.Contains("Craft")) businessId = "craft_kiosk";
         else if (shopName.Contains("Bakery")) businessId = "bakery_counter";
-        else if (shopName.Contains("Jhelum")) businessId = "boat_supply";
+        else if (shopName.Contains("Jhelum")) businessId = "tea_house";
         if (!string.IsNullOrEmpty(businessId))
             shop.AddComponent<BusinessInteractable>().Configure(businessId);
     }
