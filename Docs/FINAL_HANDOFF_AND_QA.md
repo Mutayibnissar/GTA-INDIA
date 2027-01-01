@@ -49,6 +49,7 @@ Committed foundations include:
 - [ ] All three linked missions can be offered, accepted, completed and rewarded in the intended order, including the waterfront checkpoint sequence.
 - [ ] Required items are collected and consumed exactly once.
 - [ ] Shops reject unaffordable purchases and update wallet/inventory correctly.
+- [ ] Each active job shows only its matching destination marker; markers hide after completion or failure.
 - [ ] Save/load restores position, rotation, cash, inventory, missions, job contracts, reputation, business ownership/revenue, wanted level, checkpoint, time, weather and health.
 - [ ] Corrupt primary save falls back to backup; invalid saves do not partially mutate live state.
 
