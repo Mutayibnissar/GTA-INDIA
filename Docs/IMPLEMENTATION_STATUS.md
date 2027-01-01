@@ -202,7 +202,7 @@ This checklist records code committed to `main`. **Implemented** means source co
 - Added a persistent starter job board with courier, market, garage, shop and driver contract definitions. Job acceptance, completion, failure, cooldown state and one-time cash payout are implemented; job records currently persist in a separate PlayerPrefs payload.
 - Added a job board interaction and a courier destination trigger to the generated greybox.
 - Added additive district scene streaming with load/unload hysteresis, plus an optional pedestrian Animator driver and a central ambience/music volume router.
-- Extended Editor self-tests to cover intersection reservation ordering and one-time job payouts. The source contains 79 assertion calls; none have been executed in Unity in this environment.
+- Extended Editor self-tests to cover intersection reservation ordering and one-time job payouts. The source contains 89 assertion calls; none have been executed in Unity in this environment.
 - Extended scene validation to require intersection controllers, a job board, a job completion trigger and a JobManager.
 
 ### Remaining limitations
@@ -246,7 +246,7 @@ Photoreal assets, animation, audio, NavMesh and crowd avoidance, realistic traff
 - Job contracts now enforce one active contract, UTC deadlines, automatic overdue failure, cooldowns and minimum reputation gates. Completed jobs now award reputation, which unlocks higher-tier contracts; reputation changes are persisted. A full reputation level progression UI is still pending.
 - Extended the existing world mission trigger to support intermediate objective checkpoints as well as final completion. Removed a duplicate MissionObjectiveTrigger class that would have caused ambiguous type resolution in Editor scripts.
 - WorldCellStreamer now checks whether a district scene is enabled in Build Settings before attempting additive loading. District cell scenes still need to be authored and configured.
-- Editor self-tests now contain 79 assertion calls, including timed-job failure and business purchase/accrual/collection checks. These are authored, not executed.
+- Editor self-tests now contain 89 assertion calls, including timed-job failure and business purchase/accrual/collection checks. These are authored, not executed.
 - All work in this milestone is committed source code. Unity compilation, scene generation, self-tests, validator and Play Mode checks remain outstanding.
 
 
@@ -262,4 +262,16 @@ Photoreal assets, animation, audio, NavMesh and crowd avoidance, realistic traff
 
 - Traffic agents now verify that the intersection controller still recognises them as the reservation owner before entering.
 - A reservation timeout no longer revokes ownership while a vehicle is physically inside the conflict zone; the timeout is extended until the vehicle clears the junction.
-- Editor self-tests now check reservation ownership before and after FIFO hand-off. The source contains 79 assertions, not executed.
+- Editor self-tests now check reservation ownership before and after FIFO hand-off. The source contains 89 assertions, not executed.
+
+
+## Latest connected-world milestone
+
+- Unified local save schema v5 now snapshots mission state, inventory, wallet, job records, reputation and business ownership/revenue. Schema-v4 and legacy schema-0 payloads remain loadable.
+- Added a third linked mission, "A Taste of the Waterfront", with a pickup, intermediate market checkpoint and final waterfront delivery. It unlocks after the first two missions.
+- Mission failures now retain a failure reason and can be retried when prerequisites remain satisfied.
+- Added signal-aware pedestrian crossings at Boulevard and Old City. Pedestrians wait during vehicle green/yellow and cross during vehicle red.
+- Added distance-based CPU/renderer LOD to generated ambient pedestrians and traffic vehicles.
+- World audio routing is now attached to the generated scene with separate ambience and music sources. No production audio clips are included.
+- Scene validator now checks crossing controllers, four mission stage/destination triggers, ambient agent LOD and the four businesses.
+- The Editor self-test contains 89 authored assertions, including schema-v4 migration, unified job/business restoration, mission retry and pedestrian signal compliance. Not executed in Unity.
