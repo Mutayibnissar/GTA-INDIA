@@ -22,7 +22,7 @@ Committed foundations include:
 6. Run Tools → GTA India → Generate Srinagar Greybox.
 7. Open `Assets/GTAIndia/Scenes/Srinagar_Greybox.unity`.
 8. Run Tools → GTA India → Validate Current Scene and resolve all reported errors.
-9. Run Tools → GTA India → Run Economy & Save Self-Tests. Record the actual pass/fail result and Unity version; the source currently contains 79 assertions, but these assertions have not been executed in this environment.
+9. Run Tools → GTA India → Run Economy & Save Self-Tests. Record the actual pass/fail result and Unity version; the source currently contains 89 assertions, but these assertions have not been executed in this environment.
 10. Enter Play Mode and complete the acceptance checks below.
 
 ## Minimum acceptance checks
@@ -72,3 +72,11 @@ Committed foundations include:
 ## Definition of done
 
 Do not label the project finished until all minimum acceptance checks pass in Unity, the release blockers above are either implemented or explicitly descoped, and a reproducible Windows build has been tested. Source-code commits alone are not evidence of a playable release.
+
+
+## Latest systems added
+
+- Save schema v5 unifies jobs, reputation and business ownership with the player save. Schema-v4 migration remains supported.
+- Third three-stage mission chain, retryable failed missions, signal-aware pedestrian crossings, and distance LOD for ambient agents.
+- Generated world includes audio routing sources but no production audio assets.
+- 89 Editor assertion calls are authored, not executed. Unity compilation, scene generation, validator, Play Mode and build remain release gates.
