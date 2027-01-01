@@ -183,6 +183,35 @@ public static class GTAIndiaEconomySelfTest
                 "Traffic should safely accept an empty route.");
             passed += 3;
 
+            // Intersection reservations must serialize conflicting traffic through a junction.
+            GameObject intersectionObject = new GameObject("GTAIndia_Intersection_Test");
+            TrafficIntersection intersection = intersectionObject.AddComponent<TrafficIntersection>();
+            GameObject firstTrafficObject = new GameObject("GTAIndia_Intersection_Car_A");
+            GameObject secondTrafficObject = new GameObject("GTAIndia_Intersection_Car_B");
+            TrafficVehicleAI firstTraffic = firstTrafficObject.AddComponent<TrafficVehicleAI>();
+            TrafficVehicleAI secondTraffic = secondTrafficObject.AddComponent<TrafficVehicleAI>();
+            Assert(intersection.TryReserve(firstTraffic), "The first vehicle should reserve an empty intersection.");
+            Assert(!intersection.TryReserve(secondTraffic), "A conflicting second vehicle must wait.");
+            intersection.Release(firstTraffic);
+            Assert(intersection.TryReserve(secondTraffic), "The queued vehicle should receive the junction after release.");
+            UnityEngine.Object.DestroyImmediate(firstTrafficObject);
+            UnityEngine.Object.DestroyImmediate(secondTrafficObject);
+            UnityEngine.Object.DestroyImmediate(intersectionObject);
+            passed += 3;
+
+            // Job board acceptance, one-time payout and cooldown state.
+            PlayerPrefs.DeleteKey("GTAIndia_Jobs_v1");
+            JobManager jobManager = host.AddComponent<JobManager>();
+            int cashBeforeJob = wallet.Cash;
+            Assert(jobManager.CanAccept("courier_dal"), "Starter courier contract should be available.");
+            Assert(jobManager.Accept("courier_dal"), "Available job should be accepted.");
+            Assert(!jobManager.CanAccept("courier_dal"), "An active job must not be accepted twice.");
+            Assert(jobManager.Complete("courier_dal"), "An active job should complete successfully.");
+            Assert(wallet.Cash == cashBeforeJob + 300, "Completing a job should pay its configured reward.");
+            Assert(!jobManager.Complete("courier_dal"), "A completed job must never pay twice.");
+            passed += 6;
+            PlayerPrefs.DeleteKey("GTAIndia_Jobs_v1");
+
             // Pedestrian route configuration filters missing waypoints and accepts an empty route.
             GameObject pedestrianObject = new GameObject("GTAIndia_Pedestrian_Test");
             PedestrianWalker pedestrian = pedestrianObject.AddComponent<PedestrianWalker>();
