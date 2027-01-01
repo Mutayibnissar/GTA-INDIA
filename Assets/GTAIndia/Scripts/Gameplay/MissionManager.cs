@@ -15,6 +15,8 @@ namespace GTAIndia.Gameplay
         public int reward;
         public bool accepted;
         public bool completed;
+        public bool failed;
+        public string failureReason;
         public List<string> prerequisites = new List<string>();
     }
 
@@ -135,6 +137,8 @@ namespace GTAIndia.Gameplay
             MissionState mission = GetMission(id);
             if (!CanStart(mission)) return;
             mission.accepted = true;
+            mission.failed = false;
+            mission.failureReason = string.Empty;
             ActiveMission = mission;
             DialogueUI.Instance?.Show("Mission accepted", mission.title + "\n" + mission.objective);
         }
@@ -158,6 +162,29 @@ namespace GTAIndia.Gameplay
             ActiveMission = null;
             DialogueUI.Instance?.Show("Mission complete",
                 completed.title + " completed. Reward: ₹" + completed.reward);
+        }
+
+        public bool FailActiveMission(string reason = "Mission failed.")
+        {
+            if (ActiveMission == null || ActiveMission.completed) return false;
+            MissionState failed = ActiveMission;
+            failed.accepted = false;
+            failed.failed = true;
+            failed.failureReason = string.IsNullOrWhiteSpace(reason) ? "Mission failed." : reason.Trim();
+            ActiveMission = null;
+            DialogueUI.Instance?.Show("Mission failed", failed.title + "\\n" + failed.failureReason + "\\nYou may accept this mission again.");
+            return true;
+        }
+
+        public bool RetryMission(string id)
+        {
+            MissionState mission = GetMission(id);
+            if (mission == null || !mission.failed || mission.completed || ActiveMission != null ||
+                !ArePrerequisitesComplete(mission)) return false;
+            mission.failed = false;
+            mission.failureReason = string.Empty;
+            AcceptMission(id);
+            return ActiveMission == mission;
         }
 
         public void CompleteMission(string id)
@@ -236,6 +263,8 @@ namespace GTAIndia.Gameplay
                 mission.description = mission.description ?? string.Empty;
                 mission.objective = mission.objective ?? string.Empty;
                 mission.reward = Mathf.Max(0, mission.reward);
+                mission.failureReason = mission.failureReason ?? string.Empty;
+                if (mission.completed) { mission.failed = false; mission.accepted = false; }
                 if (!ids.Add(mission.id))
                 {
                     missions.RemoveAt(i);
@@ -275,6 +304,8 @@ namespace GTAIndia.Gameplay
                 reward = source.reward,
                 accepted = source.accepted,
                 completed = source.completed,
+                failed = source.failed,
+                failureReason = source.failureReason ?? string.Empty,
                 prerequisites = source.prerequisites == null
                     ? new List<string>()
                     : new List<string>(source.prerequisites)
