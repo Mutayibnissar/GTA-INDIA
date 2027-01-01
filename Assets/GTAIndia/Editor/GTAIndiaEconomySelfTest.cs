@@ -181,6 +181,19 @@ public static class GTAIndiaEconomySelfTest
             Assert(!traffic.HasRoute && traffic.WaypointCount == 0,
                 "Traffic should safely accept an empty route.");
             passed += 3;
+
+            // Pedestrian route configuration filters missing waypoints and accepts an empty route.
+            GameObject pedestrianObject = new GameObject("GTAIndia_Pedestrian_Test");
+            PedestrianWalker pedestrian = pedestrianObject.AddComponent<PedestrianWalker>();
+            pedestrian.Configure(new Transform[] { null, waypointObject.transform, null }, 50);
+            Assert(pedestrian.HasRoute && pedestrian.WaypointCount == 1,
+                "Pedestrian route configuration should filter null waypoints.");
+            pedestrian.Configure(null, 0);
+            Assert(!pedestrian.HasRoute && pedestrian.WaypointCount == 0,
+                "Pedestrian route configuration should safely accept an empty route.");
+            UnityEngine.Object.DestroyImmediate(pedestrianObject);
+            passed += 2;
+
             UnityEngine.Object.DestroyImmediate(signalObject);
             UnityEngine.Object.DestroyImmediate(trafficObject);
             UnityEngine.Object.DestroyImmediate(waypointObject);
