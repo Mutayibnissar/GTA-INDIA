@@ -196,6 +196,10 @@ public static class SrinagarGreyboxBuilder
             "A craft merchant in the Old City found a visitor phone. Return it to the owner at the South Garden Cafe.",
             "Collect the lost phone from the Old City merchant.", 500);
         missionManager.SetPrerequisites("lost_phone_return", "market_delivery");
+        missionManager.RegisterMission("waterfront_supply_run", "A Taste of the Waterfront",
+            "A tea-house owner needs a fresh supply carried from the neighbourhood bakery to the waterfront.",
+            "Collect the tea-house supply crate from Noor Bakery.", 700);
+        missionManager.SetPrerequisites("waterfront_supply_run", "lost_phone_return");
 
         var dialogueObject = new GameObject("DialogueUI");
         dialogueObject.AddComponent<DialogueUI>();
@@ -567,6 +571,45 @@ public static class SrinagarGreyboxBuilder
         phoneReturn.AddComponent<MissionObjectiveTrigger>().Configure("lost_phone_return",
             "The phone has been returned to its owner at the South Garden Cafe. Thank you!", "LostPhone", true,
             "You need to collect the lost phone from the Old City merchant first.");
+
+        // Third linked mission: a three-stage supply run from bakery to market to waterfront.
+        var supplyMissionNpc = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        supplyMissionNpc.name = "Jhelum_Tea_House_Mission_Giver";
+        supplyMissionNpc.transform.SetParent(world.transform);
+        supplyMissionNpc.transform.position = new Vector3(142f, 1.05f, -25f);
+        supplyMissionNpc.transform.localScale = new Vector3(0.55f, 0.95f, 0.55f);
+        supplyMissionNpc.GetComponent<Renderer>().sharedMaterial = buildingB;
+        supplyMissionNpc.AddComponent<NPCDialogue>().Configure("Zara at the Jhelum Tea House",
+            "Our waterfront guests are waiting. Collect a fresh supply crate from Noor Bakery, bring it through the market, then deliver it to the lakefront store room.",
+            "waterfront_supply_run");
+
+        var supplyCrate = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        supplyCrate.name = "Waterfront_Supply_Crate";
+        supplyCrate.transform.SetParent(world.transform);
+        supplyCrate.transform.position = new Vector3(-22f, 0.55f, -10f);
+        supplyCrate.transform.localScale = new Vector3(0.9f, 0.8f, 0.9f);
+        supplyCrate.GetComponent<Renderer>().sharedMaterial = roof;
+        supplyCrate.AddComponent<ParcelPickup>().Configure("waterfront_supply_run", "WaterfrontSupplies",
+            "tea-house supply crate", "Take the supply crate through the market checkpoint.", "Supply crate");
+
+        var marketStage = new GameObject("Waterfront_Supply_Market_Checkpoint");
+        marketStage.transform.SetParent(world.transform);
+        marketStage.transform.position = new Vector3(-48f, 1f, -18f);
+        var marketStageCollider = marketStage.AddComponent<BoxCollider>();
+        marketStageCollider.size = new Vector3(5f, 2.5f, 5f);
+        marketStageCollider.isTrigger = true;
+        marketStage.AddComponent<MissionObjectiveTrigger>().ConfigureStage("waterfront_supply_run",
+            "Deliver the supply crate to the lakefront store room.", "Market checkpoint reached. Continue to the waterfront.");
+
+        var waterfrontDelivery = new GameObject("Waterfront_Supply_Delivery");
+        waterfrontDelivery.transform.SetParent(world.transform);
+        waterfrontDelivery.transform.position = new Vector3(0f, 1f, 55f);
+        var waterfrontDeliveryCollider = waterfrontDelivery.AddComponent<BoxCollider>();
+        waterfrontDeliveryCollider.size = new Vector3(6f, 2.5f, 6f);
+        waterfrontDeliveryCollider.isTrigger = true;
+        waterfrontDelivery.AddComponent<MissionObjectiveTrigger>().Configure("waterfront_supply_run",
+            "The supply crate reached the waterfront. The tea house is ready for business.", "WaterfrontSupplies", true,
+            "Collect the supply crate from Noor Bakery first.");
 
         var shop = GameObject.CreatePrimitive(PrimitiveType.Cube);
         shop.name = "Market_Tea_Stall";
