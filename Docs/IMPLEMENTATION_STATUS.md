@@ -226,3 +226,12 @@ This checklist records code committed to `main`. **Implemented** means source co
 ## Not complete / future production work
 
 Photoreal assets, animation, audio, NavMesh and crowd avoidance, realistic traffic and collisions, complete police/crime/combat loop, branching missions, robust save slots, full interiors, a production-grade minimap, controller support, Android optimisation, and a distributable build are not included in this prototype batch. The current HUD/map are functional greybox placeholders.
+
+
+## Contract timing and mission checkpoint milestone
+
+- Job contracts now enforce one active contract at a time, use UTC-based deadlines, automatically fail overdue contracts and apply cooldowns after completion or failure.
+- Job definitions now enforce minimum reputation requirements; reputation can be set through the JobManager API. A complete reputation progression loop and HUD are still pending.
+- Job persistence has moved to a v2 key and migrates existing v1 job records forward. The job board still needs a richer selection UI and multiple configured destinations.
+- Added a reusable `MissionObjectiveTrigger` for advancing the active mission objective or completing the mission when the player enters a configured trigger volume.
+- These changes are committed source code only. Unity compilation, Editor self-tests, scene wiring and Play Mode timing checks have not been run here.
