@@ -71,7 +71,7 @@ The test creates temporary GameObjects and PlayerPrefs test keys and cleans them
 
 ## Verification status
 
-Runtime source changes and the Editor self-test are committed to GitHub. They have NOT been compiled or executed in Unity in this environment. The 90 assertion calls are authored, not yet passed. Do not mark this milestone as verified until the menu test runs successfully in Unity 6.
+Runtime source changes and the Editor self-test are committed to GitHub. They have NOT been compiled or executed in Unity in this environment. The 92 assertion calls are authored, not yet passed. Do not mark this milestone as verified until the menu test runs successfully in Unity 6.
 
 ## Next QA gates
 
@@ -90,7 +90,7 @@ Runtime source changes and the Editor self-test are committed to GitHub. They ha
 - Job save v2 migrates v1 records and sanitizes malformed timestamps and duplicate active contracts.
 - Four business locations can be purchased using wallet cash. Each owned business accrues capped hourly income, including a maximum 24-hour offline window; revenue is collected through the business interaction.
 - Business records are mirrored in their local payload and included in the unified schema-v5 save envelope.
-- The Editor self-test includes timed contract failure, reputation rewards, business purchase, hourly accrual and revenue collection. The current source contains 90 assertions, none executed in this environment.
+- The Editor self-test includes timed contract failure, reputation rewards, business purchase, hourly accrual and revenue collection. The current source contains 92 assertions, none executed in this environment.
 
 
 ## Unified save schema v5
