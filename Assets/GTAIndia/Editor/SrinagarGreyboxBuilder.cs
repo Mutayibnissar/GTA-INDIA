@@ -726,24 +726,17 @@ public static class SrinagarGreyboxBuilder
         restrictedZone.AddComponent<WantedLevelTrigger>().Configure(1,
             "Restricted depot entered. Police units are responding.");
 
-        // Starter courier contract destination.
-        var courierDestination = new GameObject("Dal_Lake_Courier_Job_Destination");
-        courierDestination.transform.SetParent(world.transform);
-        courierDestination.transform.position = new Vector3(40f, 1.2f, 42f);
-        var courierCollider = courierDestination.AddComponent<BoxCollider>();
-        courierCollider.size = new Vector3(5f, 2.5f, 5f);
-        courierCollider.isTrigger = true;
-        courierDestination.AddComponent<JobCompletionTrigger>().Configure("courier_dal",
-            "The waterfront delivery is complete. Your payment has been transferred.");
-
+        // Each contract destination receives a marker that appears only for its active job.
+        CreateJobDestination(world.transform, "Dal_Lake_Courier_Job_Destination", "courier_dal",
+            new Vector3(40f, 1.2f, 42f), "The waterfront delivery is complete. Your payment has been transferred.", marking);
         CreateJobDestination(world.transform, "OldCity_Market_Runner_Destination", "market_runner",
-            new Vector3(-125f, 1.2f, -94f), "The Old City market order has been delivered.");
+            new Vector3(-125f, 1.2f, -94f), "The Old City market order has been delivered.", marking);
         CreateJobDestination(world.transform, "Workshop_Garage_Helper_Destination", "garage_helper",
-            new Vector3(145f, 1.2f, -90f), "The workshop shift is complete. Your wage and reputation have been credited.");
+            new Vector3(145f, 1.2f, -90f), "The workshop shift is complete. Your wage and reputation have been credited.", marking);
         CreateJobDestination(world.transform, "Commercial_Street_Shop_Shift_Destination", "shop_shift",
-            new Vector3(-26f, 1.2f, -8f), "Your shop shift is complete. Thank you for helping the neighbourhood store.");
+            new Vector3(-26f, 1.2f, -8f), "Your shop shift is complete. Thank you for helping the neighbourhood store.", marking);
         CreateJobDestination(world.transform, "City_Centre_Private_Driver_Destination", "driver_hire",
-            new Vector3(8f, 1.2f, 27f), "The passenger trip is complete. Your fare and reputation have been credited.");
+            new Vector3(8f, 1.2f, 27f), "The passenger trip is complete. Your fare and reputation have been credited.", marking);
 
         // Mission destination trigger at the residential courtyard.
         var objective = new GameObject("Market_Delivery_Destination");
@@ -925,7 +918,7 @@ public static class SrinagarGreyboxBuilder
     }
 
     private static void CreateJobDestination(Transform parent, string objectName, string jobId,
-        Vector3 position, string message)
+        Vector3 position, string message, Material markerMaterial)
     {
         GameObject destination = new GameObject(objectName);
         destination.transform.SetParent(parent);
@@ -934,6 +927,15 @@ public static class SrinagarGreyboxBuilder
         trigger.size = new Vector3(6f, 2.5f, 6f);
         trigger.isTrigger = true;
         destination.AddComponent<JobCompletionTrigger>().Configure(jobId, message);
+
+        GameObject marker = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        marker.name = objectName + "_Active_Marker";
+        marker.transform.SetParent(destination.transform);
+        marker.transform.localPosition = Vector3.up * 2.2f;
+        marker.transform.localScale = Vector3.one * 0.85f;
+        marker.GetComponent<Renderer>().sharedMaterial = markerMaterial;
+        Object.DestroyImmediate(marker.GetComponent<Collider>());
+        destination.AddComponent<JobDestinationMarker>().Configure(jobId, marker);
     }
 
     private static void CreateShopCounter(string shopName, string itemId, string itemName, int price,
