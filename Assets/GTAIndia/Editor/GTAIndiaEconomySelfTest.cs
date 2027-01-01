@@ -211,6 +211,16 @@ public static class GTAIndiaEconomySelfTest
             Assert(wallet.Cash == cashBeforeJob + 300, "Completing a job should pay its configured reward.");
             Assert(!jobManager.Complete("courier_dal"), "A completed job must never pay twice.");
             passed += 6;
+            Assert(jobManager.Accept("market_runner"), "A second available contract should be accepted after completion.");
+            JobRecord timedRecord = jobManager.GetRecord("market_runner");
+            timedRecord.acceptedUtcTicks = DateTime.UtcNow.Subtract(TimeSpan.FromHours(1)).Ticks;
+            typeof(JobManager).GetMethod("ExpireOverdueJobs", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(jobManager, null);
+            Assert(timedRecord.status == JobStatus.Failed,
+                "An overdue active contract must automatically fail.");
+            Assert(!jobManager.Complete("market_runner"),
+                "A failed contract must not pay a completion reward.");
+            passed += 3;
             PlayerPrefs.DeleteKey("GTAIndia_Jobs_v1");
 
             // Business ownership, hourly revenue accrual and collection.
