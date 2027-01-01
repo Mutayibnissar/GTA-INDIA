@@ -349,6 +349,9 @@ public static class GTAIndiaEconomySelfTest
             PlayerPrefs.DeleteKey(SaveKey);
             PlayerPrefs.DeleteKey(BackupKey);
             PlayerPrefs.DeleteKey(LegacyKey);
+            PlayerPrefs.DeleteKey("GTAIndia_Jobs_v1");
+            PlayerPrefs.DeleteKey("GTAIndia_Jobs_v2");
+            PlayerPrefs.DeleteKey("GTAIndia_Businesses_v1");
             PlayerPrefs.Save();
             UnityEngine.Object.DestroyImmediate(playerObject);
             UnityEngine.Object.DestroyImmediate(host);
