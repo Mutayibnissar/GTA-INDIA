@@ -18,7 +18,7 @@ Committed foundations include:
 2. Clone this repository and open the repository root in Unity Hub. `Packages/manifest.json` declares the URP dependency.
 3. In Project Settings → Player → Other Settings, set Active Input Handling to Both or Input Manager (Old). The current prototype uses the legacy Input API.
 4. Let Unity resolve packages and compile. Resolve every Console error before continuing.
-5. Run Tools → GTA India → Generate Srinagar Greybox. The builder creates the bootstrap scene, persistent materials and five additive district cell scenes, then registers them in Build Settings.
+5. Run Tools → GTA India → Generate Srinagar Greybox. The builder creates/assigns the URP pipeline, bootstrap scene, persistent materials and five additive district cell scenes, then registers the scenes in Build Settings.
 6. Open `Assets/GTAIndia/Scenes/Srinagar_Greybox.unity`.
 7. Run Tools → GTA India → Validate Current Scene and resolve all reported errors.
 8. Run Tools → GTA India → Run Economy & Save Self-Tests. Record the actual pass/fail result and Unity version; the source currently contains 96 assertions, but these assertions have not been executed in this environment.
