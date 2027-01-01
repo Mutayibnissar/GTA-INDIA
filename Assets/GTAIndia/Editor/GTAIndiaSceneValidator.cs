@@ -61,7 +61,8 @@ public static class GTAIndiaSceneValidator
         if (pickupCount < 3) issues.Add("Expected at least three mission pickup objects; found " + pickupCount + ".");
         if (objectiveTriggerCount < 4) issues.Add("Expected four mission stage/destination triggers; found " + objectiveTriggerCount + ".");
         if (missionFailureCount < 1) issues.Add("Expected at least one mission failure zone; found none.");
-        if (pedestrianCount < 12) issues.Add("Expected at least twelve pedestrian agents across the district; found " + pedestrianCount + ".");
+        if (pedestrianCount < 20) issues.Add("Expected twenty pedestrian agents including signal-crossing routes; found " + pedestrianCount + ".");
+        if (pedestrianAnimatorCount < pedestrianCount) issues.Add("Every pedestrian must have a procedural walk-cycle animator; found " + pedestrianAnimatorCount + " for " + pedestrianCount + " agents.");
         if (Object.FindFirstObjectByType<PlayerInteractor>() == null) issues.Add("No PlayerInteractor found.");
         if (Object.FindFirstObjectByType<DialogueUI>() == null) issues.Add("No DialogueUI found.");
         if (Object.FindFirstObjectByType<MissionManager>() == null) issues.Add("No MissionManager found.");
@@ -118,7 +119,7 @@ public static class GTAIndiaSceneValidator
         {
             Debug.Log("[GTA-INDIA] Scene validation passed. Cameras: " + cameraCount +
                       ", WheelColliders: " + wheelCount + ", pedestrians: " + pedestrianCount +
-                      ", traffic agents: " + trafficCount + ", intersections: " + intersectionCount + ", crossings: " + crossingCount + ", distance LOD: " + distanceLodCount + ", job boards: " + jobBoardCount + ", job markers: " + jobMarkerCount + ", shops: " + shopCount + ", businesses: " + businessCount + ", world cells: " + (streamer != null ? streamer.ConfiguredCellCount : 0) + ", doors: " + doorCount + ", mission givers: " + missionNpcCount + ", pickups: " + pickupCount + ".");
+                      ", pedestrian animators: " + pedestrianAnimatorCount + ", traffic agents: " + trafficCount + ", intersections: " + intersectionCount + ", crossings: " + crossingCount + ", distance LOD: " + distanceLodCount + ", job boards: " + jobBoardCount + ", job markers: " + jobMarkerCount + ", shops: " + shopCount + ", businesses: " + businessCount + ", world cells: " + (streamer != null ? streamer.ConfiguredCellCount : 0) + ", doors: " + doorCount + ", mission givers: " + missionNpcCount + ", pickups: " + pickupCount + ".");
         }
         else
         {
